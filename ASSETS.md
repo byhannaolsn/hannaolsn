@@ -39,7 +39,7 @@ hela bredden. Personen behöver alltså överlappa det området för att effekte
 På mobil beskärs bilden till stående format. För varje bild kan man ställa in vilken punkt som ska
 hållas i bild (`focus` i `js/main.js`).
 
-Checklista (bild 05 visas när sidan laddas). Alla 14 klara, exporterade från Canva sida 7–48 den 26 nov 2026. Motiven nedan är min tolkning och används som alt-text, rätta gärna:
+Checklista (bild 12 visas när sidan laddas). Alla 14 klara, exporterade från Canva sida 7–48 den 26 nov 2026. Motiven nedan är min tolkning och används som alt-text, rätta gärna:
 
 | Nr | Motiv | bakgrund | person | miniatyr |
 |---|---|:-:|:-:|:-:|
@@ -47,14 +47,14 @@ Checklista (bild 05 visas när sidan laddas). Alla 14 klara, exporterade från C
 | 02 | Brudpar håller varandras händer, kväll | ✅ | ✅ | ✅ |
 | 03 | Man i kamelfärgad kappa, skarpt ljus | ✅ | ✅ | ✅ |
 | 04 | Två dansare med armarna uppsträckta | ✅ | ✅ | ✅ |
-| 05 | Kvinna i vit klänning, varmt ljus **(startbild)** | ✅ | ✅ | ✅ |
+| 05 | Man som håller tal | ✅ | ✅ | ✅ |
 | 06 | Brudpar går ut genom kyrkan | ✅ | ✅ | ✅ |
 | 07 | Man i väst med skugga på väggen | ✅ | ✅ | ✅ |
 | 08 | Brudpar dansar i en dörröppning | ✅ | ✅ | ✅ |
-| 09 | Ung kvinna i rött ljus | ✅ | ✅ | ✅ |
-| 10 | Brudpar firar med armen i luften | ✅ | ✅ | ✅ |
-| 11 | Kvinna med rött hår, varmt ljus | ✅ | ✅ | ✅ |
-| 12 | Dansgrupp på fem i studio | ✅ | ✅ | ✅ |
+| 09 | Kvinna med lockigt hår, grå bakgrund | ✅ | ✅ | ✅ |
+| 10 | Kvinna med långt lockigt hår | ✅ | ✅ | ✅ |
+| 11 | Brudpar i trädgård med golden retriever | ✅ | ✅ | ✅ |
+| 12 | Dansgrupp på fem i studio **(startbild)** | ✅ | ✅ | ✅ |
 | 13 | Kvinna i mörkgrön kostym | ✅ | ✅ | ✅ |
 | 14 | Person i turkos på en äng | ✅ | ✅ | ✅ |
 

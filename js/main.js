@@ -22,6 +22,9 @@
                        men inte personen (för röriga bakgrunder). 0.3 = lagom
      namnHojd: '26%' – flyttar namnet upp/ner för just den bilden
                        (standard 31 % på dator, 30 % på mobil)
+     rubrik:  'mork' eller 'ljus' – tvingar färgen på raden "Foto- och
+                       videograf i Skåne". Utan den väljs färgen automatiskt
+                       efter hur ljus bilden är bakom texten.
 
      Tips: lägg till ?bild=12 i adressen för att öppna en viss bild
      utan automatiskt bildbyte – praktiskt när man provar inställningar.
@@ -30,19 +33,19 @@
     { id: '01', alt: 'Dansare i vitt framför ett gyllene draperi',          focus: '49% 40%' },
     { id: '02', alt: 'Brudpar som håller varandras händer en kväll',        focus: '50% 35%' },
     { id: '03', alt: 'Man i kamelfärgad kappa i skarpt ljus och skugga',    focus: '64% 35%' },
-    { id: '04', alt: 'Två dansare med armarna uppsträckta mot vit bakgrund', focus: '51% 40%', urklipp: false, dampa: 0.25 },
-    { id: '05', alt: 'Kvinna i vit klänning i varmt, drömskt ljus',         focus: '51% 30%' },
-    { id: '06', alt: 'Brudpar går ut genom kyrkan mellan gästerna',         focus: '51% 50%', urklipp: false, dampa: 0.6 },
-    { id: '07', alt: 'Man i väst med sin skugga på väggen bakom sig',       focus: '51% 30%' },
-    { id: '08', alt: 'Brudpar som dansar i en dörröppning',                 focus: '54% 40%', dampa: 0.2 },
-    { id: '09', alt: 'Ung kvinna i rött ljus',                              focus: '48% 35%' },
-    { id: '10', alt: 'Brudpar som firar med armen i luften',                focus: '46% 40%', urklipp: false, dampa: 0.45 },
-    { id: '11', alt: 'Kvinna med rött hår i varmt ljus',                    focus: '48% 35%' },
-    { id: '12', alt: 'Dansgrupp på fem personer i en studio',               focus: '48% 40%', urklipp: false, dampa: 0.2 },
+    { id: '04', alt: 'Två dansare med armarna uppsträckta mot vit bakgrund', focus: '51% 40%', dampa: 0.25 },
+    { id: '05', alt: 'Man som håller tal med papper i handen, svartvitt', focus: '49% 35%' },
+    { id: '06', alt: 'Brudpar går ut genom kyrkan mellan gästerna',         focus: '51% 50%', dampa: 0.6 },
     { id: '13', alt: 'Kvinna i mörkgrön kostym mot ljus bakgrund',          focus: '48% 35%' },
-    { id: '14', alt: 'Person i turkos på en äng i högt gräs',               focus: '49% 50%', urklipp: false },
+    { id: '08', alt: 'Brudpar som dansar i en dörröppning',                 focus: '54% 40%', dampa: 0.2 },
+    { id: '09', alt: 'Kvinna med lockigt hår i svart topp mot grå bakgrund', focus: '50% 35%' },
+    { id: '10', alt: 'Kvinna med långt lockigt hår och handen mot kinden', focus: '53% 35%' },
+    { id: '11', alt: 'Brudpar på stolar i en trädgård som hälsar på sin golden retriever', focus: '60% 35%' },
+    { id: '12', alt: 'Dansgrupp på fem personer i en studio',               focus: '48% 40%', urklipp: false, dampa: 0.2 },
+    { id: '07', alt: 'Man i väst med sin skugga på väggen bakom sig',       focus: '51% 30%' },
+    { id: '14', alt: 'Person i turkos på en äng i högt gräs',               focus: '49% 50%' },
   ];
-  const HERO_START = 4;          // vilken bild som visas först (0 = första). 4 = bild 05.
+  const HERO_START = 11;         // vilken bild som visas först (0 = första). 11 = bild 12, dansgruppen.
   const HERO_AUTOPLAY_MS = 6000; // automatiskt byte var 6:e sekund. 0 = av.
   const HERO_DIR = 'assets/img/hero/';
 
@@ -137,6 +140,38 @@
 
     const N = HERO_SLIDES.length;
     const narrow = window.matchMedia('(max-width: 760px)');
+    const eyebrowEl = hero.querySelector('.hero__eyebrow');
+
+    /* Hur ljus är bakgrundsbilden precis bakom raden ovanför namnet?
+       Räknar om textens position till bildens pixlar (bilden är beskuren
+       med object-fit: cover och fokuspunkten) och tar medelljusheten. */
+    const probe = document.createElement('canvas');
+    probe.width = 48; probe.height = 8;
+    const probeCtx = probe.getContext('2d', { willReadFrequently: true });
+    function brightnessBehind(img, el, focus, dim) {
+      try {
+        const iw = img.naturalWidth, ih = img.naturalHeight;
+        if (!iw || !el) return 0;
+        const H = hero.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        const scale = Math.max(H.width / iw, H.height / ih);
+        const [fx, fy] = (focus || '50% 50%').split(' ').map((v) => parseFloat(v) / 100);
+        const offX = (H.width - iw * scale) * fx;
+        const offY = (H.height - ih * scale) * fy;
+        const sx = (r.left - H.left - offX) / scale;
+        const sy = (r.top - H.top - offY) / scale;
+        probeCtx.drawImage(img, sx, sy, r.width / scale, r.height / scale, 0, 0, probe.width, probe.height);
+        const d = probeCtx.getImageData(0, 0, probe.width, probe.height).data;
+        let sum = 0;
+        for (let k = 0; k < d.length; k += 4) sum += (0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2]) / 255;
+        // Mörkningen bakom namnet (dampa) gör det lite mörkare även här
+        return (sum / (d.length / 4)) * (1 - (dim || 0) * 0.5);
+      } catch { return 0; }
+    }
+    function setEyebrowTone(s, bg) {
+      const light = s.rubrik ? s.rubrik === 'mork' : brightnessBehind(bg, eyebrowEl, s.focus, s.dampa) > 0.45;
+      hero.classList.toggle('hero--ljus-rubrik', light);
+    }
     let current = -1;     // vilken bild (0..N-1) som visas
     let activeInst = -1;  // vilken miniatyr i raden (0..3N-1) som är förstorad
     let front = 0;        // vilket av de två <img>-paren som syns just nu
@@ -224,8 +259,35 @@
       }, smooth ? 900 : 0);
     }
 
+    /* Luft mellan namnet och bildremmen. Namnet skalar med skärmbredden
+       men bildremmen med höjden, så på breda, låga skärmar kan "y":et
+       hamna precis ovanför miniatyrerna. Då lyfts namnet så mycket som
+       behövs (dock aldrig högre än 16 % från toppen, under menyn). */
+    const brandEl = hero.querySelector('.hero__brand');
+    const nameEl = hero.querySelector('.hero__name');
+    function fitBrand() {
+      const H = hero.clientHeight;
+      const custom = hero.style.getPropertyValue('--name-top');
+      const basePct = custom ? parseFloat(custom) : (narrow.matches ? 30 : 31);
+      const baseTop = H * basePct / 100;
+      const fs = parseFloat(getComputedStyle(nameEl).fontSize) || 0;
+      const gap = Math.max(24, fs * 0.22);
+      const nameBottom = baseTop + nameEl.offsetTop + nameEl.offsetHeight;
+      // Aldrig så högt att raden ovanför namnet kryper upp under menyn
+      const header = document.querySelector('.site-header');
+      const minTop = Math.max(H * 0.16, header ? header.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 16 : 0);
+      const maxLift = Math.max(0, baseTop - minTop);
+      const lift = Math.min(maxLift, Math.max(0, nameBottom + gap - thumbsEl.offsetTop));
+      hero.style.setProperty('--brand-lift', `${Math.round(lift)}px`);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrand);
+
+    let toneTimer = null;
     window.addEventListener('resize', () => {
       if (activeInst >= 0) thumbsEl.scrollTo({ left: targetScroll(activeInst), behavior: 'instant' });
+      // Beskärningen ändras med fönstret, så räkna om färgen på raden
+      clearTimeout(toneTimer);
+      toneTimer = setTimeout(() => { fitBrand(); if (current >= 0) setEyebrowTone(HERO_SLIDES[current], bgImgs[front]); }, 150);
     });
 
     async function show(i, { initial = false, inst = N + i } = {}) {
@@ -258,6 +320,8 @@
       hero.style.setProperty('--dim', String(s.dampa || 0));
       if (s.namnHojd) hero.style.setProperty('--name-top', s.namnHojd);
       else hero.style.removeProperty('--name-top');
+      fitBrand();
+      setEyebrowTone(s, bg);
       bg.classList.add('is-active');
       person.classList.toggle('is-active', useCutout);
       if (!initial) {
