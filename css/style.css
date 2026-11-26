@@ -475,13 +475,14 @@ main { padding-bottom: clamp(3rem, 10vw, 8rem); }
    Röd panel med en lutande bild till vänster och citatet till höger.
    Alla citat ligger i samma rutnätscell så panelen inte hoppar i höjd.
    ========================================================================== */
+/* Ingen egen kortform: den röda ytan går kant till kant och fortsätter in
+   bakom tjänstepanelens rundade hörn, precis som heron gör ovanför. */
 .testimonials {
   position: relative;
-  margin-top: clamp(.5rem, 1vw, .75rem);
-  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  margin-top: calc(-1 * var(--radius));
+  padding-block: calc(var(--radius) + clamp(3.5rem, 8vw, 6.5rem)) clamp(3.5rem, 8vw, 6.5rem);
   background: var(--red);
   color: var(--cream);
-  border-radius: var(--radius);
 }
 .testimonials__eyebrow {
   margin: 0 0 .8em .2em;
@@ -602,6 +603,582 @@ main { padding-bottom: clamp(3rem, 10vw, 8rem); }
 }
 
 /* ==========================================================================
+   Film
+   Svart panel som lägger sig över omdömena med rundade hörn. Ramen styrs av
+   --p (0 → 1) från js/main.js: inramat, lutande kort → full bredd, rak.
+   ========================================================================== */
+.film {
+  --p: 0;
+  position: relative; z-index: 6;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--radius));
+  padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(3rem, 7vw, 5.5rem);
+  background: var(--black);
+  color: var(--cream);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+main:has(.film) { padding-bottom: 0; }
+
+/* Löpande rad med konturtext bakom rubriken */
+.film__ticker {
+  position: absolute; left: 0; right: 0;
+  top: clamp(2rem, 6vw, 4.5rem);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .9;
+}
+.film__ticker-track {
+  display: flex; width: max-content;
+  animation: film-ticker 38s linear infinite;
+}
+.film__ticker span {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(5rem, 3rem + 11vw, 14rem);
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(252, 242, 230, .14);
+}
+/* Filmkamera mellan orden, samma kontur som texten */
+.film__cam {
+  width: .62em; height: auto;
+  margin: 0 .28em;
+  fill: none;
+  stroke: rgba(252, 242, 230, .14);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes film-ticker { to { transform: translateX(-50%); } }
+
+.film__head { position: relative; }
+.film__eyebrow {
+  margin: 0 0 .8em .2em;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--green);
+}
+.film__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  line-height: .9;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+/* Zebratexturen från namnet i headern */
+.film__title em {
+  font-style: normal;
+  padding-bottom: .06em;
+  color: transparent;
+  background-image: url("../assets/img/brand/zebra.jpg"), url("../assets/placeholders/zebra.svg");
+  background-size: cover, cover;
+  background-position: center, center;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scenen: ramen växer ut mot kanterna */
+.film__stage {
+  position: relative;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-inline: calc(var(--gutter) * (1 - var(--p)) + 8px * var(--p));
+}
+.film__frame {
+  position: relative;
+  max-width: calc(var(--max) + (100vw - var(--max)) * var(--p));
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius) * (1 - var(--p) * .55));
+  transform: rotate(calc(-2.5deg * (1 - var(--p)))) scale(calc(.92 + .08 * var(--p)));
+  background: #111;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(252,242,230,.08);
+  will-change: transform;
+}
+.film__video,
+.film__vignette {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border-radius: inherit;
+}
+.film__video { object-fit: cover; display: block; }
+.film__vignette {
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.45) 100%),
+    linear-gradient(to top, rgba(0,0,0,.55), transparent 30%);
+}
+
+.film__ui {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: clamp(.9rem, 2.4vw, 1.75rem) clamp(1rem, 2.8vw, 2.25rem) clamp(1.2rem, 2.8vw, 2.1rem);
+}
+.film__rec {
+  display: inline-flex; align-items: center; gap: .6em;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  font-variant-numeric: tabular-nums;
+}
+.film__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+.film.is-playing .film__dot { animation: film-blink 1.2s steps(2, jump-none) infinite; }
+@keyframes film-blink { 50% { opacity: .15; } }
+
+.film__toggle {
+  display: inline-flex; align-items: center; gap: .65em;
+  padding: .7em 1.15em .65em .9em;
+  border: 1px solid rgba(252, 242, 230, .45);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .28);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--cream);
+  font: inherit; font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.film__toggle:hover { background: var(--cream); border-color: var(--cream); color: var(--black); }
+/* Spela-triangel som blir pausstreck */
+.film__icon {
+  position: relative; width: 10px; height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: clip-path .3s var(--ease-out);
+}
+.film.is-playing .film__icon {
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.film__progress {
+  position: absolute; left: clamp(1rem, 2.8vw, 2.25rem); right: clamp(1rem, 2.8vw, 2.25rem); bottom: clamp(.55rem, 1.2vw, .9rem);
+  height: 2px;
+  background: rgba(252, 242, 230, .2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.film__progress > span {
+  display: block; height: 100%;
+  background: var(--green);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+
+/* Kromstjärna på ramens hörn. Helt synlig medan ramen är ett kort,
+   krymper bort de sista 20 % när filmen går ut i full bredd. */
+.film__star {
+  --size: clamp(64px, 7vw, 112px);
+  position: absolute; z-index: 2;
+  width: var(--size);
+  top: calc(var(--size) / -2.1); right: calc(var(--size) / -2.6);
+  --tilt: 14deg;
+  scale: clamp(0, (1 - var(--p)) * 5, 1);
+}
+
+.film__foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.film__note {
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1rem + .9vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .film__ui { padding-bottom: 1.1rem; }
+  .film__rec { display: none; }
+  .film__toggle { margin-left: auto; padding: .55em .9em .5em .75em; }
+}
+
+/* ==========================================================================
+   Om Hanna – fun facts
+   Krämvit panel som lägger sig över filmen. Hanna står i en zebrabåge,
+   kromstjärnorna sitter på en prickad omloppsbana runt henne.
+   Varje .fact är en nollstor ankarpunkt i stjärnans mitt (--x, --y).
+   ========================================================================== */
+.about {
+  --s: clamp(30px, 3.1vw, 44px);           /* stjärnstorlek */
+  position: relative; z-index: 7;
+  overflow-x: clip;
+  margin-top: calc(-1 * var(--radius));
+  padding-top: clamp(3.5rem, 8vw, 6.5rem);
+  background: var(--cream);
+  color: var(--red);
+  border-radius: var(--radius);   /* rundad även nedtill – boka-ytan fortsätter in bakom hörnen */
+}
+.about__head { text-align: center; }
+.about__eyebrow {
+  margin: 0 0 .8em;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.about__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  line-height: .9;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+.about__stage {
+  position: relative;
+  width: min(100% - 2 * var(--gutter), 1120px);
+  margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
+  aspect-ratio: 1000 / 620;
+}
+
+/* Prickad omloppsbana */
+.about__orbit {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--red);
+  stroke-opacity: .35;
+  stroke-width: 1.5;
+  stroke-dasharray: 1 9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.about__orbit ellipse { vector-effect: non-scaling-stroke; }
+
+/* Hanna + zebrabågen bakom henne */
+.about__portrait {
+  position: absolute; z-index: 1;
+  left: 50%; bottom: 0;
+  width: 42%;
+  translate: -50% 0;
+}
+.about__arch {
+  position: absolute; z-index: -1;
+  left: -16%; right: -16%; bottom: 0;
+  aspect-ratio: 1 / .62;
+  border-radius: 999px 999px 0 0;
+  background: url("../assets/img/brand/zebra.jpg") center / cover, url("../assets/placeholders/zebra.svg") center / cover;
+  box-shadow: 0 0 0 7px var(--cream), 0 0 0 9px var(--red);
+}
+.about__photo {
+  position: relative;
+  width: 100%; height: auto;
+  aspect-ratio: 1000 / 1133;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+/* Fakta */
+.fact {
+  position: absolute; z-index: 2;
+  left: var(--x); top: var(--y);
+  width: 0; height: 0;
+}
+.fact.is-open { z-index: 20; }
+.fact__btn {
+  position: absolute; left: 0; top: 0;
+  translate: -50% calc(-100% + var(--s) / 2);
+  display: flex; flex-direction: column; align-items: center; gap: .35rem;
+  padding: .3rem;
+  border: 0; background: none;
+  color: inherit; cursor: pointer;
+  font: inherit;
+}
+.fact__btn:focus-visible { outline-offset: 0; border-radius: 8px; }
+.fact__label {
+  padding: .35em .75em .3em;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background .25s, color .25s;
+}
+.fact__star {
+  width: var(--s);
+  max-width: none;   /* knappen är krympt till innehållet – annars blir stjärnan 0 px bred på mobil */
+  transition: scale .35s cubic-bezier(.34, 1.56, .64, 1), filter .3s;
+}
+.fact__btn:hover .fact__label,
+.fact.is-open .fact__label { background: var(--red); color: var(--cream); }
+.fact__btn:hover .fact__star,
+.fact.is-open .fact__star {
+  scale: 1.25;
+  filter: drop-shadow(0 0 8px var(--green)) drop-shadow(0 4px 6px rgba(0,0,0,.25));
+}
+
+/* Popup: ett litet Y2K-fönster */
+.fact__pop {
+  position: absolute;
+  top: calc(var(--s) / 2 + 14px);
+  width: min(300px, 78vw);
+  border: 1.5px solid var(--red);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--ink-soft);
+  box-shadow: 7px 7px 0 var(--red), 0 18px 40px rgba(86, 21, 30, .25);
+  animation: fact-pop .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.fact[data-side="v"] .fact__pop { left: -28px; transform-origin: 28px 0; }
+.fact[data-side="h"] .fact__pop { right: -28px; transform-origin: calc(100% - 28px) 0; }
+/* De nedersta stjärnorna öppnar fönstret bredvid sig i stället för under */
+.fact--beside .fact__pop { top: 0; translate: 0 -50%; }
+.fact--beside[data-side="v"] .fact__pop { left: calc(var(--s) / 2 + 18px); transform-origin: 0 50%; }
+.fact--beside[data-side="h"] .fact__pop { right: calc(var(--s) / 2 + 18px); transform-origin: 100% 50%; }
+@keyframes fact-pop {
+  from { opacity: 0; transform: scale(.7); }
+  to   { opacity: 1; transform: none; }
+}
+
+.fact__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin: 0;
+  padding: .4rem .45rem .4rem .85rem;
+  background: linear-gradient(180deg, #9a3341 0%, var(--red) 48%, #3d0e15 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+  color: var(--cream);
+  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-size: .72rem;
+  letter-spacing: .04em;
+}
+.fact__close {
+  display: grid; place-items: center;
+  width: 22px; height: 22px;
+  padding: 0 0 2px;
+  border: 0; border-radius: 50%;
+  background: linear-gradient(180deg, #fdfdfd 0%, #cfcfcf 35%, #9c9c9c 55%, #e9e9e9 80%, #b5b5b5 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.35), inset 0 1px 1px #fff;
+  color: #4a4a4a;
+  font: 700 15px/1 var(--font-body);
+  cursor: pointer;
+}
+.fact__close:hover { color: var(--red); }
+.fact__body {
+  position: relative;
+  padding: 1.15rem 1.15rem 1.2rem;
+}
+/* Zebrakant under titelraden */
+.fact__body::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: url("../assets/img/brand/zebra.jpg") center / cover, url("../assets/placeholders/zebra.svg") center / cover;
+}
+.fact__body h3 {
+  margin: .2rem 0 .45rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: .95;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.fact__body p {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Mobil: högre scen, större Hanna, stjärnor utan etikett (namnet läses
+   fortfarande upp) och fönstret glider upp som ett kort längst ner. */
+@media (max-width: 760px) {
+  .about { --s: 36px; }
+  .about__stage { width: 100%; aspect-ratio: 1000 / 980; }
+  .about__portrait { width: 64%; }
+  .about__orbit { display: none; }
+  .fact { left: var(--mx, var(--x)); top: var(--my, var(--y)); }
+  .fact__btn { translate: -50% -50%; padding: .5rem; }
+  .fact__label {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); padding: 0;
+  }
+  .fact__pop,
+  .fact[data-side] .fact__pop,
+  .fact--beside[data-side] .fact__pop {
+    position: fixed; z-index: 60;
+    left: 16px; right: 16px; top: auto; bottom: 16px;
+    width: auto;
+    translate: none;
+    transform-origin: 50% 100%;
+    animation-name: fact-sheet;
+  }
+  @keyframes fact-sheet {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+
+/* ==========================================================================
+   Avslutning – boka
+   Röd yta kant till kant som går in bakom Om Hanna-panelens rundade hörn
+   (samma knep som omdömena under tjänstepanelen).
+   ========================================================================== */
+.outro {
+  position: relative;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--radius));
+  padding-block: calc(var(--radius) + clamp(4.5rem, 11vw, 9rem)) clamp(4.5rem, 10vw, 8rem);
+  background: var(--red);
+  color: var(--cream);
+  text-align: center;
+}
+.outro__inner { position: relative; }
+.outro__eyebrow {
+  margin: 0 0 1.2em;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.outro__title {
+  margin: 0 auto;
+  max-width: 11ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3rem, 1.2rem + 8.4vw, 8.75rem);
+  line-height: .86;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.outro__zebra {
+  display: inline;
+  padding-bottom: .06em;
+  color: transparent;
+  background-image: url("../assets/img/brand/zebra.jpg"), url("../assets/placeholders/zebra.svg");
+  background-size: cover, cover;
+  background-position: center, center;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: clamp(1.5px, .25vw, 3px) var(--cream);   /* krämkontur så bokstäverna inte flyter ihop med det röda */
+  paint-order: stroke fill;
+}
+
+.outro__points {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: .6rem;
+  margin: clamp(1.75rem, 3.5vw, 2.75rem) auto 0;
+}
+.outro__points li {
+  padding: .5em 1em .42em;
+  border: 1px solid rgba(252, 242, 230, .45);
+  border-radius: 999px;
+  font-size: var(--fs-micro);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.outro__actions {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+.outro__mail {
+  font-size: var(--fs-body);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+  transition: color .25s;
+}
+.outro__mail:hover { color: var(--green); }
+
+.outro__star { position: absolute; width: clamp(40px, 6vw, 84px); }
+.outro__star--1 { left: 2%;  top: 4%; }
+.outro__star--2 { right: 4%; top: 30%; width: clamp(48px, 7.5vw, 104px); }
+.outro__star--3 { left: 10%; bottom: 6%; width: clamp(34px, 4.5vw, 64px); }
+
+@media (max-width: 760px) {
+  .outro__star--1 { left: -2%; top: -6%; }
+  .outro__star--2 { right: -2%; top: -4%; }
+  .outro__points li { font-size: .7rem; letter-spacing: .05em; padding-inline: .85em; }
+  .outro__star--3 { left: 0; bottom: -4%; }
+}
+
+/* ==========================================================================
+   Sidfot
+   ========================================================================== */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--black);
+  color: var(--cream);
+  border-top: 1px solid rgba(252, 242, 230, .18);
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+}
+.footer__logo img { height: 44px; width: auto; }
+.footer__brand p {
+  margin: 1.1rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.footer__heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  opacity: .6;
+}
+.footer__col li + li { margin-top: .35rem; }
+.footer__col a,
+.footer__top {
+  display: inline-block;
+  padding-block: .2rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size .35s var(--ease-out), color .25s;
+}
+.footer__col a:hover,
+.footer__top:hover { color: var(--green); background-size: 100% 1px; }
+
+.footer__bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: .75rem 2rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(252, 242, 230, .18);
+  font-size: var(--fs-micro);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.footer__bottom p { margin: 0; opacity: .6; }
+
+@media (max-width: 760px) {
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+  .footer__brand { grid-column: 1 / -1; }
+}
+
+/* ==========================================================================
    Kromknapp
    ========================================================================== */
 .btn-chrome {
@@ -651,7 +1228,8 @@ main { padding-bottom: clamp(3rem, 10vw, 8rem); }
    Minskad rörelse
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .star, .scroll-cue__line::after { animation: none; }
+  .star, .scroll-cue__line::after, .film__ticker-track, .fact__pop { animation: none; }
+  .film { --p: 1 !important; }
   .scroll-cue__line::after { transform: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }

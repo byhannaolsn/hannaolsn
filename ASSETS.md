@@ -75,14 +75,20 @@ En bild per omdöme, från just den kundens fotografering. Bilden byts tillsamma
 
 | Fil | Vad | Format / storlek |
 |---|---|---|
-| `01.jpg` | Till omdöme 1 (just nu: bröllop) | JPG, **stående 4:5, ca 1200×1500 px** |
-| `02.jpg` | Till omdöme 2 (just nu: porträtt) | samma |
-| `03.jpg` | Till omdöme 3 (just nu: kommersiellt) | samma |
+| ✅ `01.jpg` | Omdöme 1: bröllop, Hermantorpsgården (brudpar som skrattar) | Klar. 1333×2000 px, beskärs till 4:5 |
+| ✅ `02.jpg` | Omdöme 2: porträtt, Malmö (kvinna i vit skjorta) | Klar |
+| ✅ `03.jpg` | Omdöme 3: porträtt, Skåne (man i gammal källare) | Klar |
 
-Skicka också själva citaten: text, namn och typ av fotografering + ort. Fler eller färre omdömen går bra.
+Citat och namn är inlagda. Fler eller färre omdömen går bra.
 
 ## 5. Bra att ha senare
 
 - Favicon: loggan som kvadratisk PNG eller SVG, minst 512×512 px
 - Delningsbild för sociala medier: 1200×630 px JPG
 - Texter till Tjänster, Bakom kameran och Kontakt
+
+## 5. Om Hanna — `assets/img/om/`
+
+| Fil | Vad | Format / storlek |
+|---|---|---|
+| ✅ `hanna.webp` | Hanna med kameran, urklippt (står i zebrabågen bland fun facts) | Klar (från Canva, sida 53). 1000×1133 px, transparent WebP. Det vita strecket över ansiktet i originalet är retuscherat bort |

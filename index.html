@@ -148,22 +148,23 @@
 
     <!-- ============ OMDÖMEN ============
          Ett omdöme = en <li> i listan + en bild i figuren, i samma ordning.
-         Bilderna läggs i assets/img/omdomen/ (stående 4:5, ca 1200×1500 px). -->
+         Bilderna läggs i assets/img/omdomen/ (stående, visas beskurna till 4:5).
+         Med object-position styr man vilken del av bilden som syns i ramen. -->
     <section class="testimonials" id="omdomen" aria-labelledby="omdomen-rubrik" data-testimonials>
       <div class="container">
         <header class="testimonials__head">
           <p class="testimonials__eyebrow">Omdömen</p>
-          <h2 class="testimonials__title" id="omdomen-rubrik">Snällt sagt</h2>
+          <h2 class="testimonials__title" id="omdomen-rubrik">Vad säger mina kunder?</h2>
         </header>
 
         <div class="testimonials__stage">
           <figure class="testimonials__media" aria-hidden="true">
-            <img class="is-active" src="assets/img/omdomen/01.jpg" alt="" loading="lazy"
-                 data-ph-kind="photo" data-ph-label="omdomen/01.jpg" width="1200" height="1500">
-            <img src="assets/img/omdomen/02.jpg" alt="" loading="lazy"
-                 data-ph-kind="photo" data-ph-label="omdomen/02.jpg" width="1200" height="1500">
-            <img src="assets/img/omdomen/03.jpg" alt="" loading="lazy"
-                 data-ph-kind="photo" data-ph-label="omdomen/03.jpg" width="1200" height="1500">
+            <img class="is-active" src="assets/img/omdomen/01.jpg" alt="" loading="lazy" style="object-position: 50% 35%"
+                 data-ph-kind="photo" data-ph-label="omdomen/01.jpg" width="1333" height="2000">
+            <img src="assets/img/omdomen/02.jpg" alt="" loading="lazy" style="object-position: 50% 30%"
+                 data-ph-kind="photo" data-ph-label="omdomen/02.jpg" width="1333" height="2000">
+            <img src="assets/img/omdomen/03.jpg" alt="" loading="lazy" style="object-position: 50% 55%"
+                 data-ph-kind="photo" data-ph-label="omdomen/03.jpg" width="1333" height="2000">
             <img class="star testimonials__star" src="assets/img/brand/stjarna-4-spets.png" data-fallback="assets/placeholders/stjarna.svg" alt="">
           </figure>
 
@@ -173,29 +174,29 @@
             <ul class="testimonials__list">
               <li class="testimonial is-active">
                 <blockquote class="testimonial__quote">
-                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor, ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                  <p>Vi vill verkligen tacka för att du var med oss på vår dag. Vi har fått så mycket kommentarer att du var trevlig, ”osynlig” (tolka det positivt 😂) och duktig. Bilderna är så himla himla fina och vi båda är så nöjda ❤️ Vill verkligen rekommendera dig vidare, både till vänner men även fler!</p>
                 </blockquote>
                 <p class="testimonial__who">
-                  <span class="testimonial__name">Sara &amp; Johan</span>
-                  <span class="testimonial__meta">Bröllop · Österlen</span>
+                  <span class="testimonial__name">Karolina &amp; Andreas</span>
+                  <span class="testimonial__meta">Bröllop · Hermantorpsgården</span>
                 </p>
               </li>
               <li class="testimonial">
                 <blockquote class="testimonial__quote">
-                  <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat.</p>
+                  <p>Nej men att jobba med Hanna är det bästa jag gjort på länge! Känns så naturligt att bli instruerad hur jag ska posera, hon fångar exakt den känslan jag vill ha, jag kände mig så lugn och trygg och längtar till nästa gång jag får anlita henne.</p>
                 </blockquote>
                 <p class="testimonial__who">
-                  <span class="testimonial__name">Ella Lindqvist</span>
+                  <span class="testimonial__name">Gabriella Killeen</span>
                   <span class="testimonial__meta">Porträtt · Malmö</span>
                 </p>
               </li>
               <li class="testimonial">
                 <blockquote class="testimonial__quote">
-                  <p>Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit.</p>
+                  <p>OMG<br>HANNA<br>NÄ<br>JAG KVÄVS<br>JAG DÖR<br>JAG SVIMMAR<br>JAG KASTAS<br>JAG SLÄNGS<br>JAG ÄR SPEACHLESS<br>OMG<br>VAD SNYGGT DET BLEV</p>
                 </blockquote>
                 <p class="testimonial__who">
-                  <span class="testimonial__name">Studio Nord</span>
-                  <span class="testimonial__meta">Kommersiellt · Lund</span>
+                  <span class="testimonial__name">Benji Gutowski</span>
+                  <span class="testimonial__meta">Porträtt · Skåne</span>
                 </p>
               </li>
             </ul>
@@ -209,7 +210,222 @@
         </div>
       </div>
     </section>
+
+    <!-- ============ FILM ============
+         Tyst loop. Ramen växer från ett inramat kort till full bredd när man scrollar in.
+         Filerna ligger i assets/video/ (MP4 utan ljud). -->
+    <section class="film" id="film" aria-labelledby="film-rubrik" data-film>
+      <div class="film__ticker" aria-hidden="true">
+        <div class="film__ticker-track">
+          <span>foto<svg class="film__cam" viewBox="0 0 64 40" aria-hidden="true"><circle cx="13" cy="9" r="8"/><circle cx="31" cy="9" r="8"/><rect x="4" y="18" width="38" height="20" rx="3"/><path d="M42 24l16-8v24l-16-8z"/></svg>film<svg class="film__cam" viewBox="0 0 64 40" aria-hidden="true"><circle cx="13" cy="9" r="8"/><circle cx="31" cy="9" r="8"/><rect x="4" y="18" width="38" height="20" rx="3"/><path d="M42 24l16-8v24l-16-8z"/></svg>bröllop<svg class="film__cam" viewBox="0 0 64 40" aria-hidden="true"><circle cx="13" cy="9" r="8"/><circle cx="31" cy="9" r="8"/><rect x="4" y="18" width="38" height="20" rx="3"/><path d="M42 24l16-8v24l-16-8z"/></svg>porträtt<svg class="film__cam" viewBox="0 0 64 40" aria-hidden="true"><circle cx="13" cy="9" r="8"/><circle cx="31" cy="9" r="8"/><rect x="4" y="18" width="38" height="20" rx="3"/><path d="M42 24l16-8v24l-16-8z"/></svg></span><span>foto<svg class="film__cam" viewBox="0 0 64 40" aria-hidden="true"><circle cx="13" cy="9" r="8"/><circle cx="31" cy="9" r="8"/><rect x="4" y="18" width="38" height="20" rx="3"/><path d="M42 24l16-8v24l-16-8z"/></svg>film<svg class="film__cam" viewBox="0 0 64 40" aria-hidden="true"><circle cx="13" cy="9" r="8"/><circle cx="31" cy="9" r="8"/><rect x="4" y="18" width="38" height="20" rx="3"/><path d="M42 24l16-8v24l-16-8z"/></svg>bröllop<svg class="film__cam" viewBox="0 0 64 40" aria-hidden="true"><circle cx="13" cy="9" r="8"/><circle cx="31" cy="9" r="8"/><rect x="4" y="18" width="38" height="20" rx="3"/><path d="M42 24l16-8v24l-16-8z"/></svg>porträtt<svg class="film__cam" viewBox="0 0 64 40" aria-hidden="true"><circle cx="13" cy="9" r="8"/><circle cx="31" cy="9" r="8"/><rect x="4" y="18" width="38" height="20" rx="3"/><path d="M42 24l16-8v24l-16-8z"/></svg></span>
+        </div>
+      </div>
+
+      <div class="container">
+        <header class="film__head">
+          <p class="film__eyebrow">Rörligt material</p>
+          <h2 class="film__title" id="film-rubrik">Let’s make<br>a <em>movie</em></h2>
+        </header>
+      </div>
+
+      <div class="film__stage">
+        <figure class="film__frame">
+          <video class="film__video" muted loop playsinline preload="metadata"
+                 poster="assets/video/brollop-i-maj-poster.webp"
+                 aria-label="Bröllopsfilm: en brud i vit klänning i en slottsträdgård i maj">
+            <source src="assets/video/brollop-i-maj.mp4" type="video/mp4">
+          </video>
+          <span class="film__vignette" aria-hidden="true"></span>
+
+          <figcaption class="film__ui">
+            <span class="film__rec" aria-hidden="true"><span class="film__dot"></span><span data-film-time>00:00</span></span>
+            <button class="film__toggle" type="button" aria-pressed="false" data-film-toggle>
+              <span class="film__icon" aria-hidden="true"></span>
+              <span class="film__toggle-text">Spela</span>
+            </button>
+          </figcaption>
+          <span class="film__progress" aria-hidden="true"><span data-film-progress></span></span>
+
+          <img class="star film__star" src="assets/img/brand/stjarna-6-spets.png" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true">
+        </figure>
+      </div>
+
+      <div class="container film__foot">
+        <p class="film__note">Låt oss även filma när du ändå har preppat dig för kameran, oavsett om du är kameravan eller inte.</p>
+        <a class="btn-chrome" href="tjanster.html"><span>boka hanna</span></a>
+      </div>
+    </section>
+
+    <!-- ============ OM HANNA – FUN FACTS ============
+         Kromstjärnor i en båge runt Hanna. Hovra (dator) eller tryck (mobil)
+         på en stjärna så poppar ett litet Y2K-fönster upp med mer text.
+         Ett fakta = en <li>. Flytta en stjärna med --x / --y (procent av scenen).
+         data-side="v" = fönstret öppnas åt höger om stjärnan, "h" = åt vänster.
+         Bilden: assets/img/om/hanna.webp – urklippt, transparent bakgrund,
+         stående ca 1200×1500 px, personen ska nudda nederkanten. -->
+    <section class="about" id="om-hanna" aria-labelledby="om-rubrik" data-about>
+      <div class="container">
+        <header class="about__head">
+          <p class="about__eyebrow">Bakom kameran</p>
+          <h2 class="about__title" id="om-rubrik">Om er video-/<br>fotograf</h2>
+        </header>
+      </div>
+
+      <div class="about__stage">
+        <svg class="about__orbit" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="500" cy="560" rx="400" ry="470"/>
+        </svg>
+
+        <div class="about__portrait">
+          <span class="about__arch" aria-hidden="true"></span>
+          <img class="about__photo" src="assets/img/om/hanna.webp" alt="Hanna med kameran i handen och ett stort leende"
+               loading="lazy" data-ph-kind="cutout" data-ph-label="om/hanna.webp" width="1000" height="1133">
+        </div>
+
+        <ul class="about__facts">
+          <li class="fact fact--beside" style="--x: 13%; --y: 64%; --mx: 9%; --my: 56%" data-side="v">
+            <button class="fact__btn" type="button" aria-expanded="false" aria-controls="fakta-1">
+              <span class="fact__label">Fun fact 1</span>
+              <img class="star fact__star" src="assets/img/brand/stjarna-4-spets.png" data-fallback="assets/placeholders/stjarna.svg" alt="" style="--tilt: -14deg">
+            </button>
+            <div class="fact__pop" id="fakta-1" role="region" aria-label="Fun fact 1" hidden>
+              <p class="fact__bar"><span>fun_fact_01.txt</span><button class="fact__close" type="button" aria-label="Stäng">×</button></p>
+              <div class="fact__body">
+                <h3>Fun fact 1</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              </div>
+            </div>
+          </li>
+          <li class="fact" style="--x: 21%; --y: 39%; --mx: 11%; --my: 30%" data-side="v">
+            <button class="fact__btn" type="button" aria-expanded="false" aria-controls="fakta-2">
+              <span class="fact__label">Fun fact 2</span>
+              <img class="star fact__star" src="assets/img/brand/stjarna-6-rund.png" data-fallback="assets/placeholders/stjarna.svg" alt="" style="--delay: -1s; --tilt: 12deg">
+            </button>
+            <div class="fact__pop" id="fakta-2" role="region" aria-label="Fun fact 2" hidden>
+              <p class="fact__bar"><span>fun_fact_02.txt</span><button class="fact__close" type="button" aria-label="Stäng">×</button></p>
+              <div class="fact__body">
+                <h3>Fun fact 2</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              </div>
+            </div>
+          </li>
+          <li class="fact" style="--x: 37%; --y: 17%; --mx: 27%; --my: 8%" data-side="v">
+            <button class="fact__btn" type="button" aria-expanded="false" aria-controls="fakta-3">
+              <span class="fact__label">Fun fact 3</span>
+              <img class="star fact__star" src="assets/img/brand/stjarna-5-ihalig.png" data-fallback="assets/placeholders/stjarna.svg" alt="" style="--tilt: 10deg">
+            </button>
+            <div class="fact__pop" id="fakta-3" role="region" aria-label="Fun fact 3" hidden>
+              <p class="fact__bar"><span>fun_fact_03.txt</span><button class="fact__close" type="button" aria-label="Stäng">×</button></p>
+              <div class="fact__body">
+                <h3>Fun fact 3</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              </div>
+            </div>
+          </li>
+          <li class="fact" style="--x: 63%; --y: 17%; --mx: 73%; --my: 8%" data-side="h">
+            <button class="fact__btn" type="button" aria-expanded="false" aria-controls="fakta-4">
+              <span class="fact__label">Fun fact 4</span>
+              <img class="star fact__star" src="assets/img/brand/stjarna-4-ihalig.png" data-fallback="assets/placeholders/stjarna.svg" alt="" style="--delay: -1s; --tilt: -12deg">
+            </button>
+            <div class="fact__pop" id="fakta-4" role="region" aria-label="Fun fact 4" hidden>
+              <p class="fact__bar"><span>fun_fact_04.txt</span><button class="fact__close" type="button" aria-label="Stäng">×</button></p>
+              <div class="fact__body">
+                <h3>Fun fact 4</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              </div>
+            </div>
+          </li>
+          <li class="fact" style="--x: 79%; --y: 39%; --mx: 89%; --my: 30%" data-side="h">
+            <button class="fact__btn" type="button" aria-expanded="false" aria-controls="fakta-5">
+              <span class="fact__label">Fun fact 5</span>
+              <img class="star fact__star" src="assets/img/brand/stjarna-6-spets.png" data-fallback="assets/placeholders/stjarna.svg" alt="" style="--tilt: 14deg">
+            </button>
+            <div class="fact__pop" id="fakta-5" role="region" aria-label="Fun fact 5" hidden>
+              <p class="fact__bar"><span>fun_fact_05.txt</span><button class="fact__close" type="button" aria-label="Stäng">×</button></p>
+              <div class="fact__body">
+                <h3>Fun fact 5</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              </div>
+            </div>
+          </li>
+          <li class="fact fact--beside" style="--x: 87%; --y: 64%; --mx: 91%; --my: 56%" data-side="h">
+            <button class="fact__btn" type="button" aria-expanded="false" aria-controls="fakta-6">
+              <span class="fact__label">Fun fact 6</span>
+              <img class="star fact__star" src="assets/img/brand/stjarna.png" data-fallback="assets/placeholders/stjarna.svg" alt="" style="--delay: -1s; --tilt: -10deg">
+            </button>
+            <div class="fact__pop" id="fakta-6" role="region" aria-label="Fun fact 6" hidden>
+              <p class="fact__bar"><span>fun_fact_06.txt</span><button class="fact__close" type="button" aria-label="Stäng">×</button></p>
+              <div class="fact__body">
+                <h3>Fun fact 6</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ AVSLUTNING – BOKA ============
+         Röd yta som fortsätter in bakom Om Hanna-panelens rundade nederkant.
+         "framför kameran" har samma zebratextur som namnet i heron. -->
+    <section class="outro" id="boka" aria-labelledby="boka-rubrik">
+      <div class="container outro__inner">
+        <p class="outro__eyebrow">Boka Hanna</p>
+        <h2 class="outro__title" id="boka-rubrik">Din tur <span class="outro__zebra">framför kameran</span></h2>
+
+        <ul class="outro__points">
+          <li>Foto &amp; film</li>
+          <li>Porträtt, företag och bröllop</li>
+          <li>Baserad i Höör, verksam i hela Skåne</li>
+        </ul>
+
+        <div class="outro__actions">
+          <a class="btn-chrome" href="kontakt.html"><span>boka hanna</span></a>
+          <a class="outro__mail" href="mailto:info@hannaolsn.se">eller mejla info@hannaolsn.se <span aria-hidden="true">→</span></a>
+        </div>
+
+        <img class="star outro__star outro__star--1" src="assets/img/brand/stjarna-4-spets.png" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--tilt: -12deg">
+        <img class="star outro__star outro__star--2" src="assets/img/brand/stjarna.png" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--delay: -1s; --tilt: 10deg">
+        <img class="star outro__star outro__star--3" src="assets/img/brand/stjarna-6-rund.png" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--tilt: 14deg">
+      </div>
+    </section>
   </main>
+
+  <!-- ============ SIDFOT ============ -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="footer__logo" href="index.html">
+          <img src="assets/img/brand/logo.png" alt="by.hannaolsn – till startsidan" width="110" height="48" loading="lazy">
+        </a>
+        <p>Foto- och videograf<br>i Höör, Skåne</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Sidfotsmeny">
+        <h2 class="footer__heading">Meny</h2>
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">Kontakt</h2>
+        <ul>
+          <li><a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a></li>
+          <li><a href="https://www.instagram.com/by.hannaolsn/" rel="noopener" target="_blank">Instagram <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+          <li><a href="https://www.tiktok.com/@byhannaolsn" rel="noopener" target="_blank">TikTok <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> by.hannaolsn</p>
+      <a class="footer__top" href="#innehall">Till toppen <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
 
   <script src="js/main.js"></script>
 </body>

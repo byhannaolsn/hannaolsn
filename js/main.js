@@ -86,6 +86,14 @@
         return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640">
           <rect width="480" height="640" fill="${tint}"/>
           <text x="240" y="370" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="120" fill="#fcf2e6" opacity=".8">${L}</text></svg>`);
+      case 'cutout': // stående urklipp, transparent bakgrund
+        return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500">
+          <g fill="#3d0e15">
+            <ellipse cx="600" cy="520" rx="170" ry="205"/>
+            <path d="M530 690h140v140H530z"/>
+            <path d="M180 1500C200 1060 380 820 600 810c220 10 400 250 420 690z"/>
+          </g>
+          <text x="600" y="1260" text-anchor="middle" font-family="${SANS}" font-size="44" letter-spacing="4" fill="#fcf2e6" opacity=".7">${L}</text></svg>`);
       case 'logo':
         return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 48">
           <text x="48" y="38" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="38" letter-spacing="-3" fill="#fcf2e6">HO</text></svg>`);
@@ -110,6 +118,9 @@
   }
 
   document.querySelectorAll('img[data-fallback]').forEach((img) => guardImage(img, img.dataset.fallback));
+
+  // Årtal i sidfoten
+  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
   document.querySelectorAll('img[data-ph-kind]').forEach((img) =>
     guardImage(img, placeholder(img.dataset.phKind, img.dataset.phLabel || '')));
 
@@ -388,6 +399,121 @@
     };
     reviews.querySelectorAll('[data-dir]').forEach((btn) =>
       btn.addEventListener('click', () => go(current + Number(btn.dataset.dir))));
+  }
+
+  /* ------------------------------------------------------------------------
+     FILM – tyst loop som spelar när den syns, ramen växer med scrollen
+     ------------------------------------------------------------------------ */
+  const film = document.querySelector('[data-film]');
+  if (film) {
+    const video = film.querySelector('video');
+    const frame = film.querySelector('.film__frame');
+    const btn = film.querySelector('[data-film-toggle]');
+    const btnText = btn.querySelector('.film__toggle-text');
+    const timeEl = film.querySelector('[data-film-time]');
+    const bar = film.querySelector('[data-film-progress]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let userPaused = reduced; // vid minskad rörelse startar den aldrig av sig själv
+    let inView = false;
+
+    video.muted = true;
+
+    const setState = (playing) => {
+      film.classList.toggle('is-playing', playing);
+      btn.setAttribute('aria-pressed', String(playing));
+      btnText.textContent = playing ? 'Pausa' : 'Spela';
+    };
+    video.addEventListener('play', () => setState(true));
+    video.addEventListener('pause', () => setState(false));
+
+    const tryPlay = () => { video.play().catch(() => setState(false)); };
+
+    btn.addEventListener('click', () => {
+      if (video.paused) { userPaused = false; tryPlay(); }
+      else { userPaused = true; video.pause(); }
+    });
+
+    // Tidkod och förloppsstreck
+    const fmt = (s) => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    video.addEventListener('timeupdate', () => {
+      timeEl.textContent = fmt(video.currentTime);
+      if (video.duration) bar.style.transform = `scaleX(${video.currentTime / video.duration})`;
+    });
+
+    // Spela bara när filmen syns
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView && !userPaused) tryPlay();
+      else if (!inView) video.pause();
+    }, { threshold: 0.35 }).observe(frame);
+
+    // Ramen växer från kort till full bredd medan den scrollar mot mitten av skärmen
+    if (!reduced) {
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const r = film.querySelector('.film__stage').getBoundingClientRect();
+        const vh = window.innerHeight;
+        // 0 när scenens överkant är 15 % upp på skärmen, 1 när den nått 10 % från toppen
+        const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.75)));
+        film.style.setProperty('--p', (p * p * (3 - 2 * p)).toFixed(4));
+      };
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     OM HANNA – fun facts. Hovra (mus) öppnar fönstret tillfälligt,
+     klick/tryck låser det öppet. Esc, ×-knappen eller klick utanför stänger.
+     ------------------------------------------------------------------------ */
+  const about = document.querySelector('[data-about]');
+  if (about) {
+    const facts = [...about.querySelectorAll('.fact')];
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let openFact = null;
+    let pinned = false;
+    let closeTimer = null;
+
+    const setState = (fact, open) => {
+      fact.classList.toggle('is-open', open);
+      fact.querySelector('.fact__btn').setAttribute('aria-expanded', String(open));
+      fact.querySelector('.fact__pop').hidden = !open;
+    };
+    const open = (fact, pin) => {
+      clearTimeout(closeTimer);
+      if (openFact && openFact !== fact) setState(openFact, false);
+      if (openFact !== fact) setState(fact, true);
+      openFact = fact;
+      pinned = pin;
+    };
+    const close = (returnFocus) => {
+      clearTimeout(closeTimer);
+      if (!openFact) return;
+      const f = openFact;
+      setState(f, false);
+      openFact = null;
+      pinned = false;
+      if (returnFocus) f.querySelector('.fact__btn').focus();
+    };
+
+    facts.forEach((f) => {
+      f.querySelector('.fact__btn').addEventListener('click', () => {
+        if (openFact === f && pinned) close();
+        else open(f, true);
+      });
+      f.querySelector('.fact__close').addEventListener('click', () => close(true));
+      f.addEventListener('mouseenter', () => {
+        if (canHover.matches) open(f, openFact === f && pinned);
+      });
+      f.addEventListener('mouseleave', () => {
+        if (canHover.matches && !pinned && openFact === f) closeTimer = setTimeout(() => close(), 200);
+      });
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openFact) close(true); });
+    document.addEventListener('click', (e) => { if (openFact && !openFact.contains(e.target)) close(); });
   }
 
   /* ------------------------------------------------------------------------
