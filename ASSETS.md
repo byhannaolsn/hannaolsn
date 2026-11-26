@@ -1,0 +1,88 @@
+# Filer som behövs – landningssidan
+
+Lägg filerna i exakt dessa mappar med exakt dessa namn. Så fort en fil finns på plats ersätter
+den platshållaren automatiskt. Ingen kod behöver ändras. Saknade filer listas i webbläsarens
+konsol (`[by.hannaolsn] Saknade bildfiler`).
+
+Skicka gärna bilderna i full kvalitet. Jag komprimerar och konverterar dem (WebP) innan sidan går live.
+
+---
+
+## 1. Varumärke — `assets/img/brand/`
+
+| Fil | Vad | Format / storlek |
+|---|---|---|
+| ✅ `logo.png` | HO-loggan i vitt, transparent bakgrund | Klar (från Canva, sida 3). 548×240 px. En SVG skulle bli ännu skarpare om den finns |
+| ✅ `stjarna.png` | Massiv femuddig kromstjärna, används till alla stjärnor på startsidan | Klar (från Canva, sida 4) |
+| ✅ `stjarna-*.png` | Övriga kromstjärnor (4-, 5- och 6-uddiga), sparade för kommande sidor | Klara (från Canva, sida 4) |
+| `zebra.jpg` | Zebratextur som fyller namnet "by.hannaolsn" | JPG, ca 2400×1000 px, svartvit och med hög kontrast. Grova ränder blir tydligast i text |
+
+## 2. Hero-bilder — `assets/img/hero/`
+
+Varje bild i headern består av **tre filer** med samma nummer (01, 02, …). Det är 14 bilder.
+Miniatyrraden upprepar sig själv så att den alltid går kant till kant, även på extra breda skärmar.
+Fler eller färre bilder går bra, säg bara till.
+
+| Fil | Vad | Format / storlek |
+|---|---|---|
+| `NN-bakgrund.jpg` | Hela fotot, som det ska se ut | JPG, **liggande 3:2, minst 2400×1600 px** |
+| `NN-person.png` | **Samma foto, samma storlek och beskärning**, men med allt utom personen/personerna borttaget | PNG med transparent bakgrund, **exakt samma pixelmått som bakgrunden** |
+| `NN-miniatyr.jpg` | Liten version till bildraden | JPG, **stående 3:4, 480×640 px** |
+
+**Viktigt för person-filen:** den läggs exakt ovanpå bakgrunden. Det är så namnet och
+stjärnorna hamnar *bakom* personen. Exportera därför båda från samma original, utan att
+beskära eller ändra storlek på bara den ena. I Canva fungerar *Bakgrundsborttagaren*: duplicera
+designen, ta bort bakgrunden och exportera som PNG med transparent bakgrund.
+
+Tänk på kompositionen: namnet ligger ungefär **30–55 % ner** i bilden och sträcker sig över nästan
+hela bredden. Personen behöver alltså överlappa det området för att effekten ska synas.
+På mobil beskärs bilden till stående format. För varje bild kan man ställa in vilken punkt som ska
+hållas i bild (`focus` i `js/main.js`).
+
+Checklista (bild 05 visas när sidan laddas). Alla 14 klara, exporterade från Canva sida 7–48 den 26 nov 2026. Motiven nedan är min tolkning och används som alt-text, rätta gärna:
+
+| Nr | Motiv | bakgrund | person | miniatyr |
+|---|---|:-:|:-:|:-:|
+| 01 | Dansare i vitt framför gyllene draperi | ✅ | ✅ | ✅ |
+| 02 | Brudpar håller varandras händer, kväll | ✅ | ✅ | ✅ |
+| 03 | Man i kamelfärgad kappa, skarpt ljus | ✅ | ✅ | ✅ |
+| 04 | Två dansare med armarna uppsträckta | ✅ | ✅ | ✅ |
+| 05 | Kvinna i vit klänning, varmt ljus **(startbild)** | ✅ | ✅ | ✅ |
+| 06 | Brudpar går ut genom kyrkan | ✅ | ✅ | ✅ |
+| 07 | Man i väst med skugga på väggen | ✅ | ✅ | ✅ |
+| 08 | Brudpar dansar i en dörröppning | ✅ | ✅ | ✅ |
+| 09 | Ung kvinna i rött ljus | ✅ | ✅ | ✅ |
+| 10 | Brudpar firar med armen i luften | ✅ | ✅ | ✅ |
+| 11 | Kvinna med rött hår, varmt ljus | ✅ | ✅ | ✅ |
+| 12 | Dansgrupp på fem i studio | ✅ | ✅ | ✅ |
+| 13 | Kvinna i mörkgrön kostym | ✅ | ✅ | ✅ |
+| 14 | Person i turkos på en äng | ✅ | ✅ | ✅ |
+
+Skicka också en kort beskrivning av varje bild om motiven ovan inte stämmer. De används som
+alt-text för skärmläsare och Google.
+
+## 3. Tjänstekort — `assets/img/tjanster/`
+
+| Fil | Vad | Format / storlek |
+|---|---|---|
+| `portratt.jpg` | Kort 1: Porträtt/portfolio (dansaren mot röd bakgrund) | JPG, **stående 2:3, ca 1200×1800 px** |
+| `kommersiellt.jpg` | Kort 2: Kommersiellt/företag (klädstången) | samma |
+| `brollop.jpg` | Kort 3: Foto/film bröllop (brudparet) | samma |
+
+## 4. Omdömen — `assets/img/omdomen/`
+
+En bild per omdöme, från just den kundens fotografering. Bilden byts tillsammans med citatet.
+
+| Fil | Vad | Format / storlek |
+|---|---|---|
+| `01.jpg` | Till omdöme 1 (just nu: bröllop) | JPG, **stående 4:5, ca 1200×1500 px** |
+| `02.jpg` | Till omdöme 2 (just nu: porträtt) | samma |
+| `03.jpg` | Till omdöme 3 (just nu: kommersiellt) | samma |
+
+Skicka också själva citaten: text, namn och typ av fotografering + ort. Fler eller färre omdömen går bra.
+
+## 5. Bra att ha senare
+
+- Favicon: loggan som kvadratisk PNG eller SVG, minst 512×512 px
+- Delningsbild för sociala medier: 1200×630 px JPG
+- Texter till Tjänster, Bakom kameran och Kontakt

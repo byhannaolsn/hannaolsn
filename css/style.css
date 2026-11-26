@@ -1,0 +1,648 @@
+/* ==========================================================================
+   by.hannaolsn – grundstil
+   Grafisk profil: röd #56151e · svart #000 · krämvit #fcf2e6 · neongrön #afd825
+   Titlar: League Spartan · Brödtext: Helvetica
+   ========================================================================== */
+
+:root {
+  /* Färger */
+  --red: #56151e;
+  --black: #000000;
+  --cream: #fcf2e6;
+  --green: #afd825;
+  --ink-soft: #1c1c1c;
+
+  /* Typsnitt */
+  --font-display: "League Spartan", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Typskala (flytande – skalar mellan mobil och desktop) */
+  --fs-micro: 0.8125rem;                                  /* 13px – meny, etiketter, överrubriker */
+  --fs-body: 1.0625rem;                                   /* 17px – brödtext */
+  --fs-h2: clamp(2.25rem, 1.2rem + 4.4vw, 4.5rem);        /* sektionsrubriker */
+  --fs-card: clamp(1.6rem, 1rem + 1.9vw, 2.5rem);         /* rubrik i bildkort */
+  --fs-name: clamp(2.5rem, 14.8vw, 16.5rem);              /* "by.hannaolsn" – ordet är ~5.6em brett, så det ryms alltid inom marginalerna */
+
+  --tracking-caps: 0.18em;                                /* spärrning för versaler i brödfont */
+
+  /* Layout */
+  --gutter: clamp(1rem, 6vw, 6.75rem);
+  --max: 1240px;
+  --radius: clamp(1.75rem, 3.5vw, 3rem);
+
+  /* Rörelse */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Bas ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  padding: .75rem 1rem; background: var(--green); color: var(--black);
+  font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+
+.container { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+
+/* ---------- Stjärnor (stop motion: hoppar mellan två lägen varje sekund) ---------- */
+.star {
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 55%;
+  animation: star-tick 2s steps(1, end) infinite;   /* 1 s i varje läge; steps(1) = ingen mjuk övergång */
+  animation-delay: var(--delay, 0s);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .25));
+  user-select: none;
+  pointer-events: none;
+}
+@keyframes star-tick {
+  0%   { transform: rotate(0deg); }
+  50%  { transform: rotate(var(--tilt, 12deg)); }
+}
+
+/* ==========================================================================
+   Sidhuvud
+   ========================================================================== */
+.site-header {
+  position: absolute; inset: 0 0 auto; z-index: 20;
+  padding-block: clamp(1rem, 2.6vw, 2.25rem);
+}
+.nav {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+.nav__list { display: flex; gap: clamp(1.5rem, 4.5vw, 4rem); }
+.nav__list--left { justify-content: flex-end; }
+.nav__list--right { justify-content: flex-start; }
+
+.nav__list a {
+  position: relative;
+  display: inline-block;
+  padding-block: .6rem;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav__list a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .3rem;
+  height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .35s var(--ease-out);
+}
+.nav__list a:hover::after,
+.nav__list a[aria-current="page"]::after { transform: scaleX(1); }
+
+.nav__logo img { height: clamp(36px, 3.6vw, 48px); width: auto; }
+
+.nav__toggle {
+  display: none;
+  min-height: 44px; padding: 0 .25rem;
+  background: none; border: 0; color: var(--cream); cursor: pointer;
+  font: inherit; font-size: var(--fs-micro); letter-spacing: var(--tracking-caps); text-transform: uppercase;
+}
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--gutter);
+  background: var(--red);
+}
+.mobile-menu[hidden] { display: none; }
+.mobile-menu ul { display: grid; gap: .5rem; }
+.mobile-menu a {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(2.25rem, 11vw, 3.5rem); line-height: 1.05; letter-spacing: -.035em;
+  text-transform: uppercase; text-decoration: none;
+}
+.mobile-menu a[aria-current="page"] { color: var(--green); }
+.mobile-menu__close {
+  position: absolute; top: 1.25rem; right: var(--gutter);
+  min-height: 44px; background: none; border: 0; color: var(--cream); cursor: pointer;
+  font: inherit; font-size: var(--fs-micro); letter-spacing: var(--tracking-caps); text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .nav { grid-template-columns: auto 1fr auto; }
+  .nav__list { display: none; }
+  .nav__toggle { display: block; grid-column: 3; }
+  .nav__logo { grid-column: 1; grid-row: 1; }
+}
+
+/* ==========================================================================
+   Hero
+   Z-ordning: bakgrund 0 · skugga 1 · namn/stjärnor 2 · person 3 · miniatyrer 4
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 1100px;
+  overflow: hidden;
+  background: var(--red);
+  isolation: isolate;
+}
+.hero__layer { position: absolute; inset: 0; }
+.hero__layer--bg { z-index: 0; }
+.hero__layer--person { z-index: 3; pointer-events: none; }
+
+.hero__img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+.hero__img.is-active { opacity: 1; }
+
+/* Diskret mörkning upptill så menyn alltid går att läsa */
+.hero__shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 24%);
+}
+
+/* Mjukt mörkt band bakom namnet, styrs per bild med `dampa` i main.js.
+   Ligger under person-lagret, så personen själv mörkas aldrig. */
+.hero__dim {
+  position: absolute; z-index: 1; pointer-events: none;
+  left: 0; right: 0;
+  top: calc(var(--name-top, 31%) - 14%);
+  height: 42%;
+  background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(0,0,0,.85), rgba(0,0,0,.45) 55%, rgba(0,0,0,0) 100%);
+  opacity: var(--dim, 0);
+  transition: opacity .7s ease, top .7s ease;
+}
+
+.hero__brand {
+  position: absolute; z-index: 2;
+  left: var(--gutter); right: var(--gutter);
+  top: var(--name-top, 31%);
+  transition: top .7s ease;
+  /* Gruppen (rubrik + namn) centreras som en enhet; rubriken
+     ligger kvar låst vid namnets vänsterkant */
+  display: grid;
+  justify-content: center;
+  text-align: left;
+}
+.hero__eyebrow {
+  margin: 0 0 .9em .35em;         /* .35em = optiskt i linje med "b":et */
+  font-size: var(--fs-micro);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0,0,0,.25);
+}
+/* Namnet i zebra: textur klipps ut av bokstäverna.
+   Första bilden är den riktiga texturen – saknas den syns platshållaren under. */
+.hero__name {
+  width: fit-content;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-name);
+  line-height: .82;
+  letter-spacing: -.04em;
+  padding-bottom: .1em;           /* plats för g/y-nedstaplar i texturen */
+  color: transparent;
+  background-image: url("../assets/img/brand/zebra.jpg"), url("../assets/placeholders/zebra.svg");
+  background-size: cover, cover;
+  background-position: center, center;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero__stars {
+  position: absolute; z-index: 2;
+  top: 17%; right: 13%;
+  width: clamp(72px, 8vw, 112px);
+  aspect-ratio: 1;
+}
+.hero__stars .star { position: absolute; }
+/* --delay -1s = motsatt takt, --tilt = åt vilket håll och hur mycket */
+.star--1 { width: 38%; left: 0;   top: 30%; --delay: 0s;    --tilt: -12deg; }
+.star--2 { width: 46%; left: 44%; top: 0;   --delay: -1s;   --tilt: 12deg; }
+.star--3 { width: 38%; left: 52%; top: 54%; --delay: 0s;    --tilt: 10deg; }
+
+/* Miniatyrer */
+.hero__thumbs {
+  position: absolute; z-index: 4;
+  left: 0; right: 0;
+  /* 61 % ner, men aldrig så lågt att "Boka Hanna" under raden trängs bort */
+  top: min(61%, calc(100% - var(--radius) - var(--t) * 1.62 - 5rem));
+  display: flex; align-items: flex-start;
+  gap: clamp(.5rem, 1.3vw, 1rem);
+  padding: 0 var(--gutter) 2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.hero__thumbs::-webkit-scrollbar { display: none; }
+/* Raden upprepas i tre set (kopia · original · kopia) så att den alltid
+   går kant till kant. Vid "hoppet" tillbaka till mittensetet stängs
+   animationerna av ett ögonblick så att det inte syns. */
+.hero__thumbs.is-jumping .thumb { transition: none; }
+
+.hero { --t: clamp(68px, 9.6vw, 124px); }   /* miniatyrstorlek */
+.thumb {
+  flex: 0 0 auto;
+  width: var(--t); height: var(--t);
+  padding: 0; border: 0; background: rgba(0,0,0,.15);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  transition: width .45s var(--ease-out), height .45s var(--ease-out), transform .3s var(--ease-out), box-shadow .3s;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb:hover { transform: translateY(-4px); }
+.thumb.is-active {
+  width: calc(var(--t) * 1.45);
+  height: calc(var(--t) * 1.62);
+  box-shadow: 0 16px 36px rgba(0,0,0,.35);
+  transform: none;
+  cursor: default;
+}
+/* Ingen fokusram – vald bild markeras redan genom att den blir större */
+.thumb:focus, .thumb:focus-visible { outline: none; }
+
+@media (max-width: 760px) {
+  .hero { min-height: 560px; }
+  .hero__brand { top: var(--name-top, 30%); }
+  .hero__dim { top: calc(var(--name-top, 30%) - 12%); }
+  .hero__layer--person { display: none; }   /* personen skulle täcka hela namnet */
+  .hero__stars { top: 15%; right: 8%; }
+  .hero__thumbs { top: auto; bottom: calc(var(--radius) + 4.25rem); padding-bottom: 0; }
+}
+
+/* Liten text med en linje som "droppar" ner mot tjänstekorten */
+.scroll-cue {
+  position: absolute; z-index: 4;
+  left: 50%; bottom: calc(var(--radius) + .5rem);
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  padding: .25rem .5rem;
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgba(0,0,0,.35);
+}
+.scroll-cue__text {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.scroll-cue__line {
+  position: relative; overflow: hidden;
+  width: 1px; height: clamp(24px, 2.6vw, 34px);
+  background: rgba(252, 242, 230, .28);
+}
+.scroll-cue__line::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--cream);
+  transform: translateY(-100%);
+  animation: cue-drip 1.9s var(--ease-out) infinite;
+}
+.scroll-cue:hover .scroll-cue__line::after { background: var(--green); }
+@keyframes cue-drip {
+  0%   { transform: translateY(-100%); }
+  55%  { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* ==========================================================================
+   Tjänster
+   ========================================================================== */
+.services {
+  position: relative; z-index: 5;
+  margin-top: calc(-1 * var(--radius));
+  padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(3.5rem, 8vw, 6rem);
+  background: var(--cream);
+  color: var(--red);
+  border-radius: var(--radius);
+}
+main { padding-bottom: clamp(3rem, 10vw, 8rem); }
+
+.services__title {
+  margin: 0 0 .1em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  line-height: .9;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+
+.services__cards { position: relative; }
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(.5rem, 1vw, .75rem);
+}
+
+.service-card {
+  display: block;
+  color: var(--black);
+  text-decoration: none;
+}
+.service-card__media {
+  position: relative; display: block;
+  aspect-ratio: 2 / 3.1;
+  overflow: hidden;
+  background: #eadfd1;
+}
+.service-card__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1s var(--ease-out);
+}
+.service-card__overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  color: var(--cream);
+  background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.55) 38%, rgba(0,0,0,.12) 72%, rgba(0,0,0,0) 100%);
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+.service-card__heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-card);
+  line-height: .92;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  transform: translateY(14px);
+  transition: transform .55s var(--ease-out);
+}
+.service-card__more {
+  margin-top: .9rem;
+  font-size: .75rem;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  transform: translateY(14px);
+  transition: transform .55s var(--ease-out) .05s;
+}
+.service-card__more span { display: inline-block; transition: transform .3s var(--ease-out); }
+
+.service-card:hover .service-card__overlay,
+.service-card:focus-visible .service-card__overlay { opacity: 1; }
+.service-card:hover .service-card__heading,
+.service-card:hover .service-card__more,
+.service-card:focus-visible .service-card__heading,
+.service-card:focus-visible .service-card__more { transform: none; }
+.service-card:hover .service-card__media img { transform: scale(1.04); }
+.service-card:hover .service-card__more span { transform: translateX(4px); }
+
+.service-card__label {
+  display: block;
+  margin-top: .65rem;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+/* Pekskärmar saknar hover – visa texten direkt */
+@media (hover: none) {
+  .service-card__overlay { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,0) 55%); }
+  .service-card__heading, .service-card__more { transform: none; }
+}
+
+.services__star { --size: clamp(38px, 3.8vw, 52px); position: absolute; width: var(--size); }
+.services__star--top    { top: calc(var(--size) / -2); right: calc(var(--size) / -2); --delay: -1s; --tilt: -12deg; }
+/* Mitt på vänsterkanten av första bilden, i nedre halvan */
+.services__star--bottom { left: calc(var(--size) / -2); top: calc(70% - var(--size) / 2); --delay: 0s; --tilt: 12deg; }
+
+.services__cta { display: flex; justify-content: center; margin-top: clamp(3rem, 6vw, 4.5rem); }
+
+/* Mobil: korten blir en svepbar rad */
+@media (max-width: 760px) {
+  .services__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+  .services__grid::-webkit-scrollbar { display: none; }
+  .services__grid > li { scroll-snap-align: start; }
+  .services__star--top { top: -3.2rem; right: 0; }
+  .services__star--bottom { display: none; }
+}
+
+/* ==========================================================================
+   Omdömen
+   Röd panel med en lutande bild till vänster och citatet till höger.
+   Alla citat ligger i samma rutnätscell så panelen inte hoppar i höjd.
+   ========================================================================== */
+.testimonials {
+  position: relative;
+  margin-top: clamp(.5rem, 1vw, .75rem);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  background: var(--red);
+  color: var(--cream);
+  border-radius: var(--radius);
+}
+.testimonials__eyebrow {
+  margin: 0 0 .8em .2em;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--green);
+}
+.testimonials__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  line-height: .9;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+
+.testimonials__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.testimonials__media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  transform: rotate(-3deg);
+  background: #3d0e15;
+  box-shadow: 0 24px 50px rgba(0,0,0,.35);
+}
+.testimonials__media > img:not(.star) {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity .7s ease, transform 1.1s var(--ease-out);
+}
+.testimonials__media > img.is-active { opacity: 1; transform: none; }
+.testimonials__star {
+  --size: clamp(48px, 5vw, 72px);
+  position: absolute; z-index: 1;
+  width: var(--size);
+  top: calc(var(--size) / -2); right: calc(var(--size) / -2.4);
+  --tilt: 14deg;
+}
+
+.testimonials__mark {
+  display: block;
+  height: .42em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(6rem, 4rem + 7vw, 11rem);
+  line-height: .8;
+  color: var(--green);
+}
+
+.testimonials__list { display: grid; }
+.testimonial {
+  grid-area: 1 / 1;
+  opacity: 0; visibility: hidden;
+  transform: translateY(18px);
+  transition: opacity .5s ease, transform .7s var(--ease-out), visibility 0s .5s;
+}
+.testimonial.is-active {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .5s ease .15s, transform .7s var(--ease-out) .15s, visibility 0s;
+}
+.testimonial__quote { margin: 0; }
+.testimonial__quote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.55rem, 1rem + 1.9vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  text-wrap: pretty;
+}
+.testimonial__who {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.testimonial__name { font-weight: 700; }
+.testimonial__meta { opacity: .7; }
+
+.testimonials__controls {
+  display: flex; align-items: center; gap: 1.25rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+.testimonials__btn {
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border: 1px solid rgba(252, 242, 230, .45);
+  border-radius: 50%;
+  background: transparent; color: var(--cream);
+  font-size: 1.1rem; line-height: 1;
+  cursor: pointer;
+  transition: background .3s, color .3s, border-color .3s;
+}
+.testimonials__btn:hover { background: var(--cream); border-color: var(--cream); color: var(--red); }
+.testimonials__count {
+  margin: 0;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+  .testimonials__stage { grid-template-columns: 1fr; }
+  .testimonials__media { width: 78%; justify-self: center; transform: rotate(-2deg); }
+  .testimonials__star { right: calc(var(--size) / -3); }
+}
+
+/* ==========================================================================
+   Kromknapp
+   ========================================================================== */
+.btn-chrome {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 64px;
+  padding: .45rem;
+  border-radius: 999px;
+  text-decoration: none;
+  background: linear-gradient(180deg, #fdfdfd 0%, #cfcfcf 30%, #9c9c9c 52%, #e9e9e9 70%, #a9a9a9 100%);
+  box-shadow:
+    0 0 0 1px #8a8a8a,
+    0 10px 24px rgba(0,0,0,.18),
+    0 2px 4px rgba(0,0,0,.18);
+  transition: transform .3s var(--ease-out), box-shadow .3s;
+}
+.btn-chrome > span {
+  position: relative; overflow: hidden;
+  display: block;
+  padding: .55em 1.4em .45em;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.15rem);
+  letter-spacing: -.045em;
+  line-height: 1;
+  color: #5e5e5e;
+  text-shadow: 0 1px 0 rgba(255,255,255,.9), 0 -1px 0 rgba(0,0,0,.25);
+  background: linear-gradient(180deg, #e2e2e2 0%, #f8f8f8 22%, #c4c4c4 55%, #dedede 78%, #b5b5b5 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.95),
+    inset 0 -3px 6px rgba(0,0,0,.22),
+    0 0 0 1px rgba(0,0,0,.25);
+}
+/* Glans som sveper förbi vid hover */
+.btn-chrome > span::after {
+  content: ""; position: absolute; inset: -20% auto -20% -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent);
+  transform: skewX(-20deg) translateX(0);
+  transition: transform .8s var(--ease-out);
+}
+.btn-chrome:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #8a8a8a, 0 16px 32px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.18); }
+.btn-chrome:hover > span::after { transform: skewX(-20deg) translateX(520%); }
+.btn-chrome:active { transform: translateY(0); }
+
+/* ==========================================================================
+   Minskad rörelse
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .star, .scroll-cue__line::after { animation: none; }
+  .scroll-cue__line::after { transform: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}

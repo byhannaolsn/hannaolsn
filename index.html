@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>by.hannaolsn – foto- och videograf i Skåne</title>
+  <meta name="description" content="Foto- och videograf i Skåne. Porträtt och portfolio, kommersiellt och företag, foto och film för bröllop.">
+  <meta name="theme-color" content="#56151e">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
+
+  <!-- ============ SIDHUVUD / MENY ============ -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Huvudmeny">
+      <ul class="nav__list nav__list--left">
+        <li><a href="index.html" aria-current="page">Start</a></li>
+        <li><a href="tjanster.html">Tjänster</a></li>
+      </ul>
+
+      <a class="nav__logo" href="index.html">
+        <img src="assets/img/brand/logo.png" alt="by.hannaolsn – till startsidan"
+             data-ph-kind="logo" data-ph-label="logo.png" width="110" height="48">
+      </a>
+
+      <ul class="nav__list nav__list--right">
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobilmeny">Meny</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobilmeny" hidden>
+      <button class="mobile-menu__close" type="button">Stäng</button>
+      <ul>
+        <li><a href="index.html" aria-current="page">Start</a></li>
+        <li><a href="tjanster.html">Tjänster</a></li>
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="innehall">
+    <!-- ============ HERO ============
+         Lager (bakifrån och fram):
+         1. bakgrundsfoto  2. namn, rubrik och stjärnor  3. urklippt person  4. miniatyrer
+         Bilderna fylls i av js/main.js utifrån HERO_SLIDES. -->
+    <section class="hero" aria-label="Utvalda bilder">
+      <div class="hero__layer hero__layer--bg" data-hero-bg>
+        <img class="hero__img" alt="" decoding="async">
+        <img class="hero__img" alt="" decoding="async">
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__dim" aria-hidden="true"></div>
+
+      <div class="hero__brand">
+        <p class="hero__eyebrow">Foto- och videograf i Skåne</p>
+        <h1 class="hero__name">by.hannaolsn</h1>
+      </div>
+
+      <div class="hero__stars" aria-hidden="true">
+        <img class="star star--1" src="assets/img/brand/stjarna.png" data-fallback="assets/placeholders/stjarna.svg" alt="">
+        <img class="star star--2" src="assets/img/brand/stjarna.png" data-fallback="assets/placeholders/stjarna.svg" alt="">
+        <img class="star star--3" src="assets/img/brand/stjarna.png" data-fallback="assets/placeholders/stjarna.svg" alt="">
+      </div>
+
+      <div class="hero__layer hero__layer--person" data-hero-person aria-hidden="true">
+        <img class="hero__img" alt="" decoding="async">
+        <img class="hero__img" alt="" decoding="async">
+      </div>
+
+      <!-- Den synliga bildbeskrivningen för skärmläsare (uppdateras vid byte) -->
+      <p class="visually-hidden" aria-live="polite" data-hero-caption></p>
+
+      <div class="hero__thumbs" role="group" aria-label="Välj bild" data-hero-thumbs></div>
+
+      <!-- Pil ner mot tjänstekorten -->
+      <a class="scroll-cue" href="#tjanster">
+        <span class="scroll-cue__text">Boka Hanna</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============ TJÄNSTER ============ -->
+    <section class="services" id="tjanster" aria-labelledby="tjanster-rubrik">
+      <div class="container">
+        <h2 class="services__title" id="tjanster-rubrik">Jag behöver Hanna för</h2>
+
+        <div class="services__cards">
+          <ul class="services__grid">
+            <li>
+              <a class="service-card" href="tjanster.html#portratt">
+                <span class="service-card__media">
+                  <img src="assets/img/tjanster/portratt.jpg" alt="" loading="lazy"
+                       data-ph-kind="photo" data-ph-label="tjanster/portratt.jpg" width="1200" height="1800">
+                  <span class="service-card__overlay" aria-hidden="true">
+                    <span class="service-card__heading">Porträtt &amp; portfolio</span>
+                    <span class="service-card__more">Läs mer <span>→</span></span>
+                  </span>
+                </span>
+                <span class="service-card__label">Porträtt/portfolio</span>
+              </a>
+            </li>
+            <li>
+              <a class="service-card" href="tjanster.html#kommersiellt">
+                <span class="service-card__media">
+                  <img src="assets/img/tjanster/kommersiellt.jpg" alt="" loading="lazy"
+                       data-ph-kind="photo" data-ph-label="tjanster/kommersiellt.jpg" width="1200" height="1800">
+                  <span class="service-card__overlay" aria-hidden="true">
+                    <span class="service-card__heading">Kommersiellt &amp; företag</span>
+                    <span class="service-card__more">Läs mer <span>→</span></span>
+                  </span>
+                </span>
+                <span class="service-card__label">Kommersiellt/företag</span>
+              </a>
+            </li>
+            <li>
+              <a class="service-card" href="tjanster.html#brollop">
+                <span class="service-card__media">
+                  <img src="assets/img/tjanster/brollop.jpg" alt="" loading="lazy"
+                       data-ph-kind="photo" data-ph-label="tjanster/brollop.jpg" width="1200" height="1800">
+                  <span class="service-card__overlay" aria-hidden="true">
+                    <span class="service-card__heading">Foto &amp; film bröllop</span>
+                    <span class="service-card__more">Läs mer <span>→</span></span>
+                  </span>
+                </span>
+                <span class="service-card__label">Foto/film bröllop</span>
+              </a>
+            </li>
+          </ul>
+
+          <img class="star services__star services__star--top" src="assets/img/brand/stjarna-6-rund.png" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true">
+          <img class="star services__star services__star--bottom" src="assets/img/brand/stjarna-6-rund.png" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true">
+        </div>
+
+        <div class="services__cta">
+          <a class="btn-chrome" href="tjanster.html"><span>läs om alla tjänster</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OMDÖMEN ============
+         Ett omdöme = en <li> i listan + en bild i figuren, i samma ordning.
+         Bilderna läggs i assets/img/omdomen/ (stående 4:5, ca 1200×1500 px). -->
+    <section class="testimonials" id="omdomen" aria-labelledby="omdomen-rubrik" data-testimonials>
+      <div class="container">
+        <header class="testimonials__head">
+          <p class="testimonials__eyebrow">Omdömen</p>
+          <h2 class="testimonials__title" id="omdomen-rubrik">Snällt sagt</h2>
+        </header>
+
+        <div class="testimonials__stage">
+          <figure class="testimonials__media" aria-hidden="true">
+            <img class="is-active" src="assets/img/omdomen/01.jpg" alt="" loading="lazy"
+                 data-ph-kind="photo" data-ph-label="omdomen/01.jpg" width="1200" height="1500">
+            <img src="assets/img/omdomen/02.jpg" alt="" loading="lazy"
+                 data-ph-kind="photo" data-ph-label="omdomen/02.jpg" width="1200" height="1500">
+            <img src="assets/img/omdomen/03.jpg" alt="" loading="lazy"
+                 data-ph-kind="photo" data-ph-label="omdomen/03.jpg" width="1200" height="1500">
+            <img class="star testimonials__star" src="assets/img/brand/stjarna-4-spets.png" data-fallback="assets/placeholders/stjarna.svg" alt="">
+          </figure>
+
+          <div class="testimonials__body">
+            <span class="testimonials__mark" aria-hidden="true">“</span>
+
+            <ul class="testimonials__list">
+              <li class="testimonial is-active">
+                <blockquote class="testimonial__quote">
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor, ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
+                </blockquote>
+                <p class="testimonial__who">
+                  <span class="testimonial__name">Sara &amp; Johan</span>
+                  <span class="testimonial__meta">Bröllop · Österlen</span>
+                </p>
+              </li>
+              <li class="testimonial">
+                <blockquote class="testimonial__quote">
+                  <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat.</p>
+                </blockquote>
+                <p class="testimonial__who">
+                  <span class="testimonial__name">Ella Lindqvist</span>
+                  <span class="testimonial__meta">Porträtt · Malmö</span>
+                </p>
+              </li>
+              <li class="testimonial">
+                <blockquote class="testimonial__quote">
+                  <p>Curabitur pretium tincidunt lacus, nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit.</p>
+                </blockquote>
+                <p class="testimonial__who">
+                  <span class="testimonial__name">Studio Nord</span>
+                  <span class="testimonial__meta">Kommersiellt · Lund</span>
+                </p>
+              </li>
+            </ul>
+
+            <div class="testimonials__controls">
+              <button class="testimonials__btn" type="button" data-dir="-1" aria-label="Föregående omdöme">←</button>
+              <p class="testimonials__count" aria-live="polite"><span data-count>01</span> / <span data-total>03</span></p>
+              <button class="testimonials__btn" type="button" data-dir="1" aria-label="Nästa omdöme">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
