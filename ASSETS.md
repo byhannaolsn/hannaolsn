@@ -15,7 +15,7 @@ Skicka gärna bilderna i full kvalitet. Jag komprimerar och konverterar dem (Web
 | ✅ `logo.png` | HO-loggan i vitt, transparent bakgrund | Klar (från Canva, sida 3). 548×240 px. En SVG skulle bli ännu skarpare om den finns |
 | ✅ `stjarna.png` | Massiv femuddig kromstjärna, används till alla stjärnor på startsidan | Klar (från Canva, sida 4) |
 | ✅ `stjarna-*.png` | Övriga kromstjärnor (4-, 5- och 6-uddiga), sparade för kommande sidor | Klara (från Canva, sida 4) |
-| `zebra.jpg` | Zebratextur som fyller namnet "by.hannaolsn" | JPG, ca 2400×1000 px, svartvit och med hög kontrast. Grova ränder blir tydligast i text |
+| ✅ `zebra.jpg` | Zebratextur som fyller namnet "by.hannaolsn" | Klar (från Canva, sida 49). 2400×1000 px |
 
 ## 2. Hero-bilder — `assets/img/hero/`
 
@@ -65,9 +65,9 @@ alt-text för skärmläsare och Google.
 
 | Fil | Vad | Format / storlek |
 |---|---|---|
-| `portratt.jpg` | Kort 1: Porträtt/portfolio (dansaren mot röd bakgrund) | JPG, **stående 2:3, ca 1200×1800 px** |
-| `kommersiellt.jpg` | Kort 2: Kommersiellt/företag (klädstången) | samma |
-| `brollop.jpg` | Kort 3: Foto/film bröllop (brudparet) | samma |
+| ✅ `portratt.jpg` | Kort 1: Porträtt/portfolio (par som poserar i vatten, svartvitt) | Klar (från Canva, sida 50). 1200×1800 px |
+| ✅ `kommersiellt.jpg` | Kort 2: Kommersiellt/företag (kvinna i skinnjacka, kväll i staden) | Klar (sida 51) |
+| ✅ `brollop.jpg` | Kort 3: Foto/film bröllop (brudpar som kysser varandra, svartvitt) | Klar (sida 52) |
 
 ## 4. Omdömen — `assets/img/omdomen/`
 
