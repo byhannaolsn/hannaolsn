@@ -1,0 +1,4 @@
+.DS_Store
+# Originalexporter – bara WebP pushas
+assets/img/**/*.jpg
+assets/img/**/*.png

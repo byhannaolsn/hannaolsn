@@ -7,9 +7,9 @@
   /* ------------------------------------------------------------------------
      HERO-BILDER
      Varje bild behöver tre filer i assets/img/hero/:
-       NN-bakgrund.jpg  – hela fotot
-       NN-person.png    – samma foto, samma storlek, bakgrunden borttagen
-       NN-miniatyr.jpg  – liten stående version till raden
+       NN-bakgrund.webp  – hela fotot
+       NN-person.webp    – samma foto, samma storlek, bakgrunden borttagen
+       NN-miniatyr.webp  – liten stående version till raden
      alt   = beskrivning för skärmläsare (skriv om när riktiga bilder finns)
      focus = vilken del av bilden som ska hållas i bild när den beskärs
              på smala skärmar, t.ex. '50% 30%' (vågrätt, lodrätt)
@@ -50,9 +50,9 @@
   const HERO_DIR = 'assets/img/hero/';
 
   const pathsFor = (s) => ({
-    bg:     s.bg     || `${HERO_DIR}${s.id}-bakgrund.jpg`,
-    person: s.person || `${HERO_DIR}${s.id}-person.png`,
-    thumb:  s.thumb  || `${HERO_DIR}${s.id}-miniatyr.jpg`,
+    bg:     s.bg     || `${HERO_DIR}${s.id}-bakgrund.webp`,
+    person: s.person || `${HERO_DIR}${s.id}-person.webp`,
+    thumb:  s.thumb  || `${HERO_DIR}${s.id}-miniatyr.webp`,
   });
 
   /* ------------------------------------------------------------------------
@@ -321,8 +321,8 @@
       // så där visas aldrig urklippet (och PNG-filen laddas inte ens).
       const useCutout = s.urklipp !== false && !narrow.matches;
       await Promise.all([
-        loadInto(bg, p.bg, placeholder('bg', `${s.id}-bakgrund.jpg`, i)),
-        useCutout && loadInto(person, p.person, placeholder('person', `${s.id}-person.png`, i)),
+        loadInto(bg, p.bg, placeholder('bg', `${s.id}-bakgrund.webp`, i)),
+        useCutout && loadInto(person, p.person, placeholder('person', `${s.id}-person.webp`, i)),
       ]);
       if (ticket !== request) return;
 
