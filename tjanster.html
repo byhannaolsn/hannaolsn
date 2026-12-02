@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tjänster – by.hannaolsn</title>
+  <meta name="description" content="Välj din Hanna: porträtt och portfolio, kommersiellt och företag eller foto och film för bröllop i Skåne.">
+  <meta name="theme-color" content="#56151e">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261202f">
+  <link rel="stylesheet" href="css/tjanster.css?v=20261202f">
+</head>
+<body class="page-tjanster">
+  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
+
+  <!-- ============ SIDHUVUD / MENY ============ -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Huvudmeny">
+      <ul class="nav__list nav__list--left">
+        <li><a href="index.html">Start</a></li>
+        <li class="nav__has-sub">
+          <a href="tjanster.html" aria-haspopup="true" aria-current="page">Tjänster <span class="nav__caret" aria-hidden="true">▾</span></a>
+          <ul class="nav__sub">
+            <li><a href="tjanster.html#portratt">Porträtt &amp; portfolio</a></li>
+            <li><a href="tjanster.html#kommersiellt">Kommersiellt &amp; företag</a></li>
+            <li><a href="tjanster.html#brollop">Foto &amp; film bröllop</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <a class="nav__logo" href="index.html">
+        <img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan"
+             data-ph-kind="logo" data-ph-label="logo.webp" width="110" height="48">
+      </a>
+
+      <ul class="nav__list nav__list--right">
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobilmeny">Meny</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobilmeny" hidden>
+      <button class="mobile-menu__close" type="button">Stäng</button>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="tjanster.html" aria-current="page">Tjänster</a>
+          <ul class="mobile-menu__sub">
+            <li><a href="tjanster.html#portratt">Porträtt</a></li>
+            <li><a href="tjanster.html#kommersiellt">Företag</a></li>
+            <li><a href="tjanster.html#brollop">Bröllop</a></li>
+          </ul>
+        </li>
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="innehall">
+    <!-- ============ VÄLJ DIN HANNA ============
+         Ett "character select" i spelstil. Varje avatar har samma nyckel
+         (portratt / kommersiellt / brollop) på fyra ställen:
+           1. knappen i avatarraden      data-avatar-tab="nyckel"
+           2. bilden på scenen           data-avatar-img="nyckel"
+           3. statuskortet till höger    data-avatar-card="nyckel"
+           4. detaljpanelen längre ner   data-avatar-detail="nyckel"
+         Adressen tjanster.html#nyckel öppnar sidan med den avataren vald.
+         Bilder: assets/img/tjanster/avatar-nyckel.webp – urklippt, transparent
+         bakgrund, HELFIGUR, beskuren tätt runt figuren (nu ca 430×1528 px), fötterna ska nudda nederkanten
+         så att hon står på platån. Rekvisitan runt omkring byts i stage__props. -->
+    <section class="select" id="valj" aria-labelledby="valj-rubrik" data-avatar-select data-theme="portratt">
+      <div class="container">
+        <header class="select__head">
+          <p class="select__eyebrow">Tjänster</p>
+          <h1 class="select__title" id="valj-rubrik">Välj din Hanna</h1>
+        </header>
+
+        <div class="select__grid">
+          <!-- 1. Avatarraden -->
+          <div class="select__tabs" role="tablist" aria-label="Välj tjänst">
+            <button class="avatar-tab" type="button" role="tab" id="flik-portratt" aria-controls="kort-portratt" aria-selected="true" data-avatar-tab="portratt">
+              <span class="avatar-tab__pic"><img src="assets/img/tjanster/avatar-portratt.webp" alt="" style="--t: 5.6%; --l: 15.1%" data-avatar-src="portratt"></span>
+              <img class="star avatar-tab__star" src="assets/img/brand/stjarna-4-spets.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true">
+              <span class="avatar-tab__text"><span class="avatar-tab__lvl">01</span>Porträtt-Hanna</span>
+            </button>
+            <button class="avatar-tab" type="button" role="tab" id="flik-kommersiellt" aria-controls="kort-kommersiellt" aria-selected="false" tabindex="-1" data-avatar-tab="kommersiellt">
+              <span class="avatar-tab__pic"><img src="assets/img/tjanster/avatar-kommersiellt.webp" alt="" style="--t: 8.4%; --l: 15.7%" data-avatar-src="kommersiellt"></span>
+              <img class="star avatar-tab__star" src="assets/img/brand/stjarna-4-spets.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true">
+              <span class="avatar-tab__text"><span class="avatar-tab__lvl">02</span>Företags-Hanna</span>
+            </button>
+            <button class="avatar-tab" type="button" role="tab" id="flik-brollop" aria-controls="kort-brollop" aria-selected="false" tabindex="-1" data-avatar-tab="brollop">
+              <span class="avatar-tab__pic"><img src="assets/img/tjanster/avatar-brollop.webp" alt="" style="--t: 5%; --l: 10%" data-avatar-src="brollop"></span>
+              <img class="star avatar-tab__star" src="assets/img/brand/stjarna-4-spets.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true">
+              <span class="avatar-tab__text"><span class="avatar-tab__lvl">03</span>Bröllops-Hanna</span>
+            </button>
+          </div>
+
+          <!-- 2. Scenen: avataren i helfigur på en platå, med rekvisita som svävar runt.
+               Rekvisitan är emojis i prototypen. Byt <span> mot <img> (t.ex. krom-
+               eller 3D-urklipp) när riktiga bilder finns. --x/--y = placering i %,
+               --d = fördröjning, --r = lutning. -->
+          <div class="stage" data-stage>
+            <span class="stage__beam" aria-hidden="true"></span>
+
+            <div class="stage__props" aria-hidden="true">
+              <div class="props is-active" data-props="portratt">
+                <span class="prop" style="--x: 12%; --y: 20%; --r: -12deg">📸</span>
+                <span class="prop" style="--x: 84%; --y: 16%; --d: .08s; --r: 10deg">🪞</span>
+                <span class="prop" style="--x: 6%;  --y: 37%; --d: .16s; --r: 8deg">💡</span>
+                <span class="prop" style="--x: 90%; --y: 48%; --d: .24s; --r: -8deg">🎞️</span>
+                <span class="prop" style="--x: 24%; --y: 6%; --d: .32s">✨</span>
+              </div>
+              <div class="props" data-props="kommersiellt">
+                <span class="prop" style="--x: 12%; --y: 20%; --r: -10deg">💼</span>
+                <span class="prop" style="--x: 84%; --y: 16%;   --d: .08s; --r: 12deg">💻</span>
+                <span class="prop" style="--x: 6%;  --y: 37%; --d: .16s; --r: -6deg">☕</span>
+                <span class="prop" style="--x: 90%; --y: 48%; --d: .24s; --r: 8deg">📈</span>
+                <span class="prop" style="--x: 24%; --y: 6%; --d: .32s">⚡</span>
+              </div>
+              <div class="props" data-props="brollop">
+                <span class="prop" style="--x: 12%; --y: 20%; --r: -10deg">💐</span>
+                <span class="prop" style="--x: 84%; --y: 16%; --d: .08s; --r: 14deg">💍</span>
+                <span class="prop" style="--x: 6%;  --y: 37%; --d: .16s; --r: 6deg">🥂</span>
+                <span class="prop" style="--x: 90%; --y: 48%; --d: .24s; --r: -10deg">💌</span>
+                <span class="prop" style="--x: 24%; --y: 6%; --d: .32s">🤍</span>
+              </div>
+            </div>
+
+            <div class="stage__avatars">
+              <img class="stage__avatar is-active" src="assets/img/tjanster/avatar-portratt.webp" alt="Hanna som porträttfotograf" data-avatar-img="portratt" data-avatar-src="portratt" width="430" height="1528">
+              <img class="stage__avatar" src="assets/img/tjanster/avatar-kommersiellt.webp" alt="Hanna som företagsfotograf" data-avatar-img="kommersiellt" data-avatar-src="kommersiellt" width="430" height="1528" loading="lazy">
+              <img class="stage__avatar" src="assets/img/tjanster/avatar-brollop.webp" alt="Hanna som bröllopsfotograf" data-avatar-img="brollop" data-avatar-src="brollop" width="430" height="1528" loading="lazy">
+            </div>
+            <span class="stage__flash" aria-hidden="true"></span>
+
+            <!-- Platån -->
+            <div class="platform" aria-hidden="true">
+              <span class="platform__glow"></span>
+              <span class="platform__side"></span>
+              <span class="platform__top"><span class="platform__ring"></span></span>
+            </div>
+
+            <button class="stage__arrow stage__arrow--prev" type="button" data-step="-1" aria-label="Föregående avatar">◀</button>
+            <button class="stage__arrow stage__arrow--next" type="button" data-step="1" aria-label="Nästa avatar">▶</button>
+          </div>
+
+          <!-- 3. Statuskorten -->
+          <div class="select__cards">
+            <article class="avatar-card is-active" role="tabpanel" id="kort-portratt" aria-labelledby="flik-portratt" data-avatar-card="portratt">
+              <p class="avatar-card__bar"><span>avatar_portratt.exe</span><span class="avatar-card__dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+              <div class="avatar-card__body">
+                <p class="avatar-card__class">Klass: Poserings-viskare</p>
+                <h2 class="avatar-card__name">Porträtt-Hanna</h2>
+                <ul class="stats">
+                  <li class="stat" style="--v: 9"><span class="stat__label">Gör dig säker framför kameran</span><span class="stat__bar"><span class="stat__fill"></span></span></li>
+                  <li class="stat" style="--v: 10"><span class="stat__label">”Lite mer haka”-precision</span><span class="stat__bar"><span class="stat__fill"></span></span></li>
+                  <li class="stat" style="--v: 8"><span class="stat__label">Visuell magi</span><span class="stat__bar"><span class="stat__fill"></span></span></li>
+                </ul>
+                <p class="avatar-card__ability"><span>Specialförmåga</span>Får även den mest kameraskygga att känna sig som en supermodel.</p>
+                <p class="avatar-card__inv-title">Inventarie</p>
+                <ul class="inventory">
+                  <li>📋 Moodboard</li><li>📸 1–3 h photoshoot</li><li>✨ Redigerade bilder</li><li>🗂️ Onlinegalleri</li>
+                </ul>
+                <a class="avatar-card__go" href="#detaljer" data-go>Välj Porträtt-Hanna <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="avatar-card" role="tabpanel" id="kort-kommersiellt" aria-labelledby="flik-kommersiellt" data-avatar-card="kommersiellt" hidden>
+              <p class="avatar-card__bar"><span>avatar_foretag.exe</span><span class="avatar-card__dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+              <div class="avatar-card__body">
+                <p class="avatar-card__class">Klass: Varumärkesbyggare</p>
+                <h2 class="avatar-card__name">Företags-Hanna</h2>
+                <ul class="stats">
+                  <li class="stat" style="--v: 10"><span class="stat__label">Känsla för ert varumärke</span><span class="stat__bar"><span class="stat__fill"></span></span></li>
+                  <li class="stat" style="--v: 9"><span class="stat__label">Utanför-boxen-tänk</span><span class="stat__bar"><span class="stat__fill"></span></span></li>
+                  <li class="stat" style="--v: 7"><span class="stat__label">Nocco i blodet</span><span class="stat__bar"><span class="stat__fill"></span></span></li>
+                </ul>
+                <p class="avatar-card__ability"><span>Specialförmåga</span>Skapar företagsbilder som passar in på den mest vackra Pinterest-boarden.</p>
+                <p class="avatar-card__inv-title">Inventarie</p>
+                <ul class="inventory">
+                  <li>🧠 Moodboard &amp; shotlist</li><li>👥 Teamporträtt</li><li>📦 Produkt &amp; miljö</li><li>🎬 Korta klipp för sociala medier</li>
+                </ul>
+                <a class="avatar-card__go" href="#detaljer" data-go>Välj Företags-Hanna <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="avatar-card" role="tabpanel" id="kort-brollop" aria-labelledby="flik-brollop" data-avatar-card="brollop" hidden>
+              <p class="avatar-card__bar"><span>avatar_brollop.exe</span><span class="avatar-card__dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+              <div class="avatar-card__body">
+                <p class="avatar-card__class">Klass: Osynlig men fortfarande överallt</p>
+                <h2 class="avatar-card__name">Bröllops-Hanna</h2>
+                <ul class="stats">
+                  <li class="stat" style="--v: 10"><span class="stat__label">Osynlighet</span><span class="stat__bar"><span class="stat__fill"></span></span></li>
+                  <li class="stat" style="--v: 9"><span class="stat__label">”Omg aaaaw”-framkallande</span><span class="stat__bar"><span class="stat__fill"></span></span></li>
+                  <li class="stat" style="--v: 10"><span class="stat__label">Gör jobbet så ni kan fokusera på er dag</span><span class="stat__bar"><span class="stat__fill"></span></span></li>
+                </ul>
+                <p class="avatar-card__ability"><span>Specialförmåga</span>Fångar alltifrån er first look till mormor på dansgolvet.</p>
+                <p class="avatar-card__inv-title">Inventarie</p>
+                <ul class="inventory">
+                  <li>☕ Förmöte</li><li>💍 Foto hela eller delar av dagen</li><li>🎥 Film som tillval</li><li>🗂️ Onlinegalleri</li>
+                </ul>
+                <a class="avatar-card__go" href="#detaljer" data-go>Välj Bröllops-Hanna <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DETALJER ============
+         Byts tillsammans med avataren. Exempelbilder:
+         assets/img/tjanster/nyckel-01.webp … -03.webp (stående 4:5). -->
+    <section class="detail" id="detaljer" aria-label="Om vald tjänst">
+      <div class="container">
+        <article class="detail__panel is-active" data-avatar-detail="portratt">
+          <div class="detail__text">
+            <p class="detail__eyebrow">Porträtt &amp; portfolio</p>
+            <h2 class="detail__title">Next level <em>visuals</em> av dig</h2>
+            <p>Till din portfolio, din hemsida eller bara för att det är dags. Vi pratar ihop oss innan om känsla och plats, och på plats guidar jag dig genom varje pose så att du aldrig behöver undra vad du ska göra med händerna.</p>
+            <ol class="detail__steps">
+              <li><strong>Snack</strong> Vi bestämmer känsla, plats och kläder.</li>
+              <li><strong>Fotografering</strong> Lugnt tempo, mycket skratt.</li>
+              <li><strong>Leverans</strong> Redigerade bilder i ett eget digitalt galleri.</li>
+            </ol>
+            <p class="detail__price">Från <strong>2&nbsp;500</strong> kr</p>
+            <a class="btn-chrome" href="kontakt.html?tjanst=portratt"><span>boka porträtt</span></a>
+          </div>
+          <div class="detail__gallery">
+            <img src="assets/img/tjanster/portratt-01.webp" alt="Kvinna med flätat hår kramar sin axel i varmt dubbelexponerat ljus" loading="lazy" decoding="async" data-ph-kind="photo" data-ph-label="portratt-01.webp" width="1000" height="1250">
+            <img src="assets/img/tjanster/portratt-02.webp" alt="Svartvitt porträtt av en man som lutar huvudet mot en brygga i vattnet" loading="lazy" decoding="async" data-ph-kind="photo" data-ph-label="portratt-02.webp" width="1000" height="1500">
+            <img src="assets/img/tjanster/portratt-03.webp" alt="Kvinna med vått hår i rött och orange ljus" loading="lazy" decoding="async" data-ph-kind="photo" data-ph-label="portratt-03.webp" width="1000" height="1500">
+          </div>
+        </article>
+
+        <article class="detail__panel" data-avatar-detail="kommersiellt" hidden>
+          <div class="detail__text">
+            <p class="detail__eyebrow">Kommersiellt &amp; företag</p>
+            <h2 class="detail__title">Ert varumärke, <em>visuellt uppgraderat</em></h2>
+            <p>Teamporträtt, produkter, miljöbilder och korta klipp till sociala medier. Vi tar fram en shotlist tillsammans så att ni får exakt det material ni behöver, i en stil som känns som er.</p>
+            <ol class="detail__steps">
+              <li><strong>Brief</strong> Mål, kanaler och moodboard.</li>
+              <li><strong>Produktion</strong> Foto och/eller film på plats.</li>
+              <li><strong>Leverans</strong> Bilder och klipp i rätt format.</li>
+            </ol>
+            <p class="detail__price">Från <strong>2&nbsp;000</strong> kr</p>
+            <a class="btn-chrome" href="kontakt.html?tjanst=foretag"><span>boka företag</span></a>
+          </div>
+          <div class="detail__gallery">
+            <img src="assets/img/tjanster/kommersiellt-01.webp" alt="Frisör som tvättar en kunds hår i salongen" loading="lazy" decoding="async" data-ph-kind="photo" data-ph-label="kommersiellt-01.webp" width="1000" height="1500">
+            <img src="assets/img/tjanster/kommersiellt-02.webp" alt="Närbild på jeans från Neuw och en svart skinnjacka i kvällsljus" loading="lazy" decoding="async" data-ph-kind="photo" data-ph-label="kommersiellt-02.webp" width="1000" height="1500">
+            <img src="assets/img/tjanster/kommersiellt-03.webp" alt="Musiker spelar elgitarr i en studio bredvid en laptop" loading="lazy" decoding="async" data-ph-kind="photo" data-ph-label="kommersiellt-03.webp" width="1000" height="1500">
+          </div>
+        </article>
+
+        <article class="detail__panel" data-avatar-detail="brollop" hidden>
+          <div class="detail__text">
+            <p class="detail__eyebrow">Foto &amp; film bröllop</p>
+            <h2 class="detail__title">Er dag, <em>fångad precis som den kändes</em></h2>
+            <p>Jag är med från förberedelserna till dansgolvet, eller de delar av dagen ni vill. Diskret när det behövs, mitt i när det händer. Lägg till film så får ni både bilderna och ljudet av dagen inkapslad.</p>
+            <ol class="detail__steps">
+              <li><strong>Förmöte</strong> Vi går igenom dagen och era önskemål.</li>
+              <li><strong>Bröllopsdagen</strong> Jag fångar allt, ni bara är.</li>
+              <li><strong>Leverans</strong> Galleri och eventuell film.</li>
+            </ol>
+            <p class="detail__price">Från <strong>12&nbsp;000</strong> kr</p>
+            <a class="btn-chrome" href="kontakt.html?tjanst=brollop"><span>boka bröllop</span></a>
+          </div>
+          <div class="detail__gallery">
+            <img src="assets/img/tjanster/brollop-01.webp" alt="Svartvit närbild på ett brudpar som håller om varandra under slöjan" loading="lazy" decoding="async" data-ph-kind="photo" data-ph-label="brollop-01.webp" width="1000" height="1500">
+            <img src="assets/img/tjanster/brollop-02.webp" alt="Brudpar som skrattar när ett litet barn springer fram mot dem" loading="lazy" decoding="async" data-ph-kind="photo" data-ph-label="brollop-02.webp" width="1000" height="1500">
+            <img src="assets/img/tjanster/brollop-03.webp" alt="Brud med bukett som rör vid brudgummens kind genom en blå ladugårdsdörr" loading="lazy" decoding="async" data-ph-kind="photo" data-ph-label="brollop-03.webp" width="1000" height="1500">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ AVSLUTNING – BOKA ============
+         Röd yta som fortsätter in bakom Om Hanna-panelens rundade nederkant.
+         "framför kameran" har samma zebratextur som namnet i heron. -->
+    <section class="outro" id="boka" aria-labelledby="boka-rubrik">
+      <div class="container outro__inner">
+        <p class="outro__eyebrow">Boka Hanna</p>
+        <h2 class="outro__title" id="boka-rubrik">Din tur <span class="outro__zebra">framför kameran</span></h2>
+
+        <ul class="outro__points">
+          <li>Foto &amp; film</li>
+          <li>Porträtt, företag och bröllop</li>
+          <li>Baserad i Höör, verksam i hela Skåne</li>
+        </ul>
+
+        <div class="outro__actions">
+          <a class="btn-chrome" href="kontakt.html"><span>boka hanna</span></a>
+          <a class="outro__mail" href="mailto:info@hannaolsn.se">eller mejla info@hannaolsn.se <span aria-hidden="true">→</span></a>
+        </div>
+
+        <img class="star outro__star outro__star--1" src="assets/img/brand/stjarna-4-spets.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--tilt: -12deg">
+        <img class="star outro__star outro__star--2" src="assets/img/brand/stjarna.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--delay: -1s; --tilt: 10deg">
+        <img class="star outro__star outro__star--3" src="assets/img/brand/stjarna-6-rund.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--tilt: 14deg">
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ SIDFOT ============ -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="footer__logo" href="index.html">
+          <img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan" width="110" height="48" loading="lazy">
+        </a>
+        <p>Foto- och videograf<br>i Höör, Skåne</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Sidfotsmeny">
+        <h2 class="footer__heading">Meny</h2>
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">Kontakt</h2>
+        <ul>
+          <li><a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a></li>
+          <li><a href="https://www.instagram.com/by.hannaolsn/" rel="noopener" target="_blank">Instagram <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+          <li><a href="https://www.tiktok.com/@byhannaolsn" rel="noopener" target="_blank">TikTok <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> by.hannaolsn</p>
+      <a class="footer__top" href="#innehall">Till toppen <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="js/tjanster.js?v=20261202f"></script>
+  <script src="js/main.js?v=20261202f"></script>
+</body>
+</html>

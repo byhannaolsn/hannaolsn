@@ -1,0 +1,564 @@
+/* ==========================================================================
+   by.hannaolsn – tjänstesidan: "Välj din Hanna"
+   Varje avatar har ett tema (data-theme på .select) som styr scenens färger.
+   ========================================================================== */
+
+.select {
+  /* Tema: porträtt (standard) */
+  --stage-a: #8c1f2b;
+  --stage-ink: var(--cream);
+  --accent: #ff5a6e;
+  --plat-b: #6d1b25;
+  --plat-hi: #e8aab2;
+  --plat-top: #e6b8bd;
+  --card-shadow: var(--red);
+
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(6.5rem, 10vw, 8.5rem) clamp(4.5rem, 9vw, 7rem);
+  background: var(--black);
+}
+.select[data-theme="kommersiellt"] {
+  --stage-a: #2c3d0d;
+  --stage-ink: var(--green);
+  --accent: var(--green);
+  --plat-b: #26300c;
+  --plat-hi: #c9d98f;
+  --plat-top: #d6e89a;
+  --card-shadow: var(--green);
+}
+.select[data-theme="brollop"] {
+  --stage-a: #8a5f63;
+  --stage-ink: #f3d3cd;
+  --accent: #f6dede;
+  --plat-b: #a98a86;
+  --plat-hi: #fff3ee;
+  --plat-top: #fbeae6;
+  --card-shadow: var(--cream);
+}
+
+/* ---------- Rubrik ---------- */
+.select__head { margin: 0 auto clamp(1.75rem, 3vw, 2.75rem); text-align: center; }
+.select__eyebrow {
+  margin: 0 0 1.2em;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.select__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 1.2rem + 6vw, 6.25rem);
+  line-height: .85;
+  text-wrap: balance;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  color: transparent;
+  background-image: url("../assets/img/brand/zebra.webp"), url("../assets/placeholders/zebra.svg");
+  background-size: cover, cover;
+  background-position: center, center;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: clamp(1px, .18vw, 2px) var(--cream);
+  paint-order: stroke fill;
+  padding-bottom: .06em;
+}
+
+/* ---------- Layout: avatarer | scen | kort ---------- */
+.select__grid {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 23rem);
+  grid-template-areas: "tabs stage card";
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+.select__tabs  { grid-area: tabs; display: grid; gap: 2.1rem; position: relative; z-index: 5; }
+.stage         { grid-area: stage; }
+.select__cards { grid-area: card; }
+
+/* ---------- Avatarknapparna ---------- */
+.avatar-tab {
+  position: relative;
+  display: grid; justify-items: center; gap: .55rem;
+  padding: 0;
+  border: 0; background: none; color: var(--cream);
+  font: inherit; cursor: pointer;
+}
+.avatar-tab { --pic: clamp(68px, 7vw, 92px); }
+.avatar-tab__pic {
+  display: block;
+  width: var(--pic); aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #3a3a3a, #121212);
+  box-shadow: 0 0 0 2px rgba(252, 242, 230, .25);
+  transition: box-shadow .3s, transform .35s var(--ease-out), filter .3s;
+  filter: grayscale(1) brightness(.75);
+}
+/* Miniatyren: samma skala för alla (huvudena blir lika stora), beskuren
+   strax under axlarna med lite luft ovanför huvudet.
+   --t = hur långt ner bilden börjar, --l = sidled så att huvudet hamnar i mitten. */
+.avatar-tab__pic { position: relative; }
+.avatar-tab__pic img {
+  position: absolute; top: var(--t, 6%); left: var(--l, 12%);
+  width: auto; height: 239%; max-width: none;
+}
+.avatar-tab__text {
+  font-size: var(--fs-micro);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: .6;
+  transition: opacity .3s, color .3s;
+}
+.avatar-tab__lvl {
+  display: block;
+  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-size: .68rem; letter-spacing: .1em;
+  opacity: .7;
+}
+.avatar-tab:hover .avatar-tab__pic { filter: grayscale(.3) brightness(.95); transform: translateY(-3px); }
+.avatar-tab[aria-selected="true"] .avatar-tab__pic {
+  filter: none;
+  box-shadow: 0 0 0 3px var(--black), 0 0 0 5px var(--cream), 0 14px 30px rgba(0, 0, 0, .5);
+  transform: scale(1.06);
+}
+.avatar-tab[aria-selected="true"] .avatar-tab__text { opacity: 1; }
+/* Kromstjärna som poppar upp vid vald avatar (samma stjärnor som resten av sidan) */
+.avatar-tab__star {
+  /* Räknas från knappens mitt, så stjärnan sitter kvar på cirkeln även när etiketten är bredare */
+  position: absolute; top: -10px; left: calc(50% + var(--pic) / 2 - 22px); z-index: 1;
+  width: 34px;
+  scale: 0;
+  transition: scale .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.avatar-tab[aria-selected="true"] .avatar-tab__star { scale: 1; }
+
+/* ---------- Scenen: avatar i helfigur på en platå ----------
+   Geometrin hänger ihop: platån är 72 % bred med bottenkant 3 %, och
+   avatarens fötter (bottom: 18 %) hamnar mitt på platåns ovansida.
+   Ändras scenens proportioner (aspect-ratio) behöver 18 % justeras. */
+.stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 5;
+  height: min(76svh, 800px);
+  width: auto;
+  max-width: 100%;
+  justify-self: center;
+  touch-action: pan-y;
+  container-type: inline-size; /* cqw = scenens bredd, så fötterna kan räknas mot platån */
+}
+/* Mjuk färgglöd bakom avataren i stället för en ram */
+.stage::before {
+  content: ""; position: absolute; inset: -6% -14% 0; z-index: -1;
+  background: radial-gradient(ellipse 50% 55% at 50% 58%, var(--stage-a), transparent 72%);
+  opacity: .85;
+  transition: background .6s ease;
+  pointer-events: none;
+}
+.stage__word {
+  position: absolute; z-index: 0; left: -20%; right: -20%; top: 8%;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 9vw, 9rem);
+  line-height: .8;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+  color: var(--stage-ink);
+  opacity: .16;
+  white-space: nowrap;
+  transition: color .6s ease;
+  pointer-events: none;
+}
+.stage__word.is-in { animation: word-in .55s var(--ease-out); }
+@keyframes word-in { from { opacity: 0; letter-spacing: .1em; } }
+
+/* Strålkastare ovanifrån */
+.stage__beam {
+  position: absolute; z-index: 1; left: 22%; right: 22%; top: -8%; bottom: 14%;
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, rgba(255,255,255,.18), rgba(255,255,255,.04) 70%, transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* ---------- Rekvisita som svävar runt avataren ---------- */
+.stage__props { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.props { position: absolute; inset: 0; visibility: hidden; }
+.props.is-active { visibility: visible; }
+.prop {
+  position: absolute; left: var(--x); top: var(--y);
+  font-size: calc(2.6 * clamp(.7rem, 1.05vw, .95rem));   /* alla saker lika stora */
+  line-height: 1;
+  rotate: var(--r, 0deg);
+  translate: -50% -50%;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .45));
+  scale: 0;
+}
+.props.is-active .prop {
+  animation:
+    prop-pop .55s cubic-bezier(.34, 1.56, .64, 1) calc(.25s + var(--d, 0s)) both,
+    prop-bob 2.8s ease-in-out calc(var(--d, 0s) * -6) infinite alternate;
+}
+@keyframes prop-pop { from { scale: 0; } to { scale: 1; } }
+@keyframes prop-bob {
+  from { translate: -50% -50%; }
+  to   { translate: -50% calc(-50% - 14px); }
+}
+
+/* ---------- Avatarerna ---------- */
+/* Fötterna placeras på platåns ovansida. Platån är 72% bred och 4:1.25,
+   alltså 22.5cqw hög; ovansidans ellips upptar dess översta 32%. 18.4cqw + 3%
+   lägger fotsulorna strax framför ellipsens mitt oavsett scenens proportioner. */
+.stage__avatars { position: absolute; top: 5%; bottom: calc(3% + 18.4cqw); left: 0; right: 0; z-index: 4; }
+.stage__avatar {
+  position: absolute; left: 50%; bottom: 0;
+  height: 100%; width: auto; max-width: none;
+  translate: -50% 0;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45));
+  pointer-events: none;
+}
+.stage__avatar.is-active { opacity: 1; }
+.stage__avatar.is-leaving { opacity: 1; animation: avatar-out .28s ease-in forwards; }
+.stage__avatar.is-entering { animation: avatar-in .65s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes avatar-out { to { opacity: 0; transform: scale(.2, 1.4); filter: brightness(4); } }
+@keyframes avatar-in {
+  0%   { opacity: 0; transform: translateY(-30%) scale(.6, 1.3); filter: brightness(4); }
+  40%  { opacity: 1; }
+  70%  { transform: translateY(0) scale(1.08, .92); }
+  100% { opacity: 1; transform: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45)); }
+}
+
+/* Ljuspelare + blixt från platån när avataren byts */
+.stage__flash {
+  position: absolute; z-index: 5; left: 50%; bottom: 16%;
+  width: 34%; height: 85%;
+  translate: -50% 0;
+  background: linear-gradient(to top, rgba(255,255,255,.95), rgba(255,255,255,.4) 50%, transparent);
+  border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.stage.is-swapping .stage__flash { animation: flash .65s ease-out; }
+@keyframes flash {
+  0%   { opacity: 0; transform: scaleX(.1) scaleY(.2); }
+  30%  { opacity: 1; transform: scaleX(1) scaleY(1); }
+  100% { opacity: 0; transform: scaleX(1.6) scaleY(1); }
+}
+
+/* ---------- Platån ---------- */
+.platform {
+  position: absolute; z-index: 2; left: 50%; bottom: 3%;
+  width: 72%; aspect-ratio: 4 / 1.25;
+  translate: -50% 0;
+}
+.platform__glow {
+  position: absolute; left: -12%; right: -12%; bottom: -22%; height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, var(--accent), transparent 68%);
+  opacity: .35;
+  filter: blur(6px);
+  transition: background .6s ease;
+}
+.platform__side {
+  position: absolute; left: 0; right: 0; top: 16%; bottom: 0;
+  border-radius: 0 0 50% 50% / 0 0 19% 19%;
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,.0) 60%, rgba(0,0,0,.35)),
+    linear-gradient(90deg, #0b0b0b 0%, var(--plat-b) 18%, var(--plat-hi) 46%, #fff 50%, var(--plat-hi) 54%, var(--plat-b) 82%, #0b0b0b 100%);
+  box-shadow: 0 18px 30px rgba(0,0,0,.5);
+  transition: background .6s ease;
+}
+/* Tunn neonrand längs platåns nederkant */
+.platform__side::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%;
+  border-radius: 0 0 50% 50% / 0 0 50% 50%;
+  border-bottom: 2px solid var(--accent);
+  opacity: .8;
+}
+.platform__top {
+  position: absolute; left: 0; right: 0; top: 0; height: 32%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 70% 80% at 50% 35%, #fff 0%, var(--plat-top) 45%, var(--plat-b) 100%);
+  box-shadow: inset 0 -3px 6px rgba(0,0,0,.35), inset 0 2px 2px rgba(255,255,255,.8), 0 0 0 1px rgba(0,0,0,.25);
+  transition: background .6s ease;
+}
+/* Kontaktskugga där hon står */
+.platform__top::after {
+  content: ""; position: absolute; left: 33%; right: 33%; top: 30%; height: 50%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, rgba(0,0,0,.55), rgba(0,0,0,.25) 55%, transparent);
+  filter: blur(2px);
+}
+.platform__ring {
+  position: absolute; inset: 14% 10%;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 12px var(--accent), inset 0 0 10px var(--accent);
+  animation: ring-pulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes ring-pulse { from { opacity: .45; } to { opacity: 1; } }
+.stage.is-swapping .platform__ring { animation: ring-burst .6s ease-out; }
+@keyframes ring-burst { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(1.25); opacity: .4; } }
+
+.stage__arrow {
+  position: absolute; z-index: 6; top: 50%;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border: 0; border-radius: 50%;
+  background: linear-gradient(180deg, #fdfdfd 0%, #cfcfcf 35%, #9c9c9c 55%, #e9e9e9 80%, #b5b5b5 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.35), inset 0 1px 1px #fff, 0 6px 14px rgba(0,0,0,.3);
+  color: #4a4a4a;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: transform .25s var(--ease-out), color .2s;
+}
+.stage__arrow:hover { color: var(--red); transform: scale(1.08); }
+.stage__arrow--prev { left: -2%; }
+.stage__arrow--next { right: -2%; }
+
+/* ---------- Statuskortet (Y2K-fönster, samma stil som fun facts) ---------- */
+.avatar-card {
+  border: 1.5px solid var(--red);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--cream);
+  color: var(--ink-soft);
+  box-shadow: 8px 8px 0 var(--card-shadow), 0 24px 50px rgba(0, 0, 0, .4);   /* bara profilfärger: röd, grön, krämvit */
+  transition: box-shadow .6s ease;
+}
+.avatar-card[hidden] { display: none; }
+.avatar-card.is-in { animation: card-in .5s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+
+.avatar-card__bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0;
+  padding: .45rem .7rem .45rem .9rem;
+  background: linear-gradient(180deg, #9a3341 0%, var(--red) 48%, #3d0e15 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+  color: var(--cream);
+  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-size: .72rem;
+  letter-spacing: .04em;
+}
+.avatar-card__dots { display: flex; gap: 5px; }
+.avatar-card__dots i {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: linear-gradient(180deg, #fdfdfd, #9c9c9c);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.35);
+}
+.avatar-card__body { position: relative; padding: 1.3rem 1.3rem 1.4rem; }
+.avatar-card__body::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+  background: url("../assets/img/brand/zebra.webp") center / cover, url("../assets/placeholders/zebra.svg") center / cover;
+}
+.avatar-card__class {
+  margin: .3rem 0 .2rem;
+  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #7a6a60;
+}
+.avatar-card__name {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 1.2rem + 1.2vw, 2.2rem);
+  line-height: .95;
+  letter-spacing: -.04em;
+  color: var(--red);
+}
+
+/* Statusstaplar i tio rutor */
+.stats { display: grid; gap: .6rem; }
+.stat__label { display: block; margin-bottom: .2rem; font-size: .82rem; line-height: 1.3; }
+.stat__bar {
+  display: block; height: 14px;
+  padding: 2px;
+  border: 1.5px solid var(--red);
+  border-radius: 3px;
+  background: #fff;
+}
+.stat__fill {
+  display: block; height: 100%;
+  /* tio rutor med glipa; --v styr hur många som är ifyllda */
+  background: linear-gradient(90deg, var(--red) calc(100% - 3px), transparent 0) 0 0 / 10% 100% repeat-x;
+  clip-path: inset(0 calc(100% - var(--v) * 10%) 0 0);
+}
+.avatar-card.is-in .stat__fill { animation: fill .9s steps(10, end) .15s both; }
+.avatar-card.is-in .stat:nth-child(2) .stat__fill { animation-delay: .3s; }
+.avatar-card.is-in .stat:nth-child(3) .stat__fill { animation-delay: .45s; }
+@keyframes fill { from { clip-path: inset(0 100% 0 0); } }
+
+.avatar-card__ability {
+  margin: 1.1rem 0 0;
+  padding: .75rem .85rem;
+  border-radius: 10px;
+  background: var(--red);
+  color: var(--cream);
+  font-size: .88rem;
+  line-height: 1.4;
+}
+.avatar-card__ability span {
+  display: block; margin-bottom: .2rem;
+  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--green);
+}
+.avatar-card__inv-title {
+  margin: 1rem 0 .45rem;
+  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  color: #7a6a60;
+}
+.inventory { display: flex; flex-wrap: wrap; gap: .35rem; }
+.inventory li {
+  padding: .35em .7em .3em;
+  border: 1px solid rgba(86, 21, 30, .35);
+  border-radius: 6px;
+  background: #fff;
+  font-size: .8rem;
+  line-height: 1.3;
+}
+.avatar-card__go {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 1.2rem;
+  padding: .85rem 1rem .75rem;
+  border-radius: 10px;
+  background: var(--black);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  transition: background .25s, color .25s;
+}
+.avatar-card__go:hover { background: var(--green); color: var(--black); }
+
+/* ==========================================================================
+   Detaljer för vald tjänst
+   ========================================================================== */
+.detail {
+  position: relative; z-index: 5;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  background: var(--cream);
+  color: var(--red);
+  border-radius: var(--radius);
+  scroll-margin-top: 1rem;
+}
+.detail__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.detail__panel[hidden] { display: none; }
+.detail__panel.is-in { animation: card-in .5s var(--ease-out); }
+
+.detail__eyebrow {
+  margin: 0 0 1em;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.detail__title {
+  margin: 0 0 .5em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 1.2rem + 3.6vw, 4.25rem);
+  line-height: .9;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.detail__title em { font-style: normal; color: var(--black); }
+.detail__text > p { color: var(--ink-soft); max-width: 34rem; }
+
+.detail__steps {
+  counter-reset: step;
+  display: grid; gap: .65rem;
+  margin: 1.75rem 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+.detail__steps li {
+  counter-increment: step;
+  display: grid; grid-template-columns: 2.4rem 1fr; column-gap: .75rem;
+  font-size: .95rem;
+}
+.detail__steps li::before {
+  content: "0" counter(step);
+  grid-row: span 2;
+  display: grid; place-items: center;
+  width: 2.4rem; height: 2.4rem;
+  border-radius: 50%;
+  background: var(--red); color: var(--cream);
+  font: 700 .8rem/1 ui-monospace, "SF Mono", "Courier New", monospace;
+}
+.detail__steps strong { color: var(--red); font-family: var(--font-display); font-size: 1.1rem; letter-spacing: -.02em; }
+
+.detail__price { margin: 0 0 1.5rem; font-size: 1.1rem; }
+.detail__price strong { font-family: var(--font-display); font-size: 1.6rem; color: var(--red); }
+
+/* Exempelbilder som utspridda polaroider */
+.detail__gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .75rem;
+  align-items: start;
+}
+.detail__gallery img {
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  padding: .45rem .45rem 1.6rem;
+  background: #fff;
+  box-shadow: 0 14px 28px rgba(86, 21, 30, .18);
+  transition: transform .4s var(--ease-out);
+}
+.detail__gallery img:nth-child(1) { transform: rotate(-4deg) translateY(1.5rem); }
+.detail__gallery img:nth-child(2) { transform: rotate(2deg); }
+.detail__gallery img:nth-child(3) { transform: rotate(-1.5deg) translateY(2.5rem); }
+.detail__gallery img:hover { transform: rotate(0) scale(1.05); z-index: 1; }
+
+/* Outro direkt efter detaljpanelen */
+.page-tjanster .outro { margin-top: calc(-1 * var(--radius)); }
+
+/* ==========================================================================
+   Mobil / platta
+   ========================================================================== */
+@media (max-width: 980px) {
+  .select__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "tabs" "card";
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+  .select__tabs { grid-template-columns: repeat(3, auto); justify-content: center; gap: clamp(1.25rem, 6vw, 2.5rem); padding-top: 1.5rem; }
+  .stage { height: auto; width: 100%; }
+  .stage__arrow--prev { left: 0; }
+  .stage__arrow--next { right: 0; }
+  .stage__word { font-size: clamp(3rem, 20vw, 7rem); }
+  .detail__panel { grid-template-columns: minmax(0, 1fr); }
+  .detail__gallery { grid-row: 1; margin-bottom: 2rem; }
+}
+@media (max-width: 760px) {
+  .select { padding-top: 6.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-tab__star,
+  .stage__avatar, .stage__flash, .avatar-card, .prop, .platform__ring, .stat__fill, .stage__word, .detail__panel { animation: none !important; }
+}

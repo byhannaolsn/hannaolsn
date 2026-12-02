@@ -121,6 +121,54 @@ ul { list-style: none; margin: 0; padding: 0; }
 .nav__list a:hover::after,
 .nav__list a[aria-current="page"]::after { transform: scaleX(1); }
 
+/* Dropdown under "Tjänster" – öppnas vid hovring eller tangentbordsfokus */
+.nav__has-sub { position: relative; }
+.nav__caret { display: inline-block; margin-left: .2em; font-size: .8em; transition: transform .3s var(--ease-out); }
+.nav__has-sub:hover .nav__caret,
+.nav__has-sub:focus-within .nav__caret { transform: rotate(180deg); }
+.nav__sub {
+  position: absolute; left: 50%; top: 100%; z-index: 30;
+  min-width: 15rem;
+  padding: .5rem;
+  border: 1.5px solid var(--red);
+  border-radius: 14px;
+  background: var(--cream);
+  box-shadow: 6px 6px 0 var(--red), 0 18px 40px rgba(0,0,0,.25);
+  opacity: 0; visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity .25s, transform .3s var(--ease-out), visibility 0s .3s;
+}
+.nav__sub::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* hovringsbrygga */
+.nav__has-sub:hover .nav__sub,
+.nav__has-sub:focus-within .nav__sub {
+  opacity: 1; visibility: visible; transform: translate(-50%, 4px);
+  transition: opacity .25s, transform .3s var(--ease-out), visibility 0s;
+}
+.nav__list .nav__sub a {
+  display: block;
+  padding: .7rem .9rem;
+  border-radius: 9px;
+  color: var(--red);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -.02em;
+  text-transform: none;
+}
+.nav__list .nav__sub a::after { display: none; }
+.nav__list .nav__sub a:hover,
+.nav__list .nav__sub a:focus-visible { background: var(--red); color: var(--cream); }
+
+.mobile-menu__sub { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .9rem; }
+.mobile-menu .mobile-menu__sub a {
+  display: inline-block;
+  padding: .45em .95em .38em;
+  border: 1px solid rgba(252, 242, 230, .5);
+  border-radius: 999px;
+  font-family: var(--font-body); font-weight: 400;
+  font-size: var(--fs-micro); letter-spacing: .1em; line-height: 1.2;
+}
+
 .nav__logo img { height: clamp(36px, 3.6vw, 48px); width: auto; }
 
 .nav__toggle {
