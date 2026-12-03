@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt – by.hannaolsn</title>
+  <meta name="description" content="Kontakta by.hannaolsn, foto- och videograf i Höör, Skåne. Mejla info@hannaolsn.se eller skicka ett meddelande.">
+  <meta name="theme-color" content="#56151e">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261203b">
+  <link rel="stylesheet" href="css/boka.css?v=20261203b">
+</head>
+<body class="page-boka">
+  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
+
+  <!-- ============ SIDHUVUD / MENY ============ -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Huvudmeny">
+      <ul class="nav__list nav__list--left">
+        <li><a href="index.html">Start</a></li>
+        <li class="nav__has-sub">
+          <a href="tjanster.html" aria-haspopup="true">Tjänster <span class="nav__caret" aria-hidden="true">▾</span></a>
+          <ul class="nav__sub">
+            <li><a href="portratt.html">Porträtt &amp; portfolio</a></li>
+            <li><a href="tjanster.html#kommersiellt">Kommersiellt &amp; företag</a></li>
+            <li><a href="tjanster.html#brollop">Foto &amp; film bröllop</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <a class="nav__logo" href="index.html">
+        <img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan"
+             data-ph-kind="logo" data-ph-label="logo.webp" width="110" height="48">
+      </a>
+
+      <ul class="nav__list nav__list--right">
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+      </ul>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobilmeny">Meny</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobilmeny" hidden>
+      <button class="mobile-menu__close" type="button">Stäng</button>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="tjanster.html">Tjänster</a>
+          <ul class="mobile-menu__sub">
+            <li><a href="portratt.html">Porträtt</a></li>
+            <li><a href="tjanster.html#kommersiellt">Företag</a></li>
+            <li><a href="tjanster.html#brollop">Bröllop</a></li>
+          </ul>
+        </li>
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="innehall">
+    <!-- ============ TOPP ============
+         Klistermärkena: --x/--y = plats, --w = storlek, --r = lutning.
+         Byt bild genom att ändra filnamnet (assets/img/scrapbook/). -->
+    <section class="bk-hero" aria-labelledby="bk-rubrik">
+      <div class="container bk-hero__inner">
+        <p class="bk-hero__eyebrow">Kontakt</p>
+        <h1 class="bk-hero__title" id="bk-rubrik">Säg <span class="bk-zebra">hej</span></h1>
+        <p class="bk-hero__lede">Frågor, idéer eller bara vill säga hej? Skriv här. Vill du boka går det snabbast via bokningssidorna.</p>
+      </div>
+      <div class="bk-hero__stickers" aria-hidden="true">
+          <img class="bk-stk" src="assets/img/scrapbook/lappar.webp" alt="" draggable="false" style="--x: 78%; --y: 16%; --w: clamp(80px, 8vw, 130px); --r: -10deg">
+          <img class="bk-stk" src="assets/img/scrapbook/fjaril.webp" alt="" draggable="false" style="--x: 86%; --y: 54%; --w: clamp(70px, 7vw, 116px); --r: 8deg">
+          <img class="bk-stk" src="assets/img/scrapbook/nyckelring-stjarna.webp" alt="" draggable="false" style="--x: 70%; --y: 64%; --w: clamp(50px, 4.5vw, 80px); --r: 0deg">
+        <img class="star" src="assets/img/brand/stjarna-4-spets.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" style="--x: 74%; --y: 40%; --w: clamp(40px, 4.5vw, 70px); --tilt: 12deg">
+      </div>
+    </section>
+
+    <!-- ============ INFO + FORMULÄR ============ -->
+    <section class="bk-main" aria-label="Bokningsformulär">
+      <div class="container bk-grid">
+        <div class="bk-info">
+          <div>
+            <p class="bk-eyebrow">Vill du boka?</p>
+            <h2 class="bk-h">Välj det som passar</h2>
+            <ul class="bk-links">
+              <li><a href="boka-portratt.html">Porträtt <span>Boka →</span></a></li>
+              <li><a href="boka-foretag.html">Företag <span>Boka →</span></a></li>
+              <li><a href="boka-brollop.html">Bröllop <span>Boka →</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="bk-eyebrow">Hitta mig</p>
+            <ul class="bk-contact">
+              <li><a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a></li>
+              <li><a href="https://www.instagram.com/by.hannaolsn/" rel="noopener" target="_blank">Instagram @by.hannaolsn</a></li>
+              <li><a href="https://www.tiktok.com/@byhannaolsn" rel="noopener" target="_blank">TikTok @byhannaolsn</a></li>
+              <li>Baserad i Höör, verksam i hela Skåne</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ============ FORMULÄRET ============
+             Varje fält har data-label = rubriken i mejlet Hanna får.
+             Hur det skickas ställs in överst i js/boka.js. -->
+        <div class="bk-card">
+          <div class="bk-card__head">
+            <h2 class="bk-card__title">Kontakt</h2>
+            <p class="bk-card__intro">Jag svarar så snart jag kan.</p>
+          </div>
+
+          <form class="bk-form" data-booking data-subject="Meddelande via hemsidan" action="mailto:info@hannaolsn.se" method="post" enctype="text/plain">
+            <div class="field" data-label="Namn">
+              <label for="namn">Namn <span class="req" aria-hidden="true">*</span></label>
+              <input id="namn" name="namn" type="text" autocomplete="name" required data-who>
+            </div>
+            <div class="field" data-label="Mejladress">
+              <label for="mejl">Mejladress <span class="req" aria-hidden="true">*</span></label>
+              <input id="mejl" name="mejl" type="email" autocomplete="email" required>
+            </div>
+            <div class="field field--full" data-label="Vad gäller det?">
+              <label for="amne">Vad gäller det? <span class="opt">(valfritt)</span></label>
+              <input id="amne" name="amne" type="text">
+            </div>
+            <div class="field field--full" data-label="Meddelande">
+              <label for="meddelande">Meddelande <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="meddelande" name="meddelande" placeholder="" required></textarea>
+            </div>
+            <div class="field--full bk-submit">
+              <button class="btn-chrome" type="submit"><span>skicka</span></button>
+              <p class="bk-submit__note">Fält med <span class="req" style="color: var(--red)">*</span> behöver fyllas i.</p>
+              <p class="bk-error" data-error role="alert" hidden>Något gick snett. Mejla mig gärna direkt på <a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a> så löser vi det!</p>
+            </div>
+          </form>
+
+          <div class="bk-done" data-done tabindex="-1" role="status" hidden>
+            <p class="bk-done__title">Tack!</p>
+            <p>Ditt meddelande är på väg. Jag hör av mig så snart jag kan.</p>
+            <p data-mail-note hidden>Ditt mejlprogram öppnades med allt ifyllt – glöm inte att trycka <strong>skicka</strong> där. Öppnades inget? Mejla <a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a> direkt.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ SIDFOT ============ -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="footer__logo" href="index.html">
+          <img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan" width="110" height="48" loading="lazy">
+        </a>
+        <p>Foto- och videograf<br>i Höör, Skåne</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Sidfotsmeny">
+        <h2 class="footer__heading">Meny</h2>
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">Kontakt</h2>
+        <ul>
+          <li><a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a></li>
+          <li><a href="https://www.instagram.com/by.hannaolsn/" rel="noopener" target="_blank">Instagram <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+          <li><a href="https://www.tiktok.com/@byhannaolsn" rel="noopener" target="_blank">TikTok <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> by.hannaolsn</p>
+      <a class="footer__top" href="#innehall">Till toppen <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="js/boka.js?v=20261203b"></script>
+  <script src="js/main.js?v=20261203b"></script>
+</body>
+</html>

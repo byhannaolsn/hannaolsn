@@ -1,0 +1,324 @@
+/* ==========================================================================
+   Bokning & kontakt – boka-portratt / boka-foretag / boka-brollop / kontakt
+   Röd topp med rubriken, krämvit panel med rundade hörn som lägger sig över,
+   info till vänster och formulärkortet till höger.
+
+   PROFILEN ÄR LÅST:
+   Färger: #fcf2e6 (--cream) · #000000 (--black) · #afd825 (--green) · #56151e (--red)
+   Typsnitt: League Spartan (titlar) · Helvetica (brödtext). Inga andra.
+   Titlar raka, inga studsiga animationer.
+   ========================================================================== */
+
+.page-boka {
+  --die: drop-shadow(2px 0 0 var(--cream)) drop-shadow(-2px 0 0 var(--cream)) drop-shadow(0 2px 0 var(--cream)) drop-shadow(0 -2px 0 var(--cream)) drop-shadow(0 8px 10px rgba(0, 0, 0, .3));
+  --line: rgba(0, 0, 0, .16);
+  overflow-x: clip;
+  background: var(--black);
+}
+
+/* ---------- Röd topp ---------- */
+.bk-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(8.5rem, 15vw, 12rem) calc(var(--radius) + clamp(3rem, 7vw, 5.5rem));
+  background: var(--red);
+  color: var(--cream);
+}
+.bk-hero__inner { position: relative; z-index: 1; }
+.bk-hero__eyebrow {
+  margin: 0 0 clamp(1.8rem, 2.2vw, 2.6rem);   /* luft för prickarna på Å/Ä/Ö i rubriken */
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.bk-hero__title {
+  margin: 0;
+  max-width: 12ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.1rem, 1.2rem + 8vw, 8.5rem);
+  line-height: .86;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+.bk-zebra {
+  color: transparent;
+  background-image: url("../assets/img/brand/zebra.webp"), url("../assets/placeholders/zebra.svg");
+  background-size: cover, cover;
+  background-position: center, center;
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: clamp(1.5px, .25vw, 3px) var(--cream);
+  paint-order: stroke fill;
+}
+.bk-hero__lede {
+  max-width: 44ch;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  font-size: clamp(1.05rem, .95rem + .4vw, 1.3rem);
+  line-height: 1.45;
+}
+
+/* Klistermärken – stilla, sitter i högerkanten */
+.bk-hero__stickers { position: absolute; inset: 0; pointer-events: none; }
+.bk-stk {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--w, 100px); height: auto;
+  filter: var(--die);
+  transform: rotate(var(--r, 0deg));
+  user-select: none;
+}
+.bk-hero__stickers .star { position: absolute; left: var(--x); top: var(--y); width: var(--w, 70px); }
+
+@media (max-width: 760px) {
+  /* Bara ett klistermärke uppe till höger, så inget hamnar över texten */
+  .bk-stk { --w: 60px !important; }
+  .bk-stk:nth-child(n+2),
+  .bk-hero__stickers .star { display: none; }
+  .bk-stk:first-child { left: auto; right: 2%; top: 5.25rem; }
+}
+
+/* ---------- Krämvit panel ---------- */
+.bk-main {
+  position: relative;
+  margin-top: calc(-1 * var(--radius));
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(4rem, 9vw, 7rem);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--cream);
+  color: var(--black);
+}
+.bk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .bk-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Info-kolumnen ---------- */
+.bk-info > * + * { margin-top: clamp(2.25rem, 4vw, 3rem); }
+.bk-h {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.25rem);
+  line-height: .95;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+.bk-eyebrow {
+  margin: 0 0 .6rem;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.bk-prices { margin: 0; }
+.bk-prices > div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding-block: .8rem;
+  border-bottom: 1px solid var(--line);
+}
+.bk-prices > div:first-child { border-top: 1px solid var(--line); }
+.bk-prices dt { max-width: 26ch; }
+.bk-prices dd {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.bk-prices--packs dt { max-width: 30ch; font-size: .92rem; line-height: 1.4; opacity: .85; }
+.bk-prices--packs dt strong { display: block; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -.02em; opacity: 1; }
+.bk-small { margin: .9rem 0 0; font-size: .95rem; opacity: .75; }
+
+.bk-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.bk-steps li {
+  position: relative;
+  padding: 0 0 1.1rem 3.1rem;
+  counter-increment: s;
+}
+.bk-steps li::before {
+  content: counter(s);
+  position: absolute; left: 0; top: -.15rem;
+  display: grid; place-items: center;
+  width: 2.1rem; height: 2.1rem;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  padding-top: .15em;
+}
+.bk-steps strong { display: block; font-family: var(--font-display); font-size: 1.15rem; letter-spacing: -.02em; }
+
+.bk-note {
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  background: var(--black);
+  color: var(--cream);
+}
+.bk-note strong { color: var(--green); }
+
+.bk-links li + li { margin-top: .5rem; }
+.bk-links a {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1.5px solid var(--black);
+  border-radius: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  transition: background .25s, color .25s;
+}
+.bk-links a:hover { background: var(--red); border-color: var(--red); color: var(--cream); }
+.bk-links span { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-micro); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+
+.bk-contact li + li { margin-top: .35rem; }
+.bk-contact a { text-underline-offset: .25em; }
+.bk-contact a:hover { color: var(--red); }
+
+/* ---------- Formulärkortet ---------- */
+.bk-card {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1.5px solid var(--red);
+  border-radius: clamp(18px, 2.4vw, 28px);
+  background: var(--cream);
+  box-shadow: 8px 8px 0 var(--red);
+}
+.bk-card__title {
+  margin: 0 0 .35rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 1.2rem + 2vw, 2.9rem);
+  line-height: .95;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+.bk-card__intro { margin: 0 0 1.75rem; opacity: .75; }
+
+.bk-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem 1rem; }
+.bk-form .field--full { grid-column: 1 / -1; }
+@media (max-width: 560px) { .bk-form { grid-template-columns: 1fr; } }
+
+.field { margin: 0; padding: 0; border: 0; min-width: 0; }
+.field > label,
+.field > legend {
+  display: block;
+  margin-bottom: .5rem;
+  padding: 0;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.field .req { color: var(--red); }
+.field .opt { font-weight: 400; text-transform: none; letter-spacing: 0; opacity: .6; }
+.field__hint { margin: -.25rem 0 .6rem; font-size: .9rem; opacity: .7; }
+
+.bk-form input:not([type="radio"]),
+.bk-form select,
+.bk-form textarea {
+  width: 100%;
+  padding: .85rem 1rem;
+  border: 1.5px solid var(--black);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--black);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color .2s, box-shadow .2s;
+}
+.bk-form textarea { min-height: 9rem; resize: vertical; }
+.bk-form input::placeholder,
+.bk-form textarea::placeholder { color: rgba(0, 0, 0, .4); }
+.bk-form input:not([type="radio"]):focus,
+.bk-form select:focus,
+.bk-form textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--green); }
+.bk-form input[type="date"] { min-height: 3.1rem; }
+
+/* Val som chips */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span {
+  display: inline-block;
+  padding: .62em 1.05em .55em;
+  border: 1.5px solid var(--black);
+  border-radius: 999px;
+  font-size: .95rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.chip:hover span { border-color: var(--red); }
+.chip input:checked + span { background: var(--red); border-color: var(--red); color: var(--cream); }
+.chip input:focus-visible + span { outline: 3px solid var(--green); outline-offset: 2px; }
+
+/* Paketkort (företag) */
+.packs { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+@media (max-width: 560px) { .packs { grid-template-columns: 1fr; } }
+.pack { position: relative; }
+.pack input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pack__body {
+  display: block; height: 100%;
+  padding: 1rem 1.1rem;
+  border: 1.5px solid var(--black);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.pack__no { display: block; font-size: var(--fs-micro); letter-spacing: .12em; opacity: .6; }
+.pack__name { display: block; margin-top: .2rem; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
+.pack__desc { display: block; margin-top: .45rem; font-size: .88rem; line-height: 1.35; opacity: .8; }
+.pack__price { display: block; margin-top: .6rem; font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; }
+.pack:hover .pack__body { border-color: var(--red); }
+.pack input:checked + .pack__body { background: var(--red); border-color: var(--red); color: var(--cream); }
+.pack input:checked + .pack__body .pack__price { color: var(--green); }
+.pack input:focus-visible + .pack__body { outline: 3px solid var(--green); outline-offset: 2px; }
+
+/* "Var hörde du talas om mig?" – egen ruta så den syns som en bonusfråga */
+.field--ref {
+  padding: 1.15rem 1.2rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, .05);
+}
+.field--ref > legend { float: left; width: 100%; }
+.field--ref > legend + * { clear: both; }
+.field--ref .chip span { background: var(--cream); }
+.ref-more { margin-top: .75rem; }
+
+.bk-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: .5rem; }
+button.btn-chrome { border: 0; cursor: pointer; font: inherit; }
+.bk-submit__note { margin: 0; font-size: .9rem; opacity: .7; }
+.bk-error { margin: 0; color: var(--red); font-weight: 700; }
+
+/* Tack-läget */
+.bk-done { text-align: left; }
+.bk-done:focus { outline: none; }
+.bk-done__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 1.5rem + 3vw, 4rem);
+  line-height: .9;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.bk-done p { margin: 0 0 .8rem; max-width: 48ch; }
+.bk-done a { text-underline-offset: .25em; }
