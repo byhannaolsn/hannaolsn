@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Bakom kameran – bakom-kameran.html
+   Bygger på boka.css (röd topp, krämvit panel). Ordning:
+   röd topp med porträtt → krämvit berättelse → svart "känslan" med BTS-bilder
+   → krämvita faktakort → röd avslutning.
+
+   PROFILEN ÄR LÅST:
+   Färger: #fcf2e6 (--cream) · #000000 (--black) · #afd825 (--green) · #56151e (--red)
+   Typsnitt: League Spartan (titlar) · Helvetica (brödtext). Inga andra.
+   Titlar raka, inga studsiga animationer.
+   ========================================================================== */
+
+/* ---------- Röd topp ---------- */
+.bts-hero__grid {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+.bts-hero__title { max-width: 11ch; font-size: clamp(2.8rem, 1rem + 6.4vw, 7rem); }
+
+.bts-hero__photo { position: relative; margin: 0; }
+.bts-hero__photo > img:first-child {
+  width: 100%; height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: calc(var(--radius) * .6);
+  box-shadow: 0 0 0 7px var(--cream), 0 0 0 9px var(--black), 0 30px 60px rgba(0, 0, 0, .35);
+}
+.bts-hero__stk {
+  left: -12%; bottom: -8%;
+  --w: clamp(80px, 9vw, 140px);
+}
+.bts-hero__star {
+  position: absolute;
+  right: -6%; top: -6%;
+  width: clamp(44px, 5vw, 76px);
+}
+
+@media (max-width: 760px) {
+  .bts-hero__grid { grid-template-columns: 1fr; }
+  .bts-hero__photo { width: min(78%, 340px); margin-inline: auto; }
+  .bts-hero__stk { display: block !important; left: -10%; bottom: -6%; top: auto; right: auto; }
+}
+
+/* ---------- Gemensamt ---------- */
+.bts-h {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.9rem);
+  line-height: .92;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.bts-h em { font-style: normal; color: var(--red); }
+
+.bts-frame {
+  width: 100%; height: auto;
+  object-fit: cover;
+}
+
+/* ---------- Berättelsen (krämvit panel) ---------- */
+.bts-story {
+  position: relative; z-index: 2;
+  margin-top: calc(-1 * var(--radius));
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: var(--black);
+}
+.bts-story__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 7vw, 6.5rem);
+  align-items: center;
+}
+.bts-story__text p:not(.bk-eyebrow) { max-width: 46ch; margin: 0 0 1em; font-size: clamp(1.05rem, 1rem + .25vw, 1.2rem); }
+
+.bts-story__media { position: relative; padding-bottom: 12%; }
+.bts-story__main { aspect-ratio: 4 / 5; width: 82%; margin-left: auto; }
+
+/* Polaroid med lilla Hanna */
+.bts-polaroid {
+  position: absolute; left: 0; bottom: 0;
+  width: 48%;
+  margin: 0;
+  padding: .55rem .55rem 0;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+}
+.bts-polaroid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+.bts-polaroid figcaption {
+  padding: .55rem 0 .65rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(.95rem, .8rem + .4vw, 1.2rem);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .bts-story__grid { grid-template-columns: 1fr; }
+  .bts-story__media { max-width: 520px; }
+}
+
+/* ---------- Känslan (svart) ---------- */
+.bts-feeling {
+  position: relative; z-index: 1;
+  margin-top: calc(-1 * var(--radius));
+  padding-block: calc(var(--radius) + clamp(3.5rem, 8vw, 6.5rem)) clamp(4rem, 9vw, 7rem);
+  background: var(--black);
+  color: var(--cream);
+}
+.bts-feeling__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.bts-feeling__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 1rem + 5.6vw, 6rem);
+  line-height: .88;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+}
+.bts-feeling__text p { margin: 0 0 1em; max-width: 52ch; }
+.bts-feeling__text p:first-child { font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); color: var(--green); }
+
+.bts-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.6rem, 1.4vw, 1.25rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+.bts-strip img {
+  width: 100%; height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.bts-strip li:nth-child(even) { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+
+@media (max-width: 860px) {
+  .bts-feeling__head { grid-template-columns: 1fr; }
+  .bts-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Fakta (krämvit) ---------- */
+.bts-facts {
+  position: relative; z-index: 2;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: var(--black);
+}
+.bts-facts__eyebrow, .bts-facts__title { text-align: center; }
+.bts-facts__title { margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+
+.bts-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2rem);
+  margin: 0; padding: 0; list-style: none;
+}
+.bts-card {
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--black);
+  border-radius: calc(var(--radius) * .6);
+  background: var(--cream);
+}
+.bts-card > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-bottom: 2px solid var(--black);
+}
+.bts-card__body { padding: clamp(1.25rem, 2.4vw, 1.75rem); }
+.bts-card__body p { margin: 0; }
+.bts-card__no {
+  display: inline-block;
+  margin-bottom: .9rem !important;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.1rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.bts-favs { margin: 0; }
+.bts-favs > div + div { margin-top: .7rem; }
+.bts-favs dt {
+  font-size: var(--fs-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  opacity: .7;
+}
+.bts-favs dd { margin: .1rem 0 0; }
+
+@media (max-width: 900px) {
+  .bts-cards { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+}
+
+/* ---------- Avslutning (röd) ---------- */
+.bts-outro {
+  margin-top: calc(-1 * var(--radius));
+  padding-block: calc(var(--radius) + clamp(4rem, 9vw, 7rem)) clamp(4rem, 9vw, 7rem);
+  background: var(--red);
+  color: var(--cream);
+  text-align: center;
+}
+.bts-outro__title {
+  margin: 0 auto;
+  max-width: 12ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 1rem + 7vw, 7.5rem);
+  line-height: .88;
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.bts-outro .container { position: relative; }   /* kromstjärnorna (outro__star i style.css) placeras mot denna */
+.bts-outro__cta {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* ---------- In-animation (samma som porträttsidan) ----------
+   Sätts av js/bakom-kameran.js när elementet syns. --rd = fördröjning.
+   Utan js eller med minskad rörelse syns allt direkt. */
+.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(6px);
+  transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out), filter 1s var(--ease-out);
+  transition-delay: var(--rd, 0s);
+}
+.has-reveal [data-reveal].is-in { opacity: 1; transform: none; filter: none; }

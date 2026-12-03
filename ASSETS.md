@@ -133,3 +133,14 @@ Utklippta ur Canva-sidan med de enskilda elementen, exporterad i pro-kvalitet (9
 
 Källa: Drive-mappen med filmer ("FINAL AfterMovie 040.mov"). Dance camp-filmen ("040 DANCE CAMP-26")
 finns också nedladdad och kan läggas in på samma sätt.
+
+# Bakom kameran — `bakom-kameran.html`
+
+Texten kommer från nuvarande sajt (hannaolsn.se/new-page-1). Bilderna kommer från Drive-mappen med Hanna och BTS (3 dec 2026), alla 10 som WebP i `assets/img/bakom-kameran/`.
+
+| Plats | Bilder |
+|---|---|
+| Toppen | ✅ `hanna-portratt` |
+| Berättelsen | ✅ `hanna-kamera` (stor), `hanna-liten` (polaroid "Lilla Hanna") |
+| Känslan (BTS-rad) | ✅ `bts-skratt`, `bts-studio`, `bts-fest`, `bts-studio-2` |
+| Faktakorten | ✅ `hanna-kamera-2`, `hanna-hjalm`, `hanna-rod` |
