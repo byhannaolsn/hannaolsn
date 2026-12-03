@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin – by.hannaolsn</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#56151e">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261203b">
+  <link rel="stylesheet" href="css/admin.css?v=20261203a">
+</head>
+<body class="page-admin">
+  <header class="ad-top">
+    <div class="ad-wrap ad-top__inner">
+      <a class="ad-top__logo" href="index.html"><img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan" width="92" height="40"></a>
+      <p class="ad-top__title">Galleri-admin</p>
+      <div class="ad-top__actions" data-inloggad hidden>
+        <a href="galleri.html" target="_blank" rel="noopener">Visa galleriet ↗</a>
+        <button type="button" class="ad-link" data-logga-ut>Logga ut</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ad-wrap">
+    <!-- ============ INLOGGNING ============ -->
+    <section class="ad-login" data-login hidden>
+      <h1 class="ad-h1">Logga in</h1>
+      <form class="ad-login__form" data-login-form>
+        <label for="losenord">Lösenord</label>
+        <input id="losenord" name="losenord" type="password" autocomplete="current-password" required>
+        <button class="ad-btn" type="submit">Logga in</button>
+        <p class="ad-msg ad-msg--fel" data-login-fel role="alert" hidden></p>
+      </form>
+    </section>
+
+    <!-- ============ PANEL ============ -->
+    <section data-panel hidden>
+      <div class="ad-drop" data-drop>
+        <input class="visually-hidden" id="filer" type="file" accept="image/*" multiple data-filer>
+        <label for="filer" class="ad-drop__label">
+          <span class="ad-drop__title">Lägg till bilder</span>
+          <span>Dra hit eller klicka för att välja. Originalfiler går bra – de görs om till WebP automatiskt.</span>
+        </label>
+      </div>
+      <ul class="ad-queue" data-ko aria-live="polite"></ul>
+
+      <div class="ad-head">
+        <h1 class="ad-h1">Alla bilder <span class="ad-count" data-antal></span></h1>
+        <p class="ad-hint">Nyast först. Startbilderna är de som låg på sidan från början.</p>
+      </div>
+      <p class="ad-msg ad-msg--fel" data-panel-fel role="alert" hidden></p>
+      <ul class="ad-grid" data-grid></ul>
+    </section>
+  </main>
+
+  <script src="js/admin.js?v=20261203a"></script>
+</body>
+</html>

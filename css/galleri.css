@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Galleri – galleri.html
+   Bara bilder: ett blandat rutnät (masonry) med raka kanter där liggande
+   och stående bilder varvas. Kolumnerna fylls i js/galleri.js.
+   Profilen är låst: bara --cream, --black, --green, --red.
+   ========================================================================== */
+
+.gl-main {
+  --gap: clamp(4px, .6vw, 10px);
+  padding: calc(clamp(1rem, 2.6vw, 2.25rem) * 2 + 48px) var(--gap) var(--gap);
+  background: var(--black);
+}
+
+.gl-grid { display: flex; align-items: flex-start; gap: var(--gap); }
+.gl-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
+
+.gl-item { background: rgba(252, 242, 230, .06); }
+.gl-item img {
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity .5s var(--ease-out);
+}
+.gl-item img.is-loaded { opacity: 1; }
+
+.gl-empty { margin: 2rem var(--gutter); color: var(--cream); font-size: 1.1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-item img { transition: none; }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "hannaolsn",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "sharp": "^0.35.6"
+  }
+}

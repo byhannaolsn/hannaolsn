@@ -1,0 +1,439 @@
+{
+ "bilder": [
+  {
+   "src": "assets/img/portratt/alero.webp",
+   "w": 1600,
+   "h": 1067
+  },
+  {
+   "src": "assets/img/portratt/bayer.webp",
+   "w": 1280,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/tjanster/brollop-01.webp",
+   "w": 1000,
+   "h": 1500
+  },
+  {
+   "src": "assets/img/portratt/bella-elias.webp",
+   "w": 1029,
+   "h": 1400
+  },
+  {
+   "src": "assets/img/portratt/benji.webp",
+   "w": 893,
+   "h": 1300
+  },
+  {
+   "src": "assets/img/hero/02-bakgrund.webp",
+   "w": 2400,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/tjanster/brollop-02.webp",
+   "w": 1000,
+   "h": 1500
+  },
+  {
+   "src": "assets/img/portratt/carl-pernille-132.webp",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "src": "assets/img/portratt/carl-pernille-142.webp",
+   "w": 933,
+   "h": 1400
+  },
+  {
+   "src": "assets/img/tjanster/brollop-03.webp",
+   "w": 1000,
+   "h": 1500
+  },
+  {
+   "src": "assets/img/portratt/dsc00048.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/dsc00638.webp",
+   "w": 1120,
+   "h": 1400
+  },
+  {
+   "src": "assets/img/tjanster/kommersiellt-01.webp",
+   "w": 1000,
+   "h": 1500
+  },
+  {
+   "src": "assets/img/portratt/dsc02770.webp",
+   "w": 1280,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/dsc09509.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/hero/05-bakgrund.webp",
+   "w": 2400,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/tjanster/kommersiellt-02.webp",
+   "w": 1000,
+   "h": 1499
+  },
+  {
+   "src": "assets/img/portratt/dsc09618.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/elin-vogue.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/hero/06-bakgrund.webp",
+   "w": 2400,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/tjanster/kommersiellt-03.webp",
+   "w": 1000,
+   "h": 1500
+  },
+  {
+   "src": "assets/img/portratt/elli.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/elma-32.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/elma.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/esthe-60.webp",
+   "w": 1800,
+   "h": 1013
+  },
+  {
+   "src": "assets/img/hero/08-bakgrund.webp",
+   "w": 2400,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/esthe-8.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/gabriella.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/helga.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/julia-2.webp",
+   "w": 1066,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/julia.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/samira-28.webp",
+   "w": 933,
+   "h": 1400
+  },
+  {
+   "src": "assets/img/hero/11-bakgrund.webp",
+   "w": 2400,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/samira-8.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/sini-13.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/hero/12-bakgrund.webp",
+   "w": 2400,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/sini-38.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/sini-44.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/portratt/sini-dusch.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/sini-rock.webp",
+   "w": 1067,
+   "h": 1600
+  },
+  {
+   "src": "assets/img/portratt/tyra.webp",
+   "w": 1120,
+   "h": 1400
+  },
+  {
+   "src": "assets/img/galleri/foretag-tobiasstudio-32.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/foretag-neuwxjoanna-72.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/foretag-q-pipe-43.webp",
+   "w": 1440,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/foretag-dsc05126.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/foretag-biostock-78.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/foretag-biostock-23.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/foretag-buke-22.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/foretag-gabriella-2.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/foretag-gabriella-34.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/foretag-dsc02140.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/foretag-fannys-mars-11.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/foretag-esthe-140.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/foretag-tuesday-115.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/foretag-tuesday-2.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/foretag-thursday-28.webp",
+   "w": 1440,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/foretag-040wintercamp-11.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/foretag-040wintercamp.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/foretag-florablommor-5.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/foretag-dsc05172.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/foretag-buke-1.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-danielpaola-526.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-fanniewilliam-9.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-jonasjohanna-84.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-danielpaola-77.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-mj-189.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-mj-286.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-dsc7781.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-fanniewilliam-172.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-danielpaola-16.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-amandafredrik-38.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-dsc05860.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-dsc02823.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-dsc02143.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-dsc04247.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-rt-110.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-rt-291.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-mf-254.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-mf-79.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-mf-bw-106.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-lm-265.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-lm-50.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-dsc7691.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-nelliedavid-57.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-amandafredrik-240.webp",
+   "w": 1200,
+   "h": 1800
+  },
+  {
+   "src": "assets/img/galleri/brollop-amandafredrik-23.webp",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "src": "assets/img/galleri/brollop-mj-bw-2.webp",
+   "w": 1200,
+   "h": 1800
+  }
+ ]
+}

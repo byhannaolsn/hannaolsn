@@ -2,3 +2,8 @@
 # Originalexporter – bara WebP pushas
 assets/img/**/*.jpg
 assets/img/**/*.png
+# Node / lokal test
+node_modules/
+.local-blob/
+.env.local
+.vercel
