@@ -116,7 +116,7 @@
 }
 .avatar-tab__lvl {
   display: block;
-  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-family: var(--font-body);
   font-size: .68rem; letter-spacing: .1em;
   opacity: .7;
 }
@@ -364,7 +364,7 @@
 }
 .avatar-card__class {
   margin: .3rem 0 .2rem;
-  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-family: var(--font-body);
   font-size: .72rem;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -412,13 +412,13 @@
 }
 .avatar-card__ability span {
   display: block; margin-bottom: .2rem;
-  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-family: var(--font-body);
   font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
   color: var(--green);
 }
 .avatar-card__inv-title {
   margin: 1rem 0 .45rem;
-  font-family: ui-monospace, "SF Mono", "Courier New", monospace;
+  font-family: var(--font-body);
   font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
   color: #7a6a60;
 }
@@ -506,7 +506,7 @@
   width: 2.4rem; height: 2.4rem;
   border-radius: 50%;
   background: var(--red); color: var(--cream);
-  font: 700 .8rem/1 ui-monospace, "SF Mono", "Courier New", monospace;
+  font: 700 .8rem/1 var(--font-body);
 }
 .detail__steps strong { color: var(--red); font-family: var(--font-display); font-size: 1.1rem; letter-spacing: -.02em; }
 
@@ -562,3 +562,15 @@
   .avatar-tab__star,
   .stage__avatar, .stage__flash, .avatar-card, .prop, .platform__ring, .stat__fill, .stage__word, .detail__panel { animation: none !important; }
 }
+
+/* Länk till respektive tjänsts egen sida */
+.detail__more {
+  display: inline-block;
+  margin: 1.25rem 0 0 .25rem;
+  font-weight: 700;
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+}
+.detail__more:hover { text-decoration-thickness: 2px; }

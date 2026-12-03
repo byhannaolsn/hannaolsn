@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Porträtt &amp; portfolio – by.hannaolsn</title>
+  <meta name="description" content="Porträttfotograf för dansare, artister och kreativa själar i Skåne. Porträttsession med 3 redigerade bilder från 2 500 kr, dans- och porträttfilm från 3 000 kr.">
+  <meta name="theme-color" content="#56151e">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261203i">
+  <link rel="stylesheet" href="css/portratt.css?v=20261203i">
+</head>
+<body class="page-portratt">
+  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ SIDHUVUD / MENY ============ -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Huvudmeny">
+      <ul class="nav__list nav__list--left">
+        <li><a href="index.html">Start</a></li>
+        <li class="nav__has-sub">
+          <a href="tjanster.html" aria-haspopup="true" aria-current="page">Tjänster <span class="nav__caret" aria-hidden="true">▾</span></a>
+          <ul class="nav__sub">
+            <li><a href="portratt.html" aria-current="page">Porträtt &amp; portfolio</a></li>
+            <li><a href="tjanster.html#kommersiellt">Kommersiellt &amp; företag</a></li>
+            <li><a href="tjanster.html#brollop">Foto &amp; film bröllop</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <a class="nav__logo" href="index.html">
+        <img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan"
+             data-ph-kind="logo" data-ph-label="logo.webp" width="110" height="48">
+      </a>
+
+      <ul class="nav__list nav__list--right">
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobilmeny">Meny</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobilmeny" hidden>
+      <button class="mobile-menu__close" type="button">Stäng</button>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="tjanster.html">Tjänster</a>
+          <ul class="mobile-menu__sub">
+            <li><a href="portratt.html" aria-current="page">Porträtt</a></li>
+            <li><a href="tjanster.html#kommersiellt">Företag</a></li>
+            <li><a href="tjanster.html#brollop">Bröllop</a></li>
+          </ul>
+        </li>
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </div>
+  </header>
+
+
+  <main id="innehall">
+    <!-- ============ 1. HERO – COLLAGET ============
+         Vänster: rubriken och texten. Höger: fotot tejpat på zebrapapper, med klistermärken runt.
+         Klistermärkena (.stk) går att dra runt med musen eller fingret.
+         Byt bild: ändra src nedan (stående, minst 1000 px bred). -->
+    <section class="pp-hero" aria-labelledby="pp-rubrik">
+      <div class="container pp-hero__grid">
+        <div class="pp-hero__copy">
+          <h1 class="pp-hero__word" id="pp-rubrik">
+            <span class="pp-hero__letters" data-letters>Porträtt</span>
+            <span class="visually-hidden"> och portfolio</span>
+          </h1>
+          <p class="pp-hero__sub" aria-hidden="true">&amp; portfolio</p>
+          <p class="pp-hero__lede">För dansare, artister och kreativa själar. Och för dig som bara vill ha bilder som känns som du.</p>
+          <p class="pp-hero__lines"><span>Foto &amp; film</span><span>Från 2&nbsp;500 kr</span><span>Höör · hela Skåne</span></p>
+          <p class="pp-hero__psst">(Klistermärkena går att flytta.)</p>
+        </div>
+
+        <div class="pp-hero__stage">
+          <span class="pp-hero__zebra" data-torn="2.2" aria-hidden="true"></span>
+
+          <figure class="pp-hero__print">
+            <span class="tape tape--tl" aria-hidden="true"></span>
+            <span class="tape tape--br" aria-hidden="true"></span>
+            <img class="pp-hero__img" src="assets/img/portratt/sini-dusch.webp"
+                 alt="Sini med blött, bakåtstruket hår i varmt rött och orange ljus"
+                 width="1067" height="1600" fetchpriority="high" decoding="async" draggable="false"
+                 data-ph-kind="photo" data-ph-label="portratt/sini-dusch.webp">
+            <span class="datestamp" aria-hidden="true">’26 12 03</span>
+          </figure>
+
+          <!-- Klistermärken: --x/--y = plats, --w = storlek, --r = lutning, --d = fördröjning -->
+          <div class="pp-hero__stickers" aria-hidden="true">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/lappar.webp" alt="" draggable="false" style="--x: 0%; --y: 6%; --w: clamp(84px, 8vw, 130px); --r: -12deg; --d: .9s">
+            <img class="stk stk--img" data-drag src="assets/img/brand/stjarna-4-spets.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" draggable="false" style="--x: 76%; --y: 1%; --w: clamp(60px, 6vw, 100px); --r: 12deg; --d: 1s">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/korsbar.webp" alt="" draggable="false" style="--x: 77%; --y: 46%; --w: clamp(74px, 7vw, 116px); --r: -8deg; --d: 1.2s">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/discokula.webp" alt="" draggable="false" style="--x: 72%; --y: 79%; --w: clamp(56px, 5vw, 86px); --r: 0deg; --d: 1.3s">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/paljettstjarna.webp" alt="" draggable="false" style="--x: 6%; --y: 40%; --w: clamp(48px, 4.4vw, 72px); --r: -12deg; --d: 1.4s">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/martini.webp" alt="" draggable="false" style="--x: 10%; --y: 64%; --w: clamp(44px, 4vw, 66px); --r: -10deg; --d: 1.5s">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/solglasogon.webp" alt="" draggable="false" style="--x: 28%; --y: 88%; --w: clamp(88px, 8vw, 128px); --r: 6deg; --d: 1.6s">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. MANIFEST ============
+         Orden tänds ett i taget när man scrollar. Småbilderna i texten är
+         <span class="pill"> (formerna: --heart, --stamp, --round). Byt bild genom att ändra src. -->
+    <section class="pp-manifest panel" id="manifest" aria-label="Om Hannas porträtt">
+      <div class="container">
+        <p class="pp-eyebrow">Porträttfotograf i Skåne</p>
+        <p class="pp-manifest__text" data-words>
+          Jag är själv dansare
+          <span class="pill pill--stamp"><img src="assets/img/portratt/elli.webp" alt="" loading="lazy" style="object-position: 55% 45%"></span>
+          och koreograf. Jag vet hur känsla
+          <span class="pill"><img src="assets/img/portratt/elin-vogue.webp" alt="" loading="lazy" style="object-position: 52% 22%"></span>
+          personlighet och karaktär
+          <span class="pill"><img src="assets/img/portratt/esthe-8.webp" alt="" loading="lazy" style="object-position: 50% 42%"></span>
+          blir till bild, oavsett om du dansar, står på scen
+          <span class="pill pill--stamp"><img src="assets/img/portratt/elma-32.webp" alt="" loading="lazy" style="object-position: 50% 32%"></span>
+          eller bara vill ha porträtt som speglar dig.
+        </p>
+      </div>
+      <img class="stk stk--static pp-manifest__cherries" src="assets/img/scrapbook/korsbar.webp" alt="" aria-hidden="true">
+    </section>
+
+    <!-- ============ 3. ALBUMET – bilder som går att flytta ============
+         Lägg till en bild: kopiera en <li class="print"> och byt src, alt, mått och bildtext.
+         Liggande bilder får klassen print--wide. --r = lutning, --y = hur högt/lågt den ligger. -->
+    <section class="pp-board panel" id="arkiv" aria-labelledby="arkiv-rubrik">
+      <div class="container pp-board__head">
+        <p class="pp-eyebrow">Några av</p>
+        <h2 class="pp-board__title" id="arkiv-rubrik">Hannas <span class="zebra-text">favoriter</span></h2>
+        <p class="pp-board__hint"><span class="pp-board__hint-fine">Dra runt bilderna som du vill. </span>Klicka på en bild för att se den stort.</p>
+      </div>
+
+      <ul class="board">
+        <li class="print" style="--r: -5deg; --y: 1.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/elin-vogue.webp" alt="Elin i svart kappa och polotröja mot en ljusblå bakgrund, håret blåser" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/elin-vogue.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print print--wide" style="--r: 3deg; --y: -1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/esthe-60.webp" alt="Esthe i kamelfärgad jacka i ett trapphus med skarpt diagonalt ljus" width="1800" height="1013" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/esthe-60.webp"></button><img class="pin pin--img pin--korsbar" src="assets/img/scrapbook/korsbar.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: -2deg; --y: 2.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/bayer.webp" alt="Dubbelexponering: kvinna med flätat hår kramar sin axel i varmt ljus" width="1280" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/bayer.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: 4deg; --y: 0rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/dsc02770.webp" alt="Svartvitt: man i väst sitter på en stol framför sin egen skugga" width="1280" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/dsc02770.webp"></button><img class="pin pin--img pin--lappar" src="assets/img/scrapbook/lappar.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: -4deg; --y: -0.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/dsc09618.webp" alt="Kvinna med lockigt hår sitter barfota på ett trägolv mot en vit vägg" width="1067" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/dsc09618.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print print--wide" style="--r: -3deg; --y: 1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/alero.webp" alt="Alero i turkos står i högt gräs på en äng under en molnig himmel" width="1600" height="1067" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/alero.webp"></button><img class="pin pin--img pin--solglasogon" src="assets/img/scrapbook/solglasogon.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 5deg; --y: 2rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/samira-8.webp" alt="Samira lutar sig mot väggen i ett ljust stentrapphus" width="1067" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/samira-8.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: 2deg; --y: 1.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/carl-pernille-142.webp" alt="Svartvitt: en dansare lutar sig mot en bryggpelare ute i vattnet" width="933" height="1400" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/carl-pernille-142.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: -3deg; --y: 0.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/elma.webp" alt="Elma i svart kavaj tittar över axeln mot en ljus vägg" width="1067" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/elma.webp"></button><img class="pin pin--img pin--silverhjarta" src="assets/img/scrapbook/silverhjarta.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 4deg; --y: -1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/sini-rock.webp" alt="Sini sitter på ett trägolv i bruna byxor och boots framför ett vitt draperi" width="1067" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/sini-rock.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: -5deg; --y: 2rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/samira-28.webp" alt="Samira står i högt sommargräs med träd och moln bakom sig" width="933" height="1400" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/samira-28.webp"></button><img class="pin pin--img pin--fjaril" src="assets/img/scrapbook/fjaril.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 3deg; --y: 0rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/helga.webp" alt="Helga i svart kavaj och höga stövlar mot en ljusgrå studiobakgrund" width="1067" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/helga.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: 4deg; --y: 1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/sini-38.webp" alt="Sini i solglasögon och kamouflagejacka sitter på en metallstege" width="1067" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/sini-38.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: -3deg; --y: -0.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/dsc00048.webp" alt="Dansare böjer sig bakåt ner mot golvet i en ljus studio" width="1067" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/dsc00048.webp"></button><img class="pin pin--img pin--tarningar" src="assets/img/scrapbook/tarningar.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print print--wide" style="--r: 2deg; --y: 1.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/sini-44.webp" alt="Sini tittar in i kameran bredvid sin spegelbild i ett fönster" width="1800" height="1200" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/sini-44.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: -4deg; --y: 0rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/gabriella.webp" alt="Gabriella i vit skjorta skrattar framför en tegelvägg" width="1067" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/gabriella.webp"></button><img class="pin pin--img pin--halsband" src="assets/img/scrapbook/halsband.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 3deg; --y: 2rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/sini-13.webp" alt="Svartvitt: Sini sitter på en stol med ena knät uppdraget mot en betongvägg" width="1067" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/sini-13.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: -2deg; --y: -1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/benji.webp" alt="Benji står vid ett stort träd i kanten av ett sommarfält" width="893" height="1300" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/benji.webp"></button><img class="pin pin--img pin--nagellack" src="assets/img/scrapbook/nagellack.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 5deg; --y: 1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/portratt/dsc09509.webp" alt="Kvinna med lockigt hår och handen i nacken mot en vit vägg" width="1067" height="1600" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="portratt/dsc09509.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+      </ul>
+
+      <img class="stk stk--static pp-board__ball" src="assets/img/scrapbook/discokula.webp" alt="" aria-hidden="true">
+      <img class="star pp-board__star" src="assets/img/brand/stjarna-6-rund.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--tilt: -10deg">
+    </section>
+
+    <!-- ============ 4. RÖRELSE – fotoautomaten ============
+         Blixten går rutan för rutan. Lägg till/byt bilder i .booth__strip. -->
+    <section class="pp-move panel" aria-labelledby="rorelse-rubrik">
+      <div class="container pp-move__grid">
+        <figure class="booth" data-booth>
+          <span class="tape tape--top" aria-hidden="true"></span>
+          <div class="booth__strip">
+            <span class="booth__frame"><img src="assets/img/portratt/carl-pernille-132.webp" alt="Svartvitt: två dansare sträcker armarna mot himlen" width="1400" height="933" loading="lazy" decoding="async" style="object-position: 50% 35%" data-ph-kind="photo" data-ph-label="portratt/carl-pernille-132.webp"></span>
+            <span class="booth__frame"><img src="assets/img/portratt/tyra.webp" alt="Tyra dansar i vitt med armen över huvudet framför ett gyllene draperi" width="1120" height="1400" loading="lazy" decoding="async" style="object-position: 50% 30%" data-ph-kind="photo" data-ph-label="portratt/tyra.webp"></span>
+            <span class="booth__frame"><img src="assets/img/portratt/bella-elias.webp" alt="Svartvitt: en dansare balanserar på en annans axlar ute i havet" width="1029" height="1400" loading="lazy" decoding="async" style="object-position: 50% 38%" data-ph-kind="photo" data-ph-label="portratt/bella-elias.webp"></span>
+          </div>
+          <figcaption class="booth__cap" aria-hidden="true">Tagning 1 · 2 · 3</figcaption>
+          <img class="stk stk--static booth__martini" src="assets/img/scrapbook/martini.webp" alt="" aria-hidden="true">
+        </figure>
+
+        <div class="pp-move__text" data-reveal>
+          <p class="pp-eyebrow">Dans &amp; rörelse</p>
+          <h2 class="pp-move__title" id="rorelse-rubrik">Från dansare, <span class="zebra-text">för dansare</span></h2>
+          <p>Jag har stått på scen och bakom den som koreograf, så jag vet hur en rörelse ska se ut i bild och precis när den ska fångas. Du behöver inte kunna posera. Det är mitt jobb.</p>
+          <p>Vill du ha rörelsen i rörlig bild? Jag filmar också dansvideos, showreels och korta klipp till sociala medier.</p>
+          <ul class="pp-move__tags">
+            <li>Dansare</li><li>Artister</li><li>Kreativa själar</li><li>Portfolio</li><li>Showreel</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Film: en kort ljudlös loop spelas när den syns. Knappen byter till hela filmen med ljud,
+           som laddas först då. Byt film: ändra poster, source och data-full. -->
+      <div class="container">
+        <figure class="reel" data-reel data-reveal>
+          <div class="reel__screen">
+            <video class="reel__video" muted loop playsinline preload="metadata" width="1280" height="720"
+                   poster="assets/film/040-poster.webp" data-full="assets/film/040-aftermovie.mp4"
+                   aria-label="Klipp ur aftermovien från 040 Summer Camp: dansare i en stor sal">
+              <source src="assets/film/040-teaser.mp4" type="video/mp4">
+            </video>
+            <span class="reel__rec" aria-hidden="true"><i></i>Rec</span>
+            <button class="reel__play" type="button"><span class="reel__icon" aria-hidden="true"></span>Se hela filmen <small>Med ljud · 3:14</small></button>
+          </div>
+          <figcaption class="reel__cap"><b>040 Summer Camp</b> · Aftermovie</figcaption>
+          <img class="stk stk--static reel__disco" src="assets/img/scrapbook/discokula.webp" alt="" aria-hidden="true">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 5. PRISER – vykort på zebra ============ -->
+    <section class="pp-price panel" id="priser" aria-labelledby="priser-rubrik">
+      <div class="container">
+        <header class="pp-price__head">
+          <p class="pp-eyebrow">Priser</p>
+          <h2 class="pp-price__title" id="priser-rubrik">Två sätt att <span class="zebra-text">synas</span></h2>
+        </header>
+
+        <div class="pp-price__cards">
+          <article class="card" data-reveal>
+            <div class="card__body">
+              <p class="card__kicker">Porträttsession</p>
+              <h3 class="card__title">Foto</h3>
+              <ul class="card__list">
+                <li>30 minuters fotografering</li>
+                <li>3 redigerade bilder</li>
+                <li>Hjälp med posering hela vägen</li>
+              </ul>
+              <p class="card__price"><strong>2&nbsp;500</strong> kr</p>
+              <p class="card__note">Fler bilder? Köp till för 400&nbsp;kr/st i efterhand. Paketpris om du tar fler än 3.</p>
+            </div>
+            <div class="card__side" aria-hidden="true">
+              <span class="pstamp">
+                <span class="pstamp__img"><img src="assets/img/portratt/dsc02770.webp" alt="" loading="lazy" decoding="async" style="object-position: 42% 40%"></span>
+                <span class="pstamp__val">2500</span>
+                <span class="pstamp__by">by.hannaolsn</span>
+              </span>
+              <svg class="postmark" viewBox="0 0 200 90">
+                <circle cx="45" cy="45" r="36" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                <circle cx="45" cy="45" r="28" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <text x="45" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" font-family="Helvetica, Arial, sans-serif" letter-spacing="1">HÖÖR</text>
+                <text x="45" y="55" text-anchor="middle" font-size="8" fill="currentColor" font-family="Helvetica, Arial, sans-serif" letter-spacing="1">· SKÅNE ·</text>
+                <path d="M86 30 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 M86 45 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 M86 60 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="2.4"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="card" data-reveal style="--rd: .12s">
+            <div class="card__body">
+              <p class="card__kicker">Dans- &amp; porträttfilm</p>
+              <h3 class="card__title">Film</h3>
+              <ul class="card__list">
+                <li>Cirka 45 minuters inspelning</li>
+                <li>2–3 klipp</li>
+                <li>Färdig video på cirka 1 minut</li>
+              </ul>
+              <p class="card__price"><span>Från</span> <strong>3&nbsp;000</strong> kr</p>
+              <p class="card__note">Priset beror på inspelning och redigering. Berätta om din vision så sätter vi pris efter den.</p>
+            </div>
+            <div class="card__side" aria-hidden="true">
+              <span class="pstamp pstamp--alt">
+                <span class="pstamp__img"><img src="assets/img/portratt/dsc00638.webp" alt="" loading="lazy" decoding="async" style="object-position: 50% 30%"></span>
+                <span class="pstamp__val">3000</span>
+                <span class="pstamp__by">by.hannaolsn</span>
+              </span>
+              <svg class="postmark" viewBox="0 0 200 90">
+                <circle cx="45" cy="45" r="36" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                <circle cx="45" cy="45" r="28" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <text x="45" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" font-family="Helvetica, Arial, sans-serif" letter-spacing="1">FILM</text>
+                <text x="45" y="55" text-anchor="middle" font-size="8" fill="currentColor" font-family="Helvetica, Arial, sans-serif" letter-spacing="1">· SKÅNE ·</text>
+                <path d="M86 30 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 M86 45 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 M86 60 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="currentColor" stroke-width="2.4"/>
+              </svg>
+            </div>
+          </article>
+
+          <a class="rubber" href="https://www.instagram.com/by.hannaolsn/" rel="noopener" target="_blank">
+            <svg class="rubber__ring" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><path id="rubber-path" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+              <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="4"/>
+              <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="2"/>
+              <text font-size="17" font-weight="800" letter-spacing="3.2" fill="currentColor" font-family="League Spartan, Helvetica, Arial, sans-serif"><textPath href="#rubber-path">STUDIODAGAR ✦ FASTA DATUM ✦ SE INSTAGRAM ✦</textPath></text>
+            </svg>
+            <span class="rubber__mid">Studio&shy;dagar</span>
+            <span class="visually-hidden">Studiodagar på fasta datum, se Instagram (öppnas i ny flik)</span>
+          </a>
+        </div>
+
+        <ol class="pp-steps">
+          <li data-reveal><span class="pp-steps__no">01</span><strong>Snack</strong>Vi bestämmer känsla, plats och kläder. Har du en vision tar vi den hela vägen.</li>
+          <li data-reveal style="--rd: .1s"><span class="pp-steps__no">02</span><strong>Fotografering</strong>Lugnt tempo, mycket skratt. Jag guidar dig genom varje pose.</li>
+          <li data-reveal style="--rd: .2s"><span class="pp-steps__no">03</span><strong>Leverans</strong>Redigerade bilder i ett eget digitalt galleri.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 6. OMDÖMEN ============ -->
+    <section class="pp-words panel" aria-labelledby="omdome-rubrik">
+      <div class="container review">
+        <figure class="review__print" data-reveal>
+          <span class="tape tape--top" aria-hidden="true"></span>
+          <img src="assets/img/portratt/julia-2.webp" alt="Julia med långt blont hår i svart tröja framför mörkgröna träd i kvällssol" width="1066" height="1600" loading="lazy" decoding="async" style="object-position: 50% 40%" data-ph-kind="photo" data-ph-label="portratt/julia-2.webp">
+          <figcaption class="review__tag" aria-hidden="true">Julia · Snogeröd</figcaption>
+          <img class="stk stk--static review__kiss" src="assets/img/scrapbook/lappar.webp" alt="" aria-hidden="true">
+        </figure>
+
+        <figure class="review__quote shout" data-shout>
+          <p class="pp-eyebrow" id="omdome-rubrik">Omdöme</p>
+          <span class="review__mark" aria-hidden="true">”</span>
+          <blockquote class="shout__lines">
+            <p><span>Amen fina du!!!</span> <span>Tack <i class="shout__heart" aria-hidden="true">♥</i></span> <span>Shit va kul de va!</span> <span>Du är helt</span> <span><b class="shout__zebra">otrolig!!!</b> <i class="shout__star" aria-hidden="true">✦</i></span></p>
+          </blockquote>
+          <figcaption class="review__by">
+            <img class="review__avatar" src="assets/img/portratt/julia.webp" alt="" width="1067" height="1600" loading="lazy" decoding="async">
+            <span><strong>Julia Åkesson</strong> Porträtt · Snogeröd</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 7. AVSLUTNING – BOKA ============ -->
+    <section class="outro panel" id="boka" aria-labelledby="boka-rubrik">
+      <div class="container outro__inner">
+        <p class="outro__eyebrow">Boka porträtt</p>
+        <h2 class="outro__title" id="boka-rubrik">Din tur <span class="outro__zebra">framför kameran</span></h2>
+
+        <ul class="outro__points">
+          <li>Foto &amp; film</li>
+          <li>Från 2 500 kr</li>
+          <li>Baserad i Höör, verksam i hela Skåne</li>
+        </ul>
+
+        <div class="outro__actions">
+          <a class="btn-chrome" href="kontakt.html?tjanst=portratt"><span>boka porträtt</span></a>
+          <a class="outro__mail" href="mailto:info@hannaolsn.se">eller mejla direkt: info@hannaolsn.se <span aria-hidden="true">→</span></a>
+        </div>
+
+        <img class="star outro__star outro__star--1" src="assets/img/brand/stjarna-4-spets.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--tilt: -12deg">
+        <img class="star outro__star outro__star--2" src="assets/img/brand/stjarna.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--delay: -1s; --tilt: 10deg">
+        <img class="star outro__star outro__star--3" src="assets/img/brand/stjarna-6-rund.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--tilt: 14deg">
+      </div>
+    </section>
+  </main>
+
+  <!-- Bildvisare -->
+  <dialog class="lb" aria-label="Bildvisare">
+    <button class="lb__close" type="button" data-lb-close>Stäng <span aria-hidden="true">✕</span></button>
+    <figure class="lb__fig">
+      <img class="lb__img" src="" alt="">
+      <figcaption class="lb__cap"><span class="lb__no" data-lb-no>1 / 1</span></figcaption>
+    </figure>
+    <button class="lb__nav lb__nav--prev" type="button" data-lb-step="-1" aria-label="Föregående bild">←</button>
+    <button class="lb__nav lb__nav--next" type="button" data-lb-step="1" aria-label="Nästa bild">→</button>
+  </dialog>
+
+  <!-- ============ SIDFOT ============ -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="footer__logo" href="index.html">
+          <img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan" width="110" height="48" loading="lazy">
+        </a>
+        <p>Foto- och videograf<br>i Höör, Skåne</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Sidfotsmeny">
+        <h2 class="footer__heading">Meny</h2>
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">Kontakt</h2>
+        <ul>
+          <li><a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a></li>
+          <li><a href="https://www.instagram.com/by.hannaolsn/" rel="noopener" target="_blank">Instagram <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+          <li><a href="https://www.tiktok.com/@byhannaolsn" rel="noopener" target="_blank">TikTok <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> by.hannaolsn</p>
+      <a class="footer__top" href="#innehall">Till toppen <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="js/portratt.js?v=20261203i"></script>
+  <script src="js/main.js?v=20261203i"></script>
+</body>
+</html>

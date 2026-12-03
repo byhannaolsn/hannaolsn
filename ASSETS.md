@@ -92,3 +92,44 @@ Citat och namn är inlagda. Fler eller färre omdömen går bra.
 | Fil | Vad | Format / storlek |
 |---|---|---|
 | ✅ `hanna.webp` | Hanna med kameran, urklippt (står i zebrabågen bland fun facts) | Klar (från Canva, sida 53). 1000×1133 px, transparent WebP. Det vita strecket över ansiktet i originalet är retuscherat bort |
+
+---
+
+# Porträttsidan — `portratt.html`
+
+Bilderna kommer från Drive-mappen med porträtt (3 dec 2026, inklusive de fyra nya från 2 dec). Alla bilder i mappen syns minst en gång på sidan, konverterade till WebP i
+`assets/img/portratt/`. Alla platser är markerade med kommentarer i `portratt.html`.
+
+| Plats | Bilder |
+|---|---|
+| Hero (collaget) | ✅ `sini-dusch` |
+| Manifestet (4 små bilder i texten) | ✅ `elli`, `elin-vogue`, `esthe-8`, `elma-32` |
+| Hannas favoriter (20 polaroider) | ✅ `elin-vogue`, `esthe-60`, `bayer`, `dsc02770`, `dsc09618`, `alero`, `samira-8`, `carl-pernille-142`, `elma`, `sini-rock`, `samira-28`, `helga`, `sini-38`, `dsc00048`, `sini-44`, `gabriella`, `sini-13`, `benji`, `dsc09509` |
+| Fotoautomaten | ✅ `carl-pernille-132`, `tyra`, `bella-elias` |
+| Frimärkena (priser) | ✅ `dsc02770` (Foto), `dsc00638` (Film) |
+| Omdöme | ✅ Julia Åkesson, Snogeröd: `julia-2` (stor bild, skickad separat) och `julia` (liten rund bild vid namnet) |
+
+Fler bilder i albumet: kopiera en `<li class="print">`. Liggande bilder får klassen `print--wide`.
+Alt-texterna är min tolkning av bilderna, rätta gärna namn och motiv.
+
+# Scrapbook-element — `assets/img/scrapbook/`
+
+✅ 18 urklippta element från Canva (sida 68), transparent WebP: `lappar`, `klackar`, `silverhjarta`,
+`harklamma-zebra`, `paljettstjarna`, `fjaril`, `mobil`, `korsbar`, `martini`, `discokula`, `rosett`,
+`solglasogon`, `tarningar`, `zebrahjarta`, `halsband`, `nagellack`, `frimarke`, `nyckelring-stjarna`.
+
+Används som flyttbara klistermärken i heron och som "nålar" på polaroiderna på porträttsidan.
+
+Utklippta ur Canva-sidan med de enskilda elementen, exporterad i pro-kvalitet (9600 px bred), 640 px per element.
+`halsband` finns inte på den nya sidan och är kvar i den äldre, lite suddigare versionen.
+
+# Film — `assets/film/`
+
+| Fil | Vad |
+|---|---|
+| ✅ `040-teaser.mp4` | 14 sekunder ur aftermovien från 040 Summer Camp (1:26–1:40), utan ljud. Loopar på porträttsidan. 960 px, 1,75 MB |
+| ✅ `040-poster.webp` | Stillbild som visas innan filmen laddat |
+| ✅ `040-aftermovie.mp4` | Hela aftermovien med ljud (3:14), 720p. Laddas först när man trycker på "Se hela filmen" |
+
+Källa: Drive-mappen med filmer ("FINAL AfterMovie 040.mov"). Dance camp-filmen ("040 DANCE CAMP-26")
+finns också nedladdad och kan läggas in på samma sätt.
