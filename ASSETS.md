@@ -114,9 +114,14 @@ Alt-texterna är min tolkning av bilderna, rätta gärna namn och motiv.
 
 # Scrapbook-element — `assets/img/scrapbook/`
 
-✅ 18 urklippta element från Canva (sida 68), transparent WebP: `lappar`, `klackar`, `silverhjarta`,
-`harklamma-zebra`, `paljettstjarna`, `fjaril`, `mobil`, `korsbar`, `martini`, `discokula`, `rosett`,
+✅ 15 urklippta element från Canva (sida 68), transparent WebP: `klackar`, `silverhjarta`,
+`harklamma-zebra`, `paljettstjarna`, `fjaril`, `mobil`, `discokula`, `rosett`,
 `solglasogon`, `tarningar`, `zebrahjarta`, `halsband`, `nagellack`, `frimarke`, `nyckelring-stjarna`.
+
+> **Får inte användas (kundens beslut 8 dec 2026):** pussmunnen (`lappar`), körsbären (`korsbar`)
+> och drinken (`martini`) från porträttbladet, tiaran och pärlhalsbandet från bröllopsbladet,
+> samt klackskorna (`klackar-lack`) och handväskan från företagsbladet. Filerna är borttagna och ska
+> inte läggas tillbaka på någon sida. Övriga element från bladen är fria att använda.
 
 Används som flyttbara klistermärken i heron och som "nålar" på polaroiderna på porträttsidan.
 
@@ -127,9 +132,12 @@ Utklippta ur Canva-sidan med de enskilda elementen, exporterad i pro-kvalitet (9
 
 | Fil | Vad |
 |---|---|
-| ✅ `040-teaser.mp4` | 14 sekunder ur aftermovien från 040 Summer Camp (1:26–1:40), utan ljud. Loopar på porträttsidan. 960 px, 1,75 MB |
+| ✅ `040-teaser.mp4` | 14 sekunder ur aftermovien från 040 Summer Camp (1:26–1:40), utan ljud. Ska loopa på företagssidan (låg tidigare på porträttsidan). 960 px, 1,75 MB |
 | ✅ `040-poster.webp` | Stillbild som visas innan filmen laddat |
 | ✅ `040-aftermovie.mp4` | Hela aftermovien med ljud (3:14), 720p. Laddas först när man trycker på "Se hela filmen" |
+| ✅ `gimme.mp4` | Dansfilmen "Gimme More" (1:00, stående 720×1280, 7,8 MB). Visas på **porträttsidan**: loopar ljudlöst och spelas med ljud när man trycker på knappen |
+
+**Placering (kundens beslut 8 dec 2026):** Gimme på porträttsidan. 040-filmen (som tidigare låg på porträttsidan) ska till **företagssidan** när den byggs; i Drive finns även "040 DANCE CAMP-26.mp4". Bröllopssidan återanvänder `assets/video/brollop-i-maj.mp4`.
 
 Källa: Drive-mappen med filmer ("FINAL AfterMovie 040.mov"). Dance camp-filmen ("040 DANCE CAMP-26")
 finns också nedladdad och kan läggas in på samma sätt.
