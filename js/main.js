@@ -25,6 +25,9 @@
      rubrik:  'mork' eller 'ljus' – tvingar färgen på raden "Foto- och
                        videograf i Skåne". Utan den väljs färgen automatiskt
                        efter hur ljus bilden är bakom texten.
+     kontur:  'svart' eller 'vit' – tvingar färgen på ramen runt namnet
+                       "by.hannaolsn". Utan den väljs den som syns bäst
+                       mot bilden bakom namnet (svart mot ljust, vit mot mörkt).
 
      Tips: lägg till ?bild=12 i adressen för att öppna en viss bild
      utan automatiskt bildbyte – praktiskt när man provar inställningar.
@@ -182,6 +185,10 @@
     function setEyebrowTone(s, bg) {
       const light = s.rubrik ? s.rubrik === 'mork' : brightnessBehind(bg, eyebrowEl, s.focus, s.dampa) > 0.45;
       hero.classList.toggle('hero--ljus-rubrik', light);
+      // Ramen runt namnet: svart mot ljus bakgrund, vit mot mörk
+      const svart = s.kontur ? s.kontur === 'svart'
+        : brightnessBehind(bg, hero.querySelector('.hero__name'), s.focus, s.dampa) > 0.5;
+      hero.classList.toggle('hero--svart-kontur', svart);
     }
     let current = -1;     // vilken bild (0..N-1) som visas
     let activeInst = -1;  // vilken miniatyr i raden (0..3N-1) som är förstorad

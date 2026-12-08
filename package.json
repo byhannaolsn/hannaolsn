@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node dev-server.mjs"
+    "dev": "node --watch dev-server.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

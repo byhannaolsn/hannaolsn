@@ -15,10 +15,12 @@ assets/placeholders/  Tillfälliga ersättare för stjärna och zebratextur
 ## Kör lokalt
 
 ```bash
-python3 -m http.server 5173
+node --watch dev-server.mjs 5173
 ```
 
-Öppna sedan http://localhost:5173. (Galleriet visar då startbilderna; admin kräver `npm run dev`, se nedan.)
+Öppna sedan http://localhost:5173. Sajten använder rena adresser (`/tjanster`, inte `/tjanster.html`):
+länkarna i HTML:en skrivs utan `.html`, och `vercel.json` (`cleanUrls`) gör samma sak på Vercel.
+En vanlig filserver (t.ex. `python3 -m http.server`) klarar inte det, så använd `dev-server.mjs`.
 
 ## Admin-panelen
 

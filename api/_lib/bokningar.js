@@ -40,7 +40,7 @@ export async function nyBokning(indata, { sajt } = {}) {
       amne: `Ny förfrågan: ${TYPER[typ]} – ${namn || mejl}`,
       text: `Ny förfrågan via hemsidan (${TYPER[typ]}).\nSvara direkt på det här mejlet så går svaret till ${mejl}.\n\n`
         + falt.map((f) => `${f.etikett}:\n${f.varde}`).join('\n\n')
-        + (sajt ? `\n\nSe alla förfrågningar: ${sajt}/admin.html#bokningar` : ''),
+        + (sajt ? `\n\nSe alla förfrågningar: ${sajt}/admin#bokningar` : ''),
       svaraTill: mejl,
     }),
     inst.mallar[typ].aktiv

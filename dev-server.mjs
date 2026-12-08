@@ -8,7 +8,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const ROOT = process.cwd();
-const PORT = Number(process.env.PORT) || 5180;
+const PORT = Number(process.env.PORT || process.argv[2]) || 5180;
 
 try {
   for (const line of readFileSync(path.join(ROOT, '.env.local'), 'utf8').split('\n')) {
@@ -33,9 +33,14 @@ http.createServer(async (req, res) => {
       const mod = await import(pathToFileURL(file).href);
       return await mod.default(req, res);
     }
+    // Rena adresser som på Vercel (cleanUrls): /tjanster → tjanster.html, /x.html → 308 till /x
+    const ren = pathname.match(/^(.*?)(?:\/index)?\.html$/);
+    if (ren) { res.writeHead(308, { Location: (ren[1] || '/') + new URL(req.url, 'http://localhost').search }); return res.end(); }
     let file = path.join(ROOT, decodeURIComponent(pathname));
     if (!file.startsWith(ROOT)) { res.statusCode = 403; return res.end(); }
-    if ((await fs.stat(file).catch(() => null))?.isDirectory()) file = path.join(file, 'index.html');
+    const st = await fs.stat(file).catch(() => null);
+    if (st?.isDirectory()) file = path.join(file, 'index.html');
+    else if (!st && !path.extname(file)) file += '.html';
     const body = await fs.readFile(file);
     res.setHeader('Content-Type', TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream');
     res.end(body);

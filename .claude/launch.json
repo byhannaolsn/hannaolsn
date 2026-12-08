@@ -1,7 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "hannaolsn", "url": "http://localhost:5173", "port": 5173 },
-    { "name": "hannaolsn-admin", "runtimeExecutable": "node", "runtimeArgs": ["dev-server.mjs"], "port": 5180 }
+    { "name": "hannaolsn", "runtimeExecutable": "node", "runtimeArgs": ["--watch", "dev-server.mjs", "5173"], "port": 5173 },
+    { "name": "hannaolsn-admin", "runtimeExecutable": "node", "runtimeArgs": ["--watch", "dev-server.mjs"], "port": 5180 }
   ]
 }

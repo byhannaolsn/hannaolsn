@@ -263,7 +263,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   text-align: left;
 }
 .hero__eyebrow {
-  margin: 0 0 .9em .35em;         /* .35em = optiskt i linje med "b":et */
+  margin: 0 0 1.05em .35em;       /* .35em = optiskt i linje med "b":et */
   font-size: var(--fs-micro);
   letter-spacing: .2em;
   text-transform: uppercase;
@@ -286,7 +286,10 @@ ul { list-style: none; margin: 0; padding: 0; }
   font-size: var(--fs-name);
   line-height: .82;
   letter-spacing: -.04em;
-  padding-bottom: .1em;           /* plats för g/y-nedstaplar i texturen */
+  /* line-height .82 gör att b/h/l sticker upp ovanför rutan, och bakgrunden (zebran)
+     målas bara inuti rutan – padding upptill så texturen når hela vägen upp.
+     Nedtill: plats för g/y-nedstaplar. */
+  padding: .08em 0 .1em;
   color: transparent;
   background-image: url("../assets/img/brand/zebra.webp"), url("../assets/placeholders/zebra.svg");
   background-size: cover, cover;
@@ -294,9 +297,13 @@ ul { list-style: none; margin: 0; padding: 0; }
   -webkit-background-clip: text;
           background-clip: text;
   -webkit-text-fill-color: transparent;
-  /* Skugga bakom zebratexten (drop-shadow, eftersom text-shadow hamnar ovanpå texturen) */
-  filter: drop-shadow(0 .04em .06em rgba(0,0,0,.45)) drop-shadow(0 .01em .015em rgba(0,0,0,.35));
+  /* Kontur som på övriga sidors zebratext. Vit mot mörk bild, svart mot ljus –
+     väljs i main.js efter hur ljus bilden är bakom namnet (hero--svart-kontur). */
+  -webkit-text-stroke: clamp(2px, .28vw, 4px) var(--cream);
+  paint-order: stroke fill;
+  transition: -webkit-text-stroke-color .7s ease;
 }
+.hero--svart-kontur .hero__name { -webkit-text-stroke-color: var(--black); }
 
 .hero__stars {
   position: absolute; z-index: 2;
@@ -535,7 +542,7 @@ main { padding-bottom: clamp(3rem, 10vw, 8rem); }
   color: var(--cream);
 }
 .testimonials__eyebrow {
-  margin: 0 0 .8em .2em;
+  margin: 0 0 1.45rem .2em;
   font-size: var(--fs-micro);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
@@ -707,7 +714,7 @@ main:has(.film) { padding-bottom: 0; }
 
 .film__head { position: relative; }
 .film__eyebrow {
-  margin: 0 0 .8em .2em;
+  margin: 0 0 1.45rem .2em;
   font-size: var(--fs-micro);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
@@ -876,7 +883,7 @@ main:has(.film) { padding-bottom: 0; }
 }
 .about__head { text-align: center; }
 .about__eyebrow {
-  margin: 0 0 .8em;
+  margin: 0 0 1.45rem;
   font-size: var(--fs-micro);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
@@ -1093,7 +1100,7 @@ main:has(.film) { padding-bottom: 0; }
 }
 .outro__inner { position: relative; }
 .outro__eyebrow {
-  margin: 0 0 1.2em;
+  margin: 0 0 1.45rem;
   font-size: var(--fs-micro);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
