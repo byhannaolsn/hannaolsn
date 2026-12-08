@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261203b">
-  <link rel="stylesheet" href="css/boka.css?v=20261208a">
+  <link rel="stylesheet" href="css/style.css?v=20261208p">
+  <link rel="stylesheet" href="css/boka.css?v=20261208p">
 </head>
 <body class="page-boka">
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
@@ -179,6 +179,7 @@
             <div class="field--full bk-submit">
               <button class="btn-chrome" type="submit"><span>skicka förfrågan &lt;3</span></button>
               <p class="bk-submit__note">Fält med <span class="req" style="color: var(--red)">*</span> behöver fyllas i.</p>
+              <p class="bk-submit__note bk-submit__privacy">Jag använder dina uppgifter bara för att svara dig och hantera bokningen. Läs mer i <a href="integritet.html">integritetspolicyn</a>.</p>
               <p class="bk-error" data-error role="alert" hidden>Något gick snett. Mejla mig gärna direkt på <a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a> så löser vi det!</p>
             </div>
           </form>
@@ -227,7 +228,10 @@
     </div>
 
     <div class="container footer__bottom">
-      <p>© <span data-year>2026</span> by.hannaolsn</p>
+      <div class="footer__legal">
+        <p>© <span data-year>2026</span> by.hannaolsn</p>
+        <a href="integritet.html">Integritetspolicy</a>
+      </div>
       <a class="footer__top" href="#innehall">Till toppen <span aria-hidden="true">↑</span></a>
     </div>
   </footer>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integritetspolicy – by.hannaolsn</title>
+  <meta name="description" content="Så hanterar by.hannaolsn personuppgifter som skickas via bokningsformulären och kontaktformuläret.">
+  <meta name="theme-color" content="#56151e">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261208p">
+  <link rel="stylesheet" href="css/boka.css?v=20261208p">
+</head>
+<body class="page-boka">
+  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
+
+  <!-- ============ SIDHUVUD / MENY ============ -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Huvudmeny">
+      <ul class="nav__list nav__list--left">
+        <li><a href="index.html">Start</a></li>
+        <li class="nav__has-sub">
+          <a href="tjanster.html" aria-haspopup="true">Tjänster <span class="nav__caret" aria-hidden="true">▾</span></a>
+          <ul class="nav__sub">
+            <li><a href="portratt.html">Porträtt &amp; portfolio</a></li>
+            <li><a href="foretag.html">Kommersiellt &amp; företag</a></li>
+            <li><a href="brollop.html">Foto &amp; film bröllop</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <a class="nav__logo" href="index.html">
+        <img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan"
+             data-ph-kind="logo" data-ph-label="logo.webp" width="110" height="48">
+      </a>
+
+      <ul class="nav__list nav__list--right">
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="galleri.html">Galleri</a></li>
+      </ul>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobilmeny">Meny</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobilmeny" hidden>
+      <button class="mobile-menu__close" type="button">Stäng</button>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="tjanster.html">Tjänster</a>
+          <ul class="mobile-menu__sub">
+            <li><a href="portratt.html">Porträtt</a></li>
+            <li><a href="foretag.html">Företag</a></li>
+            <li><a href="brollop.html">Bröllop</a></li>
+          </ul>
+        </li>
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="galleri.html">Galleri</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="innehall">
+    <!-- ============ TOPP ============ -->
+    <section class="bk-hero" aria-labelledby="bk-rubrik">
+      <div class="container bk-hero__inner">
+        <p class="bk-hero__eyebrow">Integritet</p>
+        <h1 class="bk-hero__title" id="bk-rubrik">Dina <span class="bk-zebra">uppgifter</span></h1>
+        <p class="bk-hero__lede">Så hanterar jag det du skickar via hemsidan.</p>
+      </div>
+      <div class="bk-hero__stickers" aria-hidden="true">
+        <img class="bk-stk" src="assets/img/scrapbook/fjaril.webp" alt="" draggable="false" style="--x: 82%; --y: 22%; --w: clamp(70px, 7vw, 116px); --r: 8deg">
+        <img class="star" src="assets/img/brand/stjarna-4-spets.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" style="--x: 74%; --y: 56%; --w: clamp(40px, 4.5vw, 70px); --tilt: 12deg">
+      </div>
+    </section>
+
+    <!-- ============ POLICYTEXTEN ============
+         Org.nr (= personnummer för enskild firma) står medvetet INTE här –
+         GDPR kräver bara namn och kontaktuppgift.
+         Lagringstiderna under "Hur länge" är ett godkänt utkast; radering sker
+         manuellt i admin. Uppdatera datumet längst ner när texten ändras. -->
+    <section class="bk-main" aria-label="Integritetspolicy">
+      <div class="container bk-legal">
+
+        <h2 class="bk-h">Vem ansvarar?</h2>
+        <p>Hanna Olsson (by.hannaolsn), foto- och videograf i Höör, är ansvarig för de personuppgifter som beskrivs här. Har du frågor eller vill använda någon av dina rättigheter når du mig på <a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a>.</p>
+
+        <h2 class="bk-h">Vad samlar jag in?</h2>
+        <p>När du skickar en bokningsförfrågan eller ett meddelande via hemsidan får jag det du själv fyller i:</p>
+        <ul>
+          <li>namn och mejladress</li>
+          <li>ditt meddelande och det du väljer i formuläret, till exempel om du vill boka foto eller film</li>
+          <li>var du hörde talas om mig, om du berättar det</li>
+        </ul>
+        <p>Skriv gärna inte känsliga uppgifter, som hälsa eller personnummer, i meddelandet. Det behövs inte för en bokning.</p>
+
+        <h2 class="bk-h">Varför?</h2>
+        <p>Uppgifterna används för att svara dig, planera och genomföra uppdraget och skicka en bekräftelse på att din förfrågan kommit fram. Den rättsliga grunden är att det behövs för att ingå och fullgöra ett avtal med dig (GDPR artikel 6.1 b). För det som måste sparas för bokföringen är grunden rättslig förpliktelse (artikel 6.1 c).</p>
+        <p>Jag säljer aldrig dina uppgifter och använder dem inte till reklamutskick.</p>
+
+        <h2 class="bk-h">Hur länge sparas de?</h2>
+        <ul>
+          <li>Förfrågningar som inte leder till en bokning raderas senast 12 månader efter vår sista kontakt.</li>
+          <li>Uppgifter kopplade till ett genomfört uppdrag sparas så länge de behövs för uppdraget, till exempel leverans och eventuella frågor efteråt.</li>
+          <li>Fakturor och annat bokföringsunderlag sparas i 7 år, eftersom bokföringslagen kräver det.</li>
+        </ul>
+
+        <h2 class="bk-h">Vem mer får tillgång?</h2>
+        <p>Bara jag läser dina förfrågningar. För att hemsidan ska fungera används några tjänsteleverantörer som behandlar uppgifter för min räkning:</p>
+        <ul>
+          <li><strong>Vercel</strong> driver hemsidan och lagrar förfrågningarna. De sparas krypterade.</li>
+          <li><strong>Resend</strong> skickar mejlen, både aviseringen till mig och bekräftelsen till dig.</li>
+          <li><strong>Google Fonts</strong> levererar typsnittet på sidan. Din webbläsare hämtar det från Google, som då ser din IP-adress.</li>
+          <li><strong>YouTube och Vimeo</strong>: om en film på sidan kommer därifrån laddas den först när du trycker på play. YouTube-filmer visas i Googles läge med utökad integritet.</li>
+        </ul>
+        <p>Vercel, Resend och Google är amerikanska företag. När uppgifter förs över till USA sker det med stöd av EU–US Data Privacy Framework eller EU-kommissionens standardavtalsklausuler.</p>
+
+        <h2 class="bk-h">Cookies</h2>
+        <p>Hemsidan använder inga cookies för statistik, spårning eller reklam.</p>
+
+        <h2 class="bk-h">Dina rättigheter</h2>
+        <p>Du har rätt att få veta vilka uppgifter jag har om dig, få dem rättade eller raderade, begränsa hur de används, invända mot behandlingen och få ut dem i ett format du kan ta med dig. Mejla <a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a> så hjälper jag dig.</p>
+        <p>Tycker du att jag hanterar dina uppgifter fel kan du klaga hos Integritetsskyddsmyndigheten, <a href="https://www.imy.se" rel="noopener" target="_blank">imy.se <span class="visually-hidden">(öppnas i ny flik)</span></a>.</p>
+
+        <p class="bk-legal__updated">Senast uppdaterad 8 december 2026.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ SIDFOT ============ -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="footer__logo" href="index.html">
+          <img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan" width="110" height="48" loading="lazy">
+        </a>
+        <p>Foto- och videograf<br>i Höör, Skåne</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Sidfotsmeny">
+        <h2 class="footer__heading">Meny</h2>
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+          <li><a href="galleri.html">Galleri</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">Kontakt</h2>
+        <ul>
+          <li><a href="kontakt.html">Skicka ett meddelande →</a></li>
+          <li><a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a></li>
+          <li><a href="https://www.instagram.com/by.hannaolsn/" rel="noopener" target="_blank">Instagram <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+          <li><a href="https://www.tiktok.com/@byhannaolsn" rel="noopener" target="_blank">TikTok <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <div class="footer__legal">
+        <p>© <span data-year>2026</span> by.hannaolsn</p>
+        <a href="integritet.html">Integritetspolicy</a>
+      </div>
+      <a class="footer__top" href="#innehall">Till toppen <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20261203b"></script>
+</body>
+</html>

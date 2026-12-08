@@ -325,3 +325,21 @@ button.btn-chrome { border: 0; cursor: pointer; font: inherit; }
 
 /* Honungsfälla mot spam-robotar – osynlig för besökare */
 .bk-falla { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Integritetspolicyn (integritet.html) ---------- */
+.bk-legal { max-width: 68ch; }
+.bk-legal .bk-h { margin-top: clamp(2.25rem, 4vw, 3rem); }
+.bk-legal .bk-h:first-child { margin-top: 0; }
+.bk-legal p, .bk-legal li { line-height: 1.6; }
+.bk-legal p { margin: 0 0 1rem; }
+.bk-legal ul { margin: 0 0 1rem; padding-left: 1.2em; list-style: disc; }
+.bk-legal li + li { margin-top: .4rem; }
+.bk-legal a { text-underline-offset: .25em; }
+.bk-legal a:hover { color: var(--red); }
+.bk-legal__updated { margin-top: clamp(2.5rem, 5vw, 3.5rem) !important; font-size: .9rem; opacity: .6; }
+
+/* Raden om integritet under skicka-knappen */
+.bk-submit__privacy { flex-basis: 100%; }
+.bk-submit__privacy a { text-underline-offset: .2em; }
+.bk-submit__privacy a:hover { color: var(--red); }
+
