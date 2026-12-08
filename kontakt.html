@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
   <link rel="stylesheet" href="css/style.css?v=20261203b">
-  <link rel="stylesheet" href="css/boka.css?v=20261203b">
+  <link rel="stylesheet" href="css/boka.css?v=20261208a">
 </head>
 <body class="page-boka">
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
@@ -105,17 +105,17 @@
 
         <!-- ============ FORMULÄRET ============
              Varje fält har data-label = rubriken i mejlet Hanna får.
-             Hur det skickas ställs in överst i js/boka.js. -->
+             Skickas till /api/boka (sparas i admin + mejl), se js/boka.js. -->
         <div class="bk-card">
           <div class="bk-card__head">
             <h2 class="bk-card__title">Kontakt</h2>
             <p class="bk-card__intro">Jag svarar så snart jag kan.</p>
           </div>
 
-          <form class="bk-form" data-booking data-subject="Meddelande via hemsidan" action="mailto:info@hannaolsn.se" method="post" enctype="text/plain">
+          <form class="bk-form" data-booking data-typ="kontakt" data-subject="Meddelande via hemsidan" action="mailto:info@hannaolsn.se" method="post" enctype="text/plain">
             <div class="field" data-label="Namn">
               <label for="namn">Namn <span class="req" aria-hidden="true">*</span></label>
-              <input id="namn" name="namn" type="text" autocomplete="name" required data-who>
+              <input id="namn" name="namn" type="text" autocomplete="name" required data-who data-namn>
             </div>
             <div class="field" data-label="Mejladress">
               <label for="mejl">Mejladress <span class="req" aria-hidden="true">*</span></label>
@@ -129,6 +129,7 @@
               <label for="meddelande">Meddelande <span class="req" aria-hidden="true">*</span></label>
               <textarea id="meddelande" name="meddelande" placeholder="" required></textarea>
             </div>
+            <div class="bk-falla" aria-hidden="true"><label for="falla">Lämna tomt</label><input id="falla" name="_falla" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="field--full bk-submit">
               <button class="btn-chrome" type="submit"><span>skicka</span></button>
               <p class="bk-submit__note">Fält med <span class="req" style="color: var(--red)">*</span> behöver fyllas i.</p>
@@ -185,7 +186,7 @@
     </div>
   </footer>
 
-  <script src="js/boka.js?v=20261203b"></script>
+  <script src="js/boka.js?v=20261208a"></script>
   <script src="js/main.js?v=20261203b"></script>
 </body>
 </html>

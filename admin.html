@@ -11,18 +11,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;800&display=swap">
   <link rel="stylesheet" href="css/style.css?v=20261203b">
-  <link rel="stylesheet" href="css/admin.css?v=20261203a">
+  <link rel="stylesheet" href="css/admin.css?v=20261208b">
 </head>
 <body class="page-admin">
   <header class="ad-top">
     <div class="ad-wrap ad-top__inner">
       <a class="ad-top__logo" href="index.html"><img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan" width="92" height="40"></a>
-      <p class="ad-top__title">Galleri-admin</p>
+      <p class="ad-top__title">Admin</p>
       <div class="ad-top__actions" data-inloggad hidden>
-        <a href="galleri.html" target="_blank" rel="noopener">Visa galleriet ↗</a>
+        <a href="index.html" target="_blank" rel="noopener">Visa sajten ↗</a>
         <button type="button" class="ad-link" data-logga-ut>Logga ut</button>
       </div>
     </div>
+    <nav class="ad-wrap ad-tabs" data-inloggad hidden aria-label="Admin-meny">
+      <a href="#bokningar" data-flik-lank="bokningar">Bokningar <span class="ad-badge" data-ny-antal hidden></span></a>
+      <a href="#galleri" data-flik-lank="galleri">Galleri</a>
+      <a href="#sidor" data-flik-lank="sidor">Bilder &amp; filmer</a>
+      <a href="#priser" data-flik-lank="priser">Priser</a>
+      <a href="#mejl" data-flik-lank="mejl">Mejl</a>
+      <a href="#installningar" data-flik-lank="installningar">Inställningar</a>
+    </nav>
   </header>
 
   <main class="ad-wrap">
@@ -37,26 +45,213 @@
       </form>
     </section>
 
-    <!-- ============ PANEL ============ -->
-    <section data-panel hidden>
-      <div class="ad-drop" data-drop>
-        <input class="visually-hidden" id="filer" type="file" accept="image/*" multiple data-filer>
-        <label for="filer" class="ad-drop__label">
-          <span class="ad-drop__title">Lägg till bilder</span>
-          <span>Dra hit eller klicka för att välja. Originalfiler går bra – de görs om till WebP automatiskt.</span>
-        </label>
-      </div>
-      <ul class="ad-queue" data-ko aria-live="polite"></ul>
+    <div data-panel hidden>
+      <p class="ad-banner" data-mejl-varning hidden>
+        <strong>Mejlen är inte kopplade än.</strong> Förfrågningar från formulären sparas här, men inga aviseringar eller bekräftelsemejl skickas förrän <code>RESEND_API_KEY</code> är satt (se README).
+      </p>
 
-      <div class="ad-head">
-        <h1 class="ad-h1">Alla bilder <span class="ad-count" data-antal></span></h1>
-        <p class="ad-hint">Nyast först. Startbilderna är de som låg på sidan från början.</p>
-      </div>
-      <p class="ad-msg ad-msg--fel" data-panel-fel role="alert" hidden></p>
-      <ul class="ad-grid" data-grid></ul>
-    </section>
+      <!-- ============ BOKNINGAR ============ -->
+      <section class="ad-flik" data-flik="bokningar" hidden>
+        <div class="ad-head ad-head--top">
+          <h1 class="ad-h1">Bokningar <span class="ad-count" data-bok-antal></span></h1>
+          <div class="ad-seg" role="group" aria-label="Visa">
+            <button type="button" class="is-on" data-bok-filter="ny">Nya</button>
+            <button type="button" data-bok-filter="alla">Alla</button>
+          </div>
+        </div>
+        <p class="ad-hint">Alla förfrågningar från formulären på sajten. Klicka på en för att se allt kunden skrev.</p>
+        <p class="ad-msg ad-msg--fel" data-bok-fel role="alert" hidden></p>
+        <ul class="ad-bok" data-bok-lista></ul>
+        <p class="ad-tom" data-bok-tom hidden>Inga förfrågningar här än.</p>
+      </section>
+
+      <!-- ============ GALLERI ============ -->
+      <section class="ad-flik" data-flik="galleri" hidden>
+        <div class="ad-drop" data-drop>
+          <input class="visually-hidden" id="filer" type="file" accept="image/*" multiple data-filer>
+          <label for="filer" class="ad-drop__label">
+            <span class="ad-drop__title">Lägg till bilder</span>
+            <span>Dra hit eller klicka för att välja. Originalfiler går bra – de görs om till WebP automatiskt.</span>
+          </label>
+        </div>
+        <ul class="ad-queue" data-ko aria-live="polite"></ul>
+
+        <div class="ad-head">
+          <h1 class="ad-h1">Alla bilder <span class="ad-count" data-antal></span></h1>
+          <p class="ad-hint">Nyast först. Startbilderna är de som låg på sidan från början. <a href="galleri.html" target="_blank" rel="noopener">Visa galleriet ↗</a></p>
+        </div>
+        <p class="ad-msg ad-msg--fel" data-panel-fel role="alert" hidden></p>
+        <ul class="ad-grid" data-grid></ul>
+      </section>
+
+      <!-- ============ BILDER & FILMER PÅ SIDORNA ============ -->
+      <section class="ad-flik" data-flik="sidor" hidden>
+        <div class="ad-head ad-head--top">
+          <h1 class="ad-h1">Bilder &amp; filmer</h1>
+        </div>
+        <p class="ad-hint">Byt bilder och filmer på sajtens sidor. Designen (storlek, beskärning, ramar) ligger kvar – du byter bara vad som visas. Ändringar syns på sajten inom ungefär en minut.</p>
+        <div class="ad-seg ad-seg--sidor" role="group" aria-label="Sida" data-sid-flikar></div>
+        <p class="ad-msg ad-msg--fel" data-sid-fel role="alert" hidden></p>
+        <div data-sid-innehall></div>
+      </section>
+
+      <!-- ============ PRISER ============ -->
+      <section class="ad-flik" data-flik="priser" hidden>
+        <div class="ad-head ad-head--top">
+          <h1 class="ad-h1">Priser</h1>
+        </div>
+        <p class="ad-hint">Ändra ett pris och tryck <strong>Spara</strong> – det byts då överallt där det står på sajten (tjänstesidor, bokningssidor, Google-beskrivningar). Det syns inom ungefär en minut.</p>
+        <form data-priser-form>
+          <div class="ad-priser" data-priser></div>
+          <div class="ad-savebar">
+            <button class="ad-btn" type="submit">Spara priser</button>
+            <p class="ad-msg" data-priser-msg role="status" hidden></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ MEJL ============ -->
+      <section class="ad-flik" data-flik="mejl" hidden>
+        <div class="ad-head ad-head--top">
+          <h1 class="ad-h1">Mejl</h1>
+        </div>
+        <form data-mejl-form>
+          <div class="ad-box">
+            <h2 class="ad-h2">Aviseringar till dig</h2>
+            <label class="ad-field">
+              <span>När någon skickar en förfrågan mejlas den till</span>
+              <input type="email" name="aviseringTill" required data-avisering>
+            </label>
+            <p class="ad-hint">Svarar du på aviseringen går svaret direkt till kunden.</p>
+          </div>
+
+          <div class="ad-box">
+            <h2 class="ad-h2">Bekräftelsemejl till kunden</h2>
+            <p class="ad-hint">Skickas automatiskt till kunden direkt när hen skickat formuläret. Ett mejl per formulär.</p>
+            <div class="ad-seg ad-seg--mall" role="tablist" data-mall-flikar></div>
+
+            <label class="ad-check"><input type="checkbox" data-mall-aktiv> Skicka bekräftelsemejl för det här formuläret</label>
+            <label class="ad-field">
+              <span>Ämnesrad</span>
+              <input type="text" maxlength="200" data-mall-amne>
+            </label>
+            <label class="ad-field">
+              <span>Text</span>
+              <textarea rows="14" data-mall-text></textarea>
+            </label>
+            <p class="ad-hint">Klicka för att lägga in där markören står: <span class="ad-chips" data-platshallare></span></p>
+
+            <h3 class="ad-h3">Förhandsvisning <span class="ad-hint">(med påhittade svar)</span></h3>
+            <div class="ad-preview">
+              <p class="ad-preview__amne" data-prev-amne></p>
+              <div class="ad-preview__text" data-prev-text></div>
+            </div>
+
+            <div class="ad-row">
+              <button class="ad-btn ad-btn--ghost" type="button" data-mall-test>Skicka testmejl till mig</button>
+              <button class="ad-link" type="button" data-mall-aterstall>Återställ standardtexten</button>
+            </div>
+          </div>
+
+          <div class="ad-savebar">
+            <button class="ad-btn" type="submit">Spara mejl</button>
+            <p class="ad-msg" data-mejl-msg role="status" hidden></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ INSTÄLLNINGAR ============ -->
+      <section class="ad-flik" data-flik="installningar" hidden>
+        <div class="ad-head ad-head--top">
+          <h1 class="ad-h1">Inställningar</h1>
+        </div>
+        <form class="ad-box ad-box--smal" data-losen-form>
+          <h2 class="ad-h2">Byt lösenord</h2>
+          <label class="ad-field"><span>Nuvarande lösenord</span><input type="password" name="nuvarande" autocomplete="current-password" required></label>
+          <label class="ad-field"><span>Nytt lösenord (minst 8 tecken)</span><input type="password" name="nytt" autocomplete="new-password" minlength="8" required></label>
+          <label class="ad-field"><span>Nytt lösenord igen</span><input type="password" name="igen" autocomplete="new-password" minlength="8" required></label>
+          <button class="ad-btn" type="submit">Byt lösenord</button>
+          <p class="ad-msg" data-losen-msg role="status" hidden></p>
+          <p class="ad-hint">Alla andra inloggade enheter loggas ut när lösenordet byts.</p>
+        </form>
+      </section>
+    </div>
   </main>
 
-  <script src="js/admin.js?v=20261203a"></script>
+  <!-- ============ DIALOG: BYT BILD ============ -->
+  <dialog class="ad-dlg" data-dlg-bild>
+    <form method="dialog" class="ad-dlg__form" data-dlg-bild-form>
+      <h2 class="ad-h2">Byt bild</h2>
+      <p class="ad-hint" data-dlg-plats></p>
+      <div class="ad-dlg__bilder">
+        <figure><figcaption>Nu</figcaption><img data-dlg-nu alt=""></figure>
+        <figure>
+          <figcaption>Ny bild <span class="ad-hint">– klicka i bilden för att välja vad som ska hållas i fokus</span></figcaption>
+          <div class="ad-fokus" data-fokus-yta>
+            <img data-dlg-ny alt="" hidden>
+            <span class="ad-fokus__prick" data-fokus-prick hidden></span>
+            <label class="ad-fokus__val" data-dlg-val>
+              <input class="visually-hidden" type="file" accept="image/*" data-dlg-fil>
+              <span class="ad-btn ad-btn--sm">Välj bild</span>
+            </label>
+          </div>
+        </figure>
+      </div>
+      <label class="ad-field"><span>Beskrivning (för skärmläsare och Google)</span><input type="text" maxlength="300" data-dlg-alt></label>
+      <p class="ad-msg" data-dlg-msg role="status" hidden></p>
+      <div class="ad-row">
+        <button class="ad-btn" type="submit" value="spara" data-dlg-spara>Spara</button>
+        <button class="ad-btn ad-btn--ghost" type="submit" value="avbryt" formnovalidate>Avbryt</button>
+        <button class="ad-link ad-link--fara" type="button" data-dlg-aterstall>Återställ originalbilden</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ DIALOG: BYT FILM ============ -->
+  <dialog class="ad-dlg" data-dlg-film>
+    <form method="dialog" class="ad-dlg__form" data-dlg-film-form>
+      <h2 class="ad-h2">Byt film</h2>
+      <p class="ad-hint" data-film-plats></p>
+
+      <div class="ad-seg" role="radiogroup" aria-label="Källa">
+        <button type="button" data-film-kalla="fil">Ladda upp filmfil</button>
+        <button type="button" data-film-kalla="lank">YouTube- eller Vimeo-länk</button>
+      </div>
+
+      <div data-film-del="fil">
+        <p class="ad-hint">Exportera som <strong>MP4</strong> (H.264), max 1920 px bred. Loopen spelas automatiskt utan ljud när besökaren scrollar förbi – håll den kort (5–20 sek) och helst under 15 MB.</p>
+        <label class="ad-field"><span>Kort loop – spelas automatiskt, utan ljud</span><input type="file" accept="video/mp4,video/webm,video/quicktime" data-film-loop></label>
+        <label class="ad-field" data-film-bara-reel><span>Hela filmen med ljud – startar när man trycker på knappen (valfritt)</span><input type="file" accept="video/mp4,video/webm,video/quicktime" data-film-full></label>
+      </div>
+
+      <div data-film-del="lank">
+        <div class="ad-varning">
+          <strong>Heads up: autoplay försvinner.</strong>
+          Med en YouTube- eller Vimeo-länk spelas filmen <em>inte</em> längre upp automatiskt som en ljudlös loop när man scrollar förbi.
+          Besökaren ser i stället en stillbild med en play-knapp och måste trycka för att filmen ska starta (med ljud).
+          YouTube kan också visa sina egna knappar och filmförslag när filmen är slut.
+          Vill du behålla autoplay-känslan: välj <em>Ladda upp filmfil</em> och lägg en kort loop där.
+        </div>
+        <label class="ad-field"><span>Länk till filmen</span><input type="url" placeholder="https://www.youtube.com/watch?v=… eller https://vimeo.com/…" data-film-url></label>
+      </div>
+
+      <label class="ad-field"><span>Omslagsbild – visas innan filmen startar (valfritt)</span><input type="file" accept="image/*" data-film-poster></label>
+      <div data-film-bara-reel>
+        <label class="ad-field"><span>Rubrik under filmen</span><input type="text" maxlength="80" placeholder="t.ex. Ett bröllop i maj" data-film-titel></label>
+        <label class="ad-field"><span>Typ av film</span><input type="text" maxlength="80" placeholder="t.ex. Bröllopsfilm" data-film-undertitel></label>
+      </div>
+      <label class="ad-field"><span>Beskrivning (för skärmläsare)</span><input type="text" maxlength="300" data-film-beskrivning></label>
+
+      <ul class="ad-queue" data-film-ko aria-live="polite"></ul>
+      <p class="ad-msg" data-film-msg role="status" hidden></p>
+      <div class="ad-row">
+        <button class="ad-btn" type="submit" value="spara" data-film-spara>Spara</button>
+        <button class="ad-btn ad-btn--ghost" type="submit" value="avbryt" formnovalidate>Avbryt</button>
+        <button class="ad-link ad-link--fara" type="button" data-film-aterstall>Återställ originalfilmen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/admin.js?v=20261208b"></script>
 </body>
 </html>

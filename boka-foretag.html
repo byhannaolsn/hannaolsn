@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boka företag – by.hannaolsn</title>
-  <meta name="description" content="Boka foto och film för ditt företag med by.hannaolsn i Skåne. Paket från 2 000 kr ex moms, eller en skräddarsydd lösning.">
+  <meta name="description" content="Boka foto och film för ditt företag med by.hannaolsn i Skåne. Paket från 2 000 kr ex moms, eller en skräddarsydd lösning." data-pris-mall="Boka foto och film för ditt företag med by.hannaolsn i Skåne. Paket från {foretag-nervos} kr ex moms, eller en skräddarsydd lösning.">
   <meta name="theme-color" content="#56151e">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
   <link rel="stylesheet" href="css/style.css?v=20261203b">
-  <link rel="stylesheet" href="css/boka.css?v=20261203b">
+  <link rel="stylesheet" href="css/boka.css?v=20261208a">
 </head>
 <body class="page-boka">
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
@@ -96,9 +96,9 @@
           <div>
             <p class="bk-eyebrow">Bildköp, ex moms</p>
             <dl class="bk-prices">
-              <div><dt>1–3 bilder</dt><dd>550 kr/st</dd></div>
-              <div><dt>4–5 bilder</dt><dd>500 kr/st</dd></div>
-              <div><dt>6–10 bilder</dt><dd>450 kr/st</dd></div>
+              <div><dt>1–3 bilder</dt><dd><span data-pris="foretag-bild-1">550</span> kr/st</dd></div>
+              <div><dt>4–5 bilder</dt><dd><span data-pris="foretag-bild-4">500</span> kr/st</dd></div>
+              <div><dt>6–10 bilder</dt><dd><span data-pris="foretag-bild-6">450</span> kr/st</dd></div>
             </dl>
             <p class="bk-small">Hela galleriet kan köpas med individuell prissättning. Priserna är en startpunkt – allt räknas utifrån ert behov.</p>
           </div>
@@ -106,21 +106,21 @@
 
         <!-- ============ FORMULÄRET ============
              Varje fält har data-label = rubriken i mejlet Hanna får.
-             Hur det skickas ställs in överst i js/boka.js. -->
+             Skickas till /api/boka (sparas i admin + mejl), se js/boka.js. -->
         <div class="bk-card">
           <div class="bk-card__head">
             <h2 class="bk-card__title">Skicka en förfrågan</h2>
             <p class="bk-card__intro">Ju mer jag vet om er, desto bättre förslag kan jag ge.</p>
           </div>
 
-          <form class="bk-form" data-booking data-subject="Förfrågan företag" action="mailto:info@hannaolsn.se" method="post" enctype="text/plain">
+          <form class="bk-form" data-booking data-typ="foretag" data-subject="Förfrågan företag" action="mailto:info@hannaolsn.se" method="post" enctype="text/plain">
             <div class="field" data-label="Företagsnamn">
               <label for="foretag">Företagsnamn <span class="req" aria-hidden="true">*</span></label>
               <input id="foretag" name="foretag" type="text" autocomplete="organization" required data-who>
             </div>
             <div class="field" data-label="Kontaktperson">
               <label for="kontaktperson">Kontaktperson <span class="opt">(valfritt)</span></label>
-              <input id="kontaktperson" name="kontaktperson" type="text" autocomplete="name">
+              <input id="kontaktperson" name="kontaktperson" type="text" autocomplete="name" data-namn>
             </div>
             <div class="field" data-label="Mejladress">
               <label for="mejl">Mejladress <span class="req" aria-hidden="true">*</span></label>
@@ -137,9 +137,9 @@
             <fieldset class="field field--full" data-label="Intresserad av">
               <legend>Intresserad av <span class="req" aria-hidden="true">*</span></legend>
               <div class="packs">
-                <label class="pack"><input type="radio" name="paket" value="1. Nervös men nyfiken" required><span class="pack__body"><span class="pack__no">01</span><span class="pack__name">Nervös men nyfiken</span><span class="pack__desc">1 h session, planeringssamtal och vision board.</span><span class="pack__price">2 000 kr ex moms</span></span></label>
+                <label class="pack"><input type="radio" name="paket" value="1. Nervös men nyfiken" required><span class="pack__body"><span class="pack__no">01</span><span class="pack__name">Nervös men nyfiken</span><span class="pack__desc">1 h session, planeringssamtal och vision board.</span><span class="pack__price"><span data-pris="foretag-nervos">2 000</span> kr ex moms</span></span></label>
                 <label class="pack"><input type="radio" name="paket" value="2. Redo att satsa"><span class="pack__body"><span class="pack__no">02</span><span class="pack__name">Redo att satsa</span><span class="pack__desc">Löpande foto &amp; video varje månad, med innehållsplanering.</span><span class="pack__price">Pris på förfrågan</span></span></label>
-                <label class="pack"><input type="radio" name="paket" value="3. Nu kör vi"><span class="pack__body"><span class="pack__no">03</span><span class="pack__name">Nu kör vi</span><span class="pack__desc">2 h foto/film, ca 20 bilder, 2 videos och 5 b-rolls.</span><span class="pack__price">Från 10 000 kr ex moms</span></span></label>
+                <label class="pack"><input type="radio" name="paket" value="3. Nu kör vi"><span class="pack__body"><span class="pack__no">03</span><span class="pack__name">Nu kör vi</span><span class="pack__desc">2 h foto/film, ca 20 bilder, 2 videos och 5 b-rolls.</span><span class="pack__price">Från <span data-pris="foretag-nukorvi">10 000</span> kr ex moms</span></span></label>
                 <label class="pack"><input type="radio" name="paket" value="4. Skräddarsydd lösning"><span class="pack__body"><span class="pack__no">04</span><span class="pack__name">Skräddarsydd lösning</span><span class="pack__desc">Vi börjar med ett samtal och bygger något som passar er.</span><span class="pack__price">Pris på förfrågan</span></span></label>
               </div>
             </fieldset>
@@ -165,6 +165,7 @@
             </div>
           </fieldset>
 
+            <div class="bk-falla" aria-hidden="true"><label for="falla">Lämna tomt</label><input id="falla" name="_falla" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="field--full bk-submit">
               <button class="btn-chrome" type="submit"><span>skicka</span></button>
               <p class="bk-submit__note">Fält med <span class="req" style="color: var(--red)">*</span> behöver fyllas i.</p>
@@ -221,7 +222,8 @@
     </div>
   </footer>
 
-  <script src="js/boka.js?v=20261203b"></script>
+  <script src="js/boka.js?v=20261208a"></script>
+  <script src="js/innehall.js?v=20261208b" defer></script>
   <script src="js/main.js?v=20261203b"></script>
 </body>
 </html>

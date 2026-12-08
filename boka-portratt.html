@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boka porträtt – by.hannaolsn</title>
-  <meta name="description" content="Boka en porträttfotografering eller porträttfilm med by.hannaolsn i Skåne. 30 minuters session med 3 redigerade bilder för 2 500 kr.">
+  <meta name="description" content="Boka en porträttfotografering eller porträttfilm med by.hannaolsn i Skåne. 30 minuters session med 3 redigerade bilder för 2 500 kr." data-pris-mall="Boka en porträttfotografering eller porträttfilm med by.hannaolsn i Skåne. 30 minuters session med 3 redigerade bilder för {portratt-session} kr.">
   <meta name="theme-color" content="#56151e">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
   <link rel="stylesheet" href="css/style.css?v=20261203b">
-  <link rel="stylesheet" href="css/boka.css?v=20261203b">
+  <link rel="stylesheet" href="css/boka.css?v=20261208a">
 </head>
 <body class="page-boka">
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
@@ -87,9 +87,9 @@
             <p class="bk-eyebrow">Priser</p>
             <h2 class="bk-h">Bra att veta</h2>
             <dl class="bk-prices">
-              <div><dt>30 min session + 3 redigerade bilder</dt><dd>2 500 kr</dd></div>
-              <div><dt>Extra bilder (köps i efterhand)</dt><dd>400 kr/st</dd></div>
-              <div><dt>Video, t.ex. ca 1 min med 2–3 klipp och ca 45 min inspelning</dt><dd>3 000 kr</dd></div>
+              <div><dt>30 min session + 3 redigerade bilder</dt><dd><span data-pris="portratt-session">2 500</span> kr</dd></div>
+              <div><dt>Extra bilder (köps i efterhand)</dt><dd><span data-pris="portratt-extrabild">400</span> kr/st</dd></div>
+              <div><dt>Video, t.ex. ca 1 min med 2–3 klipp och ca 45 min inspelning</dt><dd><span data-pris="portratt-film">3 000</span> kr</dd></div>
             </dl>
             <p class="bk-small">Paketpris om du vill ha fler än 3 extra bilder. Video är svårare att sätta pris på – vi ser över ditt behov först.</p>
           </div>
@@ -100,17 +100,17 @@
 
         <!-- ============ FORMULÄRET ============
              Varje fält har data-label = rubriken i mejlet Hanna får.
-             Hur det skickas ställs in överst i js/boka.js. -->
+             Skickas till /api/boka (sparas i admin + mejl), se js/boka.js. -->
         <div class="bk-card">
           <div class="bk-card__head">
             <h2 class="bk-card__title">Skicka en förfrågan</h2>
             <p class="bk-card__intro">Fyll i nedan så återkommer jag med förslag på tid och upplägg.</p>
           </div>
 
-          <form class="bk-form" data-booking data-subject="Bokning porträtt" action="mailto:info@hannaolsn.se" method="post" enctype="text/plain">
+          <form class="bk-form" data-booking data-typ="portratt" data-subject="Bokning porträtt" action="mailto:info@hannaolsn.se" method="post" enctype="text/plain">
             <div class="field" data-label="Namn">
               <label for="namn">Namn <span class="req" aria-hidden="true">*</span></label>
-              <input id="namn" name="namn" type="text" autocomplete="name" required data-who>
+              <input id="namn" name="namn" type="text" autocomplete="name" required data-who data-namn>
             </div>
             <div class="field" data-label="Din mejladress">
               <label for="mejl">Din mejladress <span class="req" aria-hidden="true">*</span></label>
@@ -146,6 +146,7 @@
             </div>
           </fieldset>
 
+            <div class="bk-falla" aria-hidden="true"><label for="falla">Lämna tomt</label><input id="falla" name="_falla" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="field--full bk-submit">
               <button class="btn-chrome" type="submit"><span>skicka</span></button>
               <p class="bk-submit__note">Fält med <span class="req" style="color: var(--red)">*</span> behöver fyllas i.</p>
@@ -202,7 +203,8 @@
     </div>
   </footer>
 
-  <script src="js/boka.js?v=20261203b"></script>
+  <script src="js/boka.js?v=20261208a"></script>
+  <script src="js/innehall.js?v=20261208b" defer></script>
   <script src="js/main.js?v=20261203b"></script>
 </body>
 </html>

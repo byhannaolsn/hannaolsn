@@ -1,0 +1,1171 @@
+{
+ "_info": "Genereras av verktyg/media-platser.mjs – ändra inte för hand. Startvärden för varje plats Hanna kan byta i admin (Sidor).",
+ "platser": [
+  {
+   "id": "start-01",
+   "typ": "bild",
+   "sida": "index.html",
+   "sidnamn": "Startsidan",
+   "sektion": "Tjänster",
+   "src": "assets/img/tjanster/portratt.webp",
+   "alt": "",
+   "fokus": null
+  },
+  {
+   "id": "start-02",
+   "typ": "bild",
+   "sida": "index.html",
+   "sidnamn": "Startsidan",
+   "sektion": "Tjänster",
+   "src": "assets/img/tjanster/kommersiellt.webp",
+   "alt": "",
+   "fokus": null
+  },
+  {
+   "id": "start-03",
+   "typ": "bild",
+   "sida": "index.html",
+   "sidnamn": "Startsidan",
+   "sektion": "Tjänster",
+   "src": "assets/img/tjanster/brollop.webp",
+   "alt": "",
+   "fokus": null
+  },
+  {
+   "id": "start-04",
+   "typ": "bild",
+   "sida": "index.html",
+   "sidnamn": "Startsidan",
+   "sektion": "Omdömen",
+   "src": "assets/img/omdomen/01.webp",
+   "alt": "",
+   "fokus": "50% 35%"
+  },
+  {
+   "id": "start-05",
+   "typ": "bild",
+   "sida": "index.html",
+   "sidnamn": "Startsidan",
+   "sektion": "Omdömen",
+   "src": "assets/img/omdomen/02.webp",
+   "alt": "",
+   "fokus": "50% 30%"
+  },
+  {
+   "id": "start-06",
+   "typ": "bild",
+   "sida": "index.html",
+   "sidnamn": "Startsidan",
+   "sektion": "Omdömen",
+   "src": "assets/img/omdomen/03.webp",
+   "alt": "",
+   "fokus": "50% 55%"
+  },
+  {
+   "id": "start-film",
+   "typ": "film",
+   "sida": "index.html",
+   "sidnamn": "Startsidan",
+   "sektion": "Film",
+   "loop": "assets/video/brollop-i-maj.mp4",
+   "full": null,
+   "poster": "assets/video/brollop-i-maj-poster.webp",
+   "beskrivning": "Bröllopsfilm: en brud i vit klänning i en slottsträdgård i maj",
+   "titel": null,
+   "undertitel": null,
+   "langd": null
+  },
+  {
+   "id": "tjanster-01",
+   "typ": "bild",
+   "sida": "tjanster.html",
+   "sidnamn": "Tjänster",
+   "sektion": "Detaljer",
+   "src": "assets/img/tjanster/portratt-01.webp",
+   "alt": "Kvinna med flätat hår kramar sin axel i varmt dubbelexponerat ljus",
+   "fokus": null
+  },
+  {
+   "id": "tjanster-02",
+   "typ": "bild",
+   "sida": "tjanster.html",
+   "sidnamn": "Tjänster",
+   "sektion": "Detaljer",
+   "src": "assets/img/tjanster/portratt-02.webp",
+   "alt": "Svartvitt porträtt av en man som lutar huvudet mot en brygga i vattnet",
+   "fokus": null
+  },
+  {
+   "id": "tjanster-03",
+   "typ": "bild",
+   "sida": "tjanster.html",
+   "sidnamn": "Tjänster",
+   "sektion": "Detaljer",
+   "src": "assets/img/tjanster/portratt-03.webp",
+   "alt": "Kvinna med vått hår i rött och orange ljus",
+   "fokus": null
+  },
+  {
+   "id": "tjanster-04",
+   "typ": "bild",
+   "sida": "tjanster.html",
+   "sidnamn": "Tjänster",
+   "sektion": "Detaljer",
+   "src": "assets/img/tjanster/kommersiellt-01.webp",
+   "alt": "Frisör som tvättar en kunds hår i salongen",
+   "fokus": null
+  },
+  {
+   "id": "tjanster-05",
+   "typ": "bild",
+   "sida": "tjanster.html",
+   "sidnamn": "Tjänster",
+   "sektion": "Detaljer",
+   "src": "assets/img/tjanster/kommersiellt-02.webp",
+   "alt": "Närbild på jeans från Neuw och en svart skinnjacka i kvällsljus",
+   "fokus": null
+  },
+  {
+   "id": "tjanster-06",
+   "typ": "bild",
+   "sida": "tjanster.html",
+   "sidnamn": "Tjänster",
+   "sektion": "Detaljer",
+   "src": "assets/img/tjanster/kommersiellt-03.webp",
+   "alt": "Musiker spelar elgitarr i en studio bredvid en laptop",
+   "fokus": null
+  },
+  {
+   "id": "tjanster-07",
+   "typ": "bild",
+   "sida": "tjanster.html",
+   "sidnamn": "Tjänster",
+   "sektion": "Detaljer",
+   "src": "assets/img/tjanster/brollop-01.webp",
+   "alt": "Svartvit närbild på ett brudpar som håller om varandra under slöjan",
+   "fokus": null
+  },
+  {
+   "id": "tjanster-08",
+   "typ": "bild",
+   "sida": "tjanster.html",
+   "sidnamn": "Tjänster",
+   "sektion": "Detaljer",
+   "src": "assets/img/tjanster/brollop-02.webp",
+   "alt": "Brudpar som skrattar när ett litet barn springer fram mot dem",
+   "fokus": null
+  },
+  {
+   "id": "tjanster-09",
+   "typ": "bild",
+   "sida": "tjanster.html",
+   "sidnamn": "Tjänster",
+   "sektion": "Detaljer",
+   "src": "assets/img/tjanster/brollop-03.webp",
+   "alt": "Brud med bukett som rör vid brudgummens kind genom en blå ladugårdsdörr",
+   "fokus": null
+  },
+  {
+   "id": "portratt-01",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Hero – collaget",
+   "src": "assets/img/portratt/sini-dusch.webp",
+   "alt": "Sini med blött, bakåtstruket hår i varmt rött och orange ljus",
+   "fokus": null
+  },
+  {
+   "id": "portratt-02",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Manifest",
+   "src": "assets/img/portratt/elli.webp",
+   "alt": "",
+   "fokus": "55% 45%"
+  },
+  {
+   "id": "portratt-03",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Manifest",
+   "src": "assets/img/portratt/elin-vogue.webp",
+   "alt": "",
+   "fokus": "52% 22%"
+  },
+  {
+   "id": "portratt-04",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Manifest",
+   "src": "assets/img/portratt/esthe-8.webp",
+   "alt": "",
+   "fokus": "50% 42%"
+  },
+  {
+   "id": "portratt-05",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Manifest",
+   "src": "assets/img/portratt/elma-32.webp",
+   "alt": "",
+   "fokus": "50% 32%"
+  },
+  {
+   "id": "portratt-06",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/elin-vogue.webp",
+   "alt": "Elin i svart kappa och polotröja mot en ljusblå bakgrund, håret blåser",
+   "fokus": null
+  },
+  {
+   "id": "portratt-07",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/esthe-60.webp",
+   "alt": "Esthe i kamelfärgad jacka i ett trapphus med skarpt diagonalt ljus",
+   "fokus": null
+  },
+  {
+   "id": "portratt-08",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/bayer.webp",
+   "alt": "Dubbelexponering: kvinna med flätat hår kramar sin axel i varmt ljus",
+   "fokus": null
+  },
+  {
+   "id": "portratt-09",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/dsc02770.webp",
+   "alt": "Svartvitt: man i väst sitter på en stol framför sin egen skugga",
+   "fokus": null
+  },
+  {
+   "id": "portratt-10",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/dsc09618.webp",
+   "alt": "Kvinna med lockigt hår sitter barfota på ett trägolv mot en vit vägg",
+   "fokus": null
+  },
+  {
+   "id": "portratt-11",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/alero.webp",
+   "alt": "Alero i turkos står i högt gräs på en äng under en molnig himmel",
+   "fokus": null
+  },
+  {
+   "id": "portratt-12",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/samira-8.webp",
+   "alt": "Samira lutar sig mot väggen i ett ljust stentrapphus",
+   "fokus": null
+  },
+  {
+   "id": "portratt-13",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/carl-pernille-142.webp",
+   "alt": "Svartvitt: en dansare lutar sig mot en bryggpelare ute i vattnet",
+   "fokus": null
+  },
+  {
+   "id": "portratt-14",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/elma.webp",
+   "alt": "Elma i svart kavaj tittar över axeln mot en ljus vägg",
+   "fokus": null
+  },
+  {
+   "id": "portratt-15",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/sini-rock.webp",
+   "alt": "Sini sitter på ett trägolv i bruna byxor och boots framför ett vitt draperi",
+   "fokus": null
+  },
+  {
+   "id": "portratt-16",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/samira-28.webp",
+   "alt": "Samira står i högt sommargräs med träd och moln bakom sig",
+   "fokus": null
+  },
+  {
+   "id": "portratt-17",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/helga.webp",
+   "alt": "Helga i svart kavaj och höga stövlar mot en ljusgrå studiobakgrund",
+   "fokus": null
+  },
+  {
+   "id": "portratt-18",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/sini-38.webp",
+   "alt": "Sini i solglasögon och kamouflagejacka sitter på en metallstege",
+   "fokus": null
+  },
+  {
+   "id": "portratt-19",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/dsc00048.webp",
+   "alt": "Dansare böjer sig bakåt ner mot golvet i en ljus studio",
+   "fokus": null
+  },
+  {
+   "id": "portratt-20",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/sini-44.webp",
+   "alt": "Sini tittar in i kameran bredvid sin spegelbild i ett fönster",
+   "fokus": null
+  },
+  {
+   "id": "portratt-21",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/gabriella.webp",
+   "alt": "Gabriella i vit skjorta skrattar framför en tegelvägg",
+   "fokus": null
+  },
+  {
+   "id": "portratt-22",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/sini-13.webp",
+   "alt": "Svartvitt: Sini sitter på en stol med ena knät uppdraget mot en betongvägg",
+   "fokus": null
+  },
+  {
+   "id": "portratt-23",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/benji.webp",
+   "alt": "Benji står vid ett stort träd i kanten av ett sommarfält",
+   "fokus": null
+  },
+  {
+   "id": "portratt-24",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/portratt/dsc09509.webp",
+   "alt": "Kvinna med lockigt hår och handen i nacken mot en vit vägg",
+   "fokus": null
+  },
+  {
+   "id": "portratt-25",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Rörelse – fotoautomaten",
+   "src": "assets/img/portratt/carl-pernille-132.webp",
+   "alt": "Svartvitt: två dansare sträcker armarna mot himlen",
+   "fokus": "50% 35%"
+  },
+  {
+   "id": "portratt-26",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Rörelse – fotoautomaten",
+   "src": "assets/img/portratt/tyra.webp",
+   "alt": "Tyra dansar i vitt med armen över huvudet framför ett gyllene draperi",
+   "fokus": "50% 30%"
+  },
+  {
+   "id": "portratt-27",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Rörelse – fotoautomaten",
+   "src": "assets/img/portratt/bella-elias.webp",
+   "alt": "Svartvitt: en dansare balanserar på en annans axlar ute i havet",
+   "fokus": "50% 38%"
+  },
+  {
+   "id": "portratt-28",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Priser – vykort på zebra",
+   "src": "assets/img/portratt/dsc02770.webp",
+   "alt": "",
+   "fokus": "42% 40%"
+  },
+  {
+   "id": "portratt-29",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Priser – vykort på zebra",
+   "src": "assets/img/portratt/dsc00638.webp",
+   "alt": "",
+   "fokus": "50% 30%"
+  },
+  {
+   "id": "portratt-30",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Omdömen",
+   "src": "assets/img/portratt/julia-2.webp",
+   "alt": "Julia med långt blont hår i svart tröja framför mörkgröna träd i kvällssol",
+   "fokus": "50% 40%"
+  },
+  {
+   "id": "portratt-31",
+   "typ": "bild",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Omdömen",
+   "src": "assets/img/portratt/julia.webp",
+   "alt": "",
+   "fokus": null
+  },
+  {
+   "id": "portratt-film",
+   "typ": "film",
+   "sida": "portratt.html",
+   "sidnamn": "Porträtt",
+   "sektion": "Rörelse – fotoautomaten",
+   "loop": "assets/film/gimme.mp4",
+   "full": "assets/film/gimme.mp4",
+   "poster": null,
+   "beskrivning": "Dansfilmen Gimme More: dansare i en koreografi av Benjamin Gutowski",
+   "titel": "Gimme More",
+   "undertitel": "Dansfilm",
+   "langd": "1:00"
+  },
+  {
+   "id": "foretag-01",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Hero – skrivbordet",
+   "src": "assets/img/foretag/neuwxjoanna-42.webp",
+   "alt": "Närbild på beige jeans från Neuw och en svart skinnjacka i kvällsljus",
+   "fokus": "45% 55%"
+  },
+  {
+   "id": "foretag-02",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Manifest",
+   "src": "assets/img/foretag/fannys-mars-19.webp",
+   "alt": "",
+   "fokus": "55% 42%"
+  },
+  {
+   "id": "foretag-03",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Manifest",
+   "src": "assets/img/foretag/q-pipe-43.webp",
+   "alt": "",
+   "fokus": "60% 55%"
+  },
+  {
+   "id": "foretag-04",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Manifest",
+   "src": "assets/img/foretag/tobiasstudio-23.webp",
+   "alt": "",
+   "fokus": "50% 62%"
+  },
+  {
+   "id": "foretag-05",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Manifest",
+   "src": "assets/img/foretag/biostock-23.webp",
+   "alt": "",
+   "fokus": "45% 60%"
+  },
+  {
+   "id": "foretag-06",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Uppdragen – bilder som går att flytta",
+   "src": "assets/img/foretag/neuwxjoanna-72.webp",
+   "alt": "Vänner äter middag runt ett runt bord i varmt kvällsljus, en av dem i zebramönstrad skjorta",
+   "fokus": null
+  },
+  {
+   "id": "foretag-07",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Uppdragen – bilder som går att flytta",
+   "src": "assets/img/foretag/q-pipe-43.webp",
+   "alt": "En hantverkare går förbi en vit Q-Pipe-bil framför ett rött trähus, i rörelseoskärpa",
+   "fokus": null
+  },
+  {
+   "id": "foretag-08",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Uppdragen – bilder som går att flytta",
+   "src": "assets/img/foretag/tobiasstudio-23.webp",
+   "alt": "Musiker i rutig skjorta spelar elgitarr i en studio bredvid en laptop och en orange lampa",
+   "fokus": null
+  },
+  {
+   "id": "foretag-09",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Uppdragen – bilder som går att flytta",
+   "src": "assets/img/foretag/fannys-mars-19.webp",
+   "alt": "Frisör i svart kofta tvättar en kunds hår vid ett tvättställ i salongen",
+   "fokus": null
+  },
+  {
+   "id": "foretag-10",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Uppdragen – bilder som går att flytta",
+   "src": "assets/img/foretag/biostock-23.webp",
+   "alt": "Två personer i kavaj samtalar med kaffe i en ljus konferenslobby med en turkos spiraltrappa",
+   "fokus": null
+  },
+  {
+   "id": "foretag-11",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Uppdragen – bilder som går att flytta",
+   "src": "assets/img/foretag/neuwxjoanna-42.webp",
+   "alt": "Närbild på beige jeans från Neuw och en svart skinnjacka i kvällsljus",
+   "fokus": null
+  },
+  {
+   "id": "foretag-12",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Uppdragen – bilder som går att flytta",
+   "src": "assets/img/foretag/dsc05126.webp",
+   "alt": "Kvinna i svart tröja rullar ihop en yogamatta på ett trägolv",
+   "fokus": null
+  },
+  {
+   "id": "foretag-13",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Uppdragen – bilder som går att flytta",
+   "src": "assets/img/foretag/tuva-iciw.webp",
+   "alt": "Fem dansare i ljuslila toppar och svarta byxor poserar tillsammans i en dansstudio",
+   "fokus": null
+  },
+  {
+   "id": "foretag-14",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Uppdragen – bilder som går att flytta",
+   "src": "assets/img/foretag/tobiasstudio-32.webp",
+   "alt": "Svartvitt: man i rutig skjorta står på en matta i studion med sin svarta pudel",
+   "fokus": null
+  },
+  {
+   "id": "foretag-15",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Uppdragen – bilder som går att flytta",
+   "src": "assets/img/foretag/biostock-78.webp",
+   "alt": "Leende man med namnbricka samtalar med en kollega under en konferens",
+   "fokus": null
+  },
+  {
+   "id": "foretag-16",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Rörligt – filmremsan",
+   "src": "assets/img/foretag/tuva-iciw.webp",
+   "alt": "Fem dansare poserar tillsammans i en dansstudio",
+   "fokus": "50% 30%"
+  },
+  {
+   "id": "foretag-17",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Rörligt – filmremsan",
+   "src": "assets/img/foretag/fannys-mars-19.webp",
+   "alt": "Frisör tvättar en kunds hår i salongen",
+   "fokus": "55% 45%"
+  },
+  {
+   "id": "foretag-18",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Rörligt – filmremsan",
+   "src": "assets/img/foretag/biostock-78.webp",
+   "alt": "Leende man med namnbricka under en konferens",
+   "fokus": "50% 30%"
+  },
+  {
+   "id": "foretag-19",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Omdöme",
+   "src": "assets/img/foretag/neuwxjoanna-32.webp",
+   "alt": "Kvinna med rött hår i svart skinnjacka och beige jeans från Neuw går förbi Asters neonskylt en kväll",
+   "fokus": "55% 35%"
+  },
+  {
+   "id": "foretag-20",
+   "typ": "bild",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Omdöme",
+   "src": "assets/img/foretag/neuwxjoanna-32.webp",
+   "alt": "",
+   "fokus": null
+  },
+  {
+   "id": "foretag-film",
+   "typ": "film",
+   "sida": "foretag.html",
+   "sidnamn": "Företag",
+   "sektion": "Rörligt – filmremsan",
+   "loop": "assets/film/040-teaser.mp4",
+   "full": "assets/film/040-aftermovie.mp4",
+   "poster": "assets/film/040-poster.webp",
+   "beskrivning": "Aftermovie från 040 Dance Camp: dansare tränar och uppträder under lägret",
+   "titel": "040 Dance Camp",
+   "undertitel": "Aftermovie",
+   "langd": "3:14"
+  },
+  {
+   "id": "brollop-01",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Hero – inbjudan",
+   "src": "assets/img/brollop/danielpaola-77.webp",
+   "alt": "Brudpar tittar på varandra och ler under brudens slöja",
+   "fokus": "55% 30%"
+  },
+  {
+   "id": "brollop-02",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Manifest",
+   "src": "assets/img/brollop/jonasjohanna-84.webp",
+   "alt": "",
+   "fokus": "55% 45%"
+  },
+  {
+   "id": "brollop-03",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Manifest",
+   "src": "assets/img/brollop/lm-50.webp",
+   "alt": "",
+   "fokus": "50% 45%"
+  },
+  {
+   "id": "brollop-04",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Manifest",
+   "src": "assets/img/brollop/danielpaola-16.webp",
+   "alt": "",
+   "fokus": "55% 30%"
+  },
+  {
+   "id": "brollop-05",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Manifest",
+   "src": "assets/img/brollop/dsc05860.webp",
+   "alt": "",
+   "fokus": "30% 45%"
+  },
+  {
+   "id": "brollop-06",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/amandafredrik-240.webp",
+   "alt": "Brud och brudgum med en solros på kavajslaget skrattar mot varandra på en sommaräng",
+   "fokus": null
+  },
+  {
+   "id": "brollop-07",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/andykarolina-507.webp",
+   "alt": "Brudparet kommer ut ur en vit kyrka medan gästerna kastar konfetti",
+   "fokus": null
+  },
+  {
+   "id": "brollop-08",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/mj-92.webp",
+   "alt": "Brud med bukett rör vid brudgummens kind genom en blå ladugårdsdörr",
+   "fokus": null
+  },
+  {
+   "id": "brollop-09",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/danielpaola-469.webp",
+   "alt": "Svartvitt: brudgummen håller om bruden under den långa slöjan",
+   "fokus": null
+  },
+  {
+   "id": "brollop-10",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/dsc02823.webp",
+   "alt": "Brudgummen kysser bruden på kinden och hon skrattar med stängda ögon",
+   "fokus": null
+  },
+  {
+   "id": "brollop-11",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/fanniewilliam-170.webp",
+   "alt": "Brudparet går ut genom mittgången i en vit kyrka medan gästerna står upp",
+   "fokus": null
+  },
+  {
+   "id": "brollop-12",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/nelliedavid-57.webp",
+   "alt": "Svartvitt: brudparet ler mot varandra, nära, med pannorna nästan mot varandra",
+   "fokus": null
+  },
+  {
+   "id": "brollop-13",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/dsc7781.webp",
+   "alt": "Svartvitt: brudparet går hand i hand nerför en stentrappa i en gammal byggnad",
+   "fokus": null
+  },
+  {
+   "id": "brollop-14",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/snabbe-emelie-cola-3.webp",
+   "alt": "Brudgummen böjer sig ner mot en golden retriever som springer fram över gräsmattan, bruden ler bredvid",
+   "fokus": null
+  },
+  {
+   "id": "brollop-15",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/mj-bw-2.webp",
+   "alt": "Svartvitt: bruden i spetsklänning går under ett genomskinligt paraply i regnet",
+   "fokus": null
+  },
+  {
+   "id": "brollop-16",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/rt-110.webp",
+   "alt": "Bruden kramar en äldre man i ljus kavaj med blommor i handen",
+   "fokus": null
+  },
+  {
+   "id": "brollop-17",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/amandafredrik-23.webp",
+   "alt": "Detaljer på en matta: brudskor, solglasögon, ett grönt sidenband och bröllopsinbjudan",
+   "fokus": null
+  },
+  {
+   "id": "brollop-18",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/amandafredrik-38.webp",
+   "alt": "Brudgummen och hans vänner i vita skjortor poserar kring en grön soffa under en kristallkrona",
+   "fokus": null
+  },
+  {
+   "id": "brollop-19",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/mj-286.webp",
+   "alt": "Gästerna lutar sig in över kameran och skrattar, fotograferat nerifrån mot trädtopparna",
+   "fokus": null
+  },
+  {
+   "id": "brollop-20",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/dsc02143.webp",
+   "alt": "Svartvitt: brudparet kramas hårt, bruden med slöjan mot en mörk bakgrund",
+   "fokus": null
+  },
+  {
+   "id": "brollop-21",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/danielpaola-526.webp",
+   "alt": "Gästerna står i ring framför en röd lada och sträcker långa vita band mot brudparet",
+   "fokus": null
+  },
+  {
+   "id": "brollop-22",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/mf-254.webp",
+   "alt": "Närbild på brudens spetsklänning och en hand som håller ett champagneglas",
+   "fokus": null
+  },
+  {
+   "id": "brollop-23",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/dsc7691.webp",
+   "alt": "Brudparet går över ett torg i staden, bruden med en liten bukett",
+   "fokus": null
+  },
+  {
+   "id": "brollop-24",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/mf-bw-106.webp",
+   "alt": "Svartvitt: brudparet kysser varandra vid ett räcke längs en å, inramade av träd",
+   "fokus": null
+  },
+  {
+   "id": "brollop-25",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/snabbe-emelie-cola-9.webp",
+   "alt": "Brudparet dansar tätt intill varandra i ett grönt, skuggigt växthus",
+   "fokus": null
+  },
+  {
+   "id": "brollop-26",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/fanniewilliam-35.webp",
+   "alt": "Svartvitt: ett litet barn springer fram mot brudparet som sitter på huk och skrattar",
+   "fokus": null
+  },
+  {
+   "id": "brollop-27",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Albumet – bilder som går att flytta",
+   "src": "assets/img/brollop/rt-291.webp",
+   "alt": "Brudtärnor i rosa klänningar skrattar tillsammans framför en vägg av kullersten",
+   "fokus": null
+  },
+  {
+   "id": "brollop-28",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Foto & film – engångskameran",
+   "src": "assets/img/brollop/mj-bw-367.webp",
+   "alt": "Svartvitt: en man håller tal i mikrofon under en slinga av ljus",
+   "fokus": "50% 40%"
+  },
+  {
+   "id": "brollop-29",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Foto & film – engångskameran",
+   "src": "assets/img/brollop/lm-265.webp",
+   "alt": "Bruden skrattar med sina vänner på gräsmattan",
+   "fokus": "50% 40%"
+  },
+  {
+   "id": "brollop-30",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Foto & film – engångskameran",
+   "src": "assets/img/brollop/dsc04247.webp",
+   "alt": "Brudföljet hoppar och jublar framför en tegelbyggnad",
+   "fokus": "50% 45%"
+  },
+  {
+   "id": "brollop-31",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Priser – inbjudningskort på zebra",
+   "src": "assets/img/brollop/mf-79.webp",
+   "alt": "",
+   "fokus": "60% 25%"
+  },
+  {
+   "id": "brollop-32",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Priser – inbjudningskort på zebra",
+   "src": "assets/img/brollop/fanniewilliam-172.webp",
+   "alt": "",
+   "fokus": "38% 40%"
+  },
+  {
+   "id": "brollop-33",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Priser – inbjudningskort på zebra",
+   "src": "assets/img/brollop/mj-189.webp",
+   "alt": "",
+   "fokus": "50% 45%"
+  },
+  {
+   "id": "brollop-34",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Omdöme",
+   "src": "assets/img/brollop/fanniewilliam-9.webp",
+   "alt": "Fannie i vit klänning skrattar mot William i en park",
+   "fokus": "50% 35%"
+  },
+  {
+   "id": "brollop-35",
+   "typ": "bild",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Omdöme",
+   "src": "assets/img/brollop/fanniewilliam-240.webp",
+   "alt": "",
+   "fokus": null
+  },
+  {
+   "id": "brollop-film",
+   "typ": "film",
+   "sida": "brollop.html",
+   "sidnamn": "Bröllop",
+   "sektion": "Foto & film – engångskameran",
+   "loop": "assets/video/brollop-i-maj.mp4",
+   "full": "assets/video/brollop-i-maj.mp4",
+   "poster": "assets/video/brollop-i-maj-poster.webp",
+   "beskrivning": "Bröllopsfilm: en brud i vit klänning i en slottsträdgård i maj",
+   "titel": "Ett bröllop i maj",
+   "undertitel": "Bröllopsfilm",
+   "langd": "0:33"
+  },
+  {
+   "id": "bakom-kameran-01",
+   "typ": "bild",
+   "sida": "bakom-kameran.html",
+   "sidnamn": "Bakom kameran",
+   "sektion": "Topp",
+   "src": "assets/img/bakom-kameran/hanna-portratt.webp",
+   "alt": "Svartvitt porträtt av Hanna med långt lockigt hår",
+   "fokus": null
+  },
+  {
+   "id": "bakom-kameran-02",
+   "typ": "bild",
+   "sida": "bakom-kameran.html",
+   "sidnamn": "Bakom kameran",
+   "sektion": "Berättelsen",
+   "src": "assets/img/bakom-kameran/hanna-kamera.webp",
+   "alt": "Hanna med kameran i handen",
+   "fokus": null
+  },
+  {
+   "id": "bakom-kameran-03",
+   "typ": "bild",
+   "sida": "bakom-kameran.html",
+   "sidnamn": "Bakom kameran",
+   "sektion": "Berättelsen",
+   "src": "assets/img/bakom-kameran/hanna-liten.webp",
+   "alt": "Hanna som liten, i rosa jacka och hatt",
+   "fokus": null
+  },
+  {
+   "id": "bakom-kameran-04",
+   "typ": "bild",
+   "sida": "bakom-kameran.html",
+   "sidnamn": "Bakom kameran",
+   "sektion": "Känslan",
+   "src": "assets/img/bakom-kameran/bts-skratt.webp",
+   "alt": "Hanna skrattar med kameran i handen under en inspelning",
+   "fokus": null
+  },
+  {
+   "id": "bakom-kameran-05",
+   "typ": "bild",
+   "sida": "bakom-kameran.html",
+   "sidnamn": "Bakom kameran",
+   "sektion": "Känslan",
+   "src": "assets/img/bakom-kameran/bts-studio.webp",
+   "alt": "Hanna fotograferar ovanifrån i studion",
+   "fokus": null
+  },
+  {
+   "id": "bakom-kameran-06",
+   "typ": "bild",
+   "sida": "bakom-kameran.html",
+   "sidnamn": "Bakom kameran",
+   "sektion": "Känslan",
+   "src": "assets/img/bakom-kameran/bts-fest.webp",
+   "alt": "Hanna filmar på en fest",
+   "fokus": null
+  },
+  {
+   "id": "bakom-kameran-07",
+   "typ": "bild",
+   "sida": "bakom-kameran.html",
+   "sidnamn": "Bakom kameran",
+   "sektion": "Känslan",
+   "src": "assets/img/bakom-kameran/bts-studio-2.webp",
+   "alt": "Studion riggad med vit fond inför en fotografering",
+   "fokus": null
+  },
+  {
+   "id": "bakom-kameran-08",
+   "typ": "bild",
+   "sida": "bakom-kameran.html",
+   "sidnamn": "Bakom kameran",
+   "sektion": "Fakta",
+   "src": "assets/img/bakom-kameran/hanna-kamera-2.webp",
+   "alt": "Hanna håller upp kameran och ler",
+   "fokus": "50% 60%"
+  },
+  {
+   "id": "bakom-kameran-09",
+   "typ": "bild",
+   "sida": "bakom-kameran.html",
+   "sidnamn": "Bakom kameran",
+   "sektion": "Fakta",
+   "src": "assets/img/bakom-kameran/hanna-hjalm.webp",
+   "alt": "Hanna skrattar med en hjälm med kamera på huvudet",
+   "fokus": "50% 70%"
+  },
+  {
+   "id": "bakom-kameran-10",
+   "typ": "bild",
+   "sida": "bakom-kameran.html",
+   "sidnamn": "Bakom kameran",
+   "sektion": "Fakta",
+   "src": "assets/img/bakom-kameran/hanna-rod.webp",
+   "alt": "Hanna framför en mörkröd bakgrund",
+   "fokus": "50% 55%"
+  }
+ ]
+}

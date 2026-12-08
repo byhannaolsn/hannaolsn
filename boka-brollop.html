@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boka bröllop – by.hannaolsn</title>
-  <meta name="description" content="Skicka en bröllopsförfrågan till by.hannaolsn – foto och film för bröllop i Skåne. 3 000 kr rabatt under lågsäsong oktober–mars.">
+  <meta name="description" content="Skicka en bröllopsförfrågan till by.hannaolsn – foto och film för bröllop i Skåne. 3 000 kr rabatt under lågsäsong oktober–mars." data-pris-mall="Skicka en bröllopsförfrågan till by.hannaolsn – foto och film för bröllop i Skåne. {brollop-rabatt} kr rabatt under lågsäsong oktober–mars.">
   <meta name="theme-color" content="#56151e">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
   <link rel="stylesheet" href="css/style.css?v=20261203b">
-  <link rel="stylesheet" href="css/boka.css?v=20261203b">
+  <link rel="stylesheet" href="css/boka.css?v=20261208a">
 </head>
 <body class="page-boka">
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
@@ -84,16 +84,16 @@
       <div class="container bk-grid">
         <div class="bk-info">
           <div class="bk-note">
-            <p style="margin: 0"><strong>Lågsäsong okt–mars:</strong> 3 000 kr rabatt på valfritt bröllopspaket.</p>
+            <p style="margin: 0"><strong>Lågsäsong okt–mars:</strong> <span data-pris="brollop-rabatt">3 000</span> kr rabatt på valfritt bröllopspaket.</p>
           </div>
           <!-- Priser 2027 från "2027 FOTO.pdf". Film och foto & film läggs till när de finns. -->
           <div>
             <p class="bk-eyebrow">Priser 2027 · endast foto</p>
             <h2 class="bk-h">Paketen</h2>
             <dl class="bk-prices bk-prices--packs">
-              <div><dt><strong>Heldag</strong>Upp till 11 h · minst 400 bilder · 15 st A5-prints</dt><dd>31 000 kr</dd></div>
-              <div><dt><strong>Halvdag</strong>Upp till 6 h · minst 250 bilder · 8 st A5-prints</dt><dd>22 000 kr</dd></div>
-              <div><dt><strong>Porträtt/ceremoni</strong>Upp till 3 h · minst 100 bilder · 3 st A5-prints</dt><dd>12 000 kr</dd></div>
+              <div><dt><strong>Heldag</strong>Upp till 11 h · minst 400 bilder · 15 st A5-prints</dt><dd><span data-pris="brollop-heldag">31 000</span> kr</dd></div>
+              <div><dt><strong>Halvdag</strong>Upp till 6 h · minst 250 bilder · 8 st A5-prints</dt><dd><span data-pris="brollop-halvdag">22 000</span> kr</dd></div>
+              <div><dt><strong>Porträtt/ceremoni</strong>Upp till 3 h · minst 100 bilder · 3 st A5-prints</dt><dd><span data-pris="brollop-portratt">12 000</span> kr</dd></div>
             </dl>
             <p class="bk-small">Alla paket: bilder i färg och svartvitt, personligt onlinegalleri med delbar länk, smygkik inom 3 dagar och resor inom 20 mil.</p>
           </div>
@@ -112,17 +112,17 @@
 
         <!-- ============ FORMULÄRET ============
              Varje fält har data-label = rubriken i mejlet Hanna får.
-             Hur det skickas ställs in överst i js/boka.js. -->
+             Skickas till /api/boka (sparas i admin + mejl), se js/boka.js. -->
         <div class="bk-card">
           <div class="bk-card__head">
             <h2 class="bk-card__title">Skicka en förfrågan</h2>
             <p class="bk-card__intro">Ett par snabba frågor så kan jag kolla datumet och ge er rätt förslag.</p>
           </div>
 
-          <form class="bk-form" data-booking data-subject="Bröllopsförfrågan" action="mailto:info@hannaolsn.se" method="post" enctype="text/plain">
+          <form class="bk-form" data-booking data-typ="brollop" data-subject="Bröllopsförfrågan" action="mailto:info@hannaolsn.se" method="post" enctype="text/plain">
             <div class="field" data-label="För- &amp; efternamn">
               <label for="namn">För- &amp; efternamn <span class="req" aria-hidden="true">*</span></label>
-              <input id="namn" name="namn" type="text" autocomplete="name" required data-who>
+              <input id="namn" name="namn" type="text" autocomplete="name" required data-who data-namn>
             </div>
             <div class="field" data-label="Mejladress">
               <label for="mejl">Mejladress <span class="req" aria-hidden="true">*</span></label>
@@ -175,6 +175,7 @@
             </div>
           </fieldset>
 
+            <div class="bk-falla" aria-hidden="true"><label for="falla">Lämna tomt</label><input id="falla" name="_falla" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="field--full bk-submit">
               <button class="btn-chrome" type="submit"><span>skicka förfrågan &lt;3</span></button>
               <p class="bk-submit__note">Fält med <span class="req" style="color: var(--red)">*</span> behöver fyllas i.</p>
@@ -231,7 +232,8 @@
     </div>
   </footer>
 
-  <script src="js/boka.js?v=20261203b"></script>
+  <script src="js/boka.js?v=20261208a"></script>
+  <script src="js/innehall.js?v=20261208b" defer></script>
   <script src="js/main.js?v=20261203b"></script>
 </body>
 </html>

@@ -50,11 +50,29 @@ export async function listFiles(prefix) {
   return out;
 }
 
-export async function putFile(pathname, body, contentType) {
+/** Läser en fil direkt från lagringen (förbi CDN-cachen). null om den inte finns. */
+export async function readFile(pathname) {
+  assertReady();
+  if (useBlob()) {
+    const { get } = await import('@vercel/blob');
+    let r;
+    try { r = await get(pathname, { access: 'public', useCache: false }); }
+    catch (err) { if (err?.constructor?.name === 'BlobNotFoundError') return null; throw err; }
+    if (!r || r.statusCode !== 200) return null;
+    return Buffer.from(await new Response(r.stream).arrayBuffer());
+  }
+  try { return await fs.readFile(path.join(LOCAL_DIR, pathname)); }
+  catch (err) { if (err.code === 'ENOENT') return null; throw err; }
+}
+
+export async function putFile(pathname, body, contentType, { maxAge } = {}) {
   assertReady();
   if (useBlob()) {
     const { put } = await import('@vercel/blob');
-    const r = await put(pathname, body, { access: 'public', contentType, addRandomSuffix: false, allowOverwrite: true });
+    const r = await put(pathname, body, {
+      access: 'public', contentType, addRandomSuffix: false, allowOverwrite: true,
+      ...(maxAge ? { cacheControlMaxAge: maxAge } : {}),
+    });
     return { pathname: r.pathname, url: r.url };
   }
   const full = path.join(LOCAL_DIR, pathname);

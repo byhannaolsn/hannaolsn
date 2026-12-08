@@ -1,0 +1,32 @@
+{
+  "_info": "Alla priser på sajten. Varje pris har ett id som används i HTML-koden: <strong data-pris=\"id\">2 500</strong>. Beloppen här är startvärden – ändrar Hanna ett pris i admin sparas det i lagringen och slår igenom överallt där id:t används (inom ca en minut). Lägger du till ett nytt ställe på sajten: använd samma data-pris och ladda js/priser.js på sidan.",
+  "grupper": [
+    {
+      "namn": "Porträtt",
+      "priser": [
+        { "id": "portratt-session", "namn": "Porträttsession – 30 min + 3 redigerade bilder", "belopp": 2500, "enhet": "kr" },
+        { "id": "portratt-extrabild", "namn": "Extra bild (köps i efterhand)", "belopp": 400, "enhet": "kr/st" },
+        { "id": "portratt-film", "namn": "Dans- & porträttfilm (från)", "belopp": 3000, "enhet": "kr" }
+      ]
+    },
+    {
+      "namn": "Företag (ex moms)",
+      "priser": [
+        { "id": "foretag-nervos", "namn": "01 · Nervös men nyfiken", "belopp": 2000, "enhet": "kr" },
+        { "id": "foretag-nukorvi", "namn": "03 · Nu kör vi (från)", "belopp": 10000, "enhet": "kr" },
+        { "id": "foretag-bild-1", "namn": "Bildköp 1–3 bilder", "belopp": 550, "enhet": "kr/st" },
+        { "id": "foretag-bild-4", "namn": "Bildköp 4–5 bilder", "belopp": 500, "enhet": "kr/st" },
+        { "id": "foretag-bild-6", "namn": "Bildköp 6–10 bilder", "belopp": 450, "enhet": "kr/st" }
+      ]
+    },
+    {
+      "namn": "Bröllop",
+      "priser": [
+        { "id": "brollop-portratt", "namn": "Paket 01 · Porträtt & vigsel", "belopp": 12000, "enhet": "kr" },
+        { "id": "brollop-halvdag", "namn": "Paket 02 · Halvdag", "belopp": 22000, "enhet": "kr" },
+        { "id": "brollop-heldag", "namn": "Paket 03 · Heldag", "belopp": 31000, "enhet": "kr" },
+        { "id": "brollop-rabatt", "namn": "Lågsäsongsrabatt okt–mars", "belopp": 3000, "enhet": "kr" }
+      ]
+    }
+  ]
+}

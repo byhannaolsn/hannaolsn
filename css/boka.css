@@ -322,3 +322,6 @@ button.btn-chrome { border: 0; cursor: pointer; font: inherit; }
 }
 .bk-done p { margin: 0 0 .8rem; max-width: 48ch; }
 .bk-done a { text-underline-offset: .25em; }
+
+/* Honungsfälla mot spam-robotar – osynlig för besökare */
+.bk-falla { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
