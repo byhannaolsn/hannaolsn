@@ -9,7 +9,7 @@
    Titlar och subtitlar är raka. Sektionerna möts med raka linjer och rundade hörn.
    ========================================================================== */
 
-.page-portratt, .page-foretag {
+.page-portratt, .page-foretag, .page-brollop {
   --zebra: url("../assets/img/brand/zebra.webp") center / cover;
   /* Krämvit "utstansad" kant runt klistermärken */
   --die: drop-shadow(2px 0 0 var(--cream)) drop-shadow(-2px 0 0 var(--cream)) drop-shadow(0 2px 0 var(--cream)) drop-shadow(0 -2px 0 var(--cream)) drop-shadow(0 8px 10px rgba(0, 0, 0, .3));
@@ -864,10 +864,10 @@
 }
 
 /* Avslutningen glider upp över omdömena med rundade hörn */
-.page-portratt .outro, .page-foretag .outro { border-radius: var(--radius) var(--radius) 0 0; }
+.page-portratt .outro, .page-foretag .outro, .page-brollop .outro { border-radius: var(--radius) var(--radius) 0 0; }
 .page-portratt .outro { background: var(--leather), var(--red); background-blend-mode: soft-light, normal; }
 /* Avslutningen ska gå ända ner till sidfoten */
-.page-portratt main, .page-foretag main { padding-bottom: 0; }
+.page-portratt main, .page-foretag main, .page-brollop main { padding-bottom: 0; }
 
 /* ==========================================================================
    Mobil / platta

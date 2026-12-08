@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Foto & film bröllop – "Inbjudan"
+   Bygger på porträttsidans collage (css/portratt.css), men med bröllopskänsla:
+   krämvitt och vinrött som bas, sammet, spets, tyllprickar, sidenband, vaxsigill
+   och paketen som inbjudningskort. Grönt bara i små detaljer (datumstämpeln).
+   Klistermärkena kommer från bröllopsbladet (assets/img/scrapbook/brollop/).
+   Tiaran och pärlhalsbandet från bladet får inte användas (kundens beslut).
+
+   PROFILEN ÄR LÅST:
+   Färger: #fcf2e6 (--cream) · #000000 (--black) · #afd825 (--green) · #56151e (--red)
+   Ljusare/mörkare toner blandas bara fram ur dessa (color-mix).
+   Typsnitt: League Spartan (titlar) · Helvetica (brödtext). Inga andra.
+   ========================================================================== */
+
+.page-brollop {
+  /* Puderrosa: profilens röda utspädd i krämvitt */
+  --blush: color-mix(in srgb, var(--red) 12%, var(--cream));
+  --blush-soft: color-mix(in srgb, var(--red) 6%, var(--cream));
+  --wine-light: color-mix(in srgb, var(--red) 82%, var(--cream));
+  --wine-dark: color-mix(in srgb, var(--red) 70%, var(--black));
+  /* Sammet: läderytan från porträttsidan + ett mjukt ljusskimmer */
+  --velvet-sheen: radial-gradient(ellipse 70% 55% at 28% 18%, rgba(252, 242, 230, .13), transparent 70%),
+                  radial-gradient(ellipse 60% 50% at 85% 90%, rgba(0, 0, 0, .28), transparent 70%);
+  /* Tyll med små prickar, som en brudslöja */
+  --tulle: radial-gradient(circle, rgba(86, 21, 30, .09) 1.3px, transparent 1.8px) 0 0 / 18px 18px;
+}
+
+/* ==========================================================================
+   1. Hero – sammet, med fotot i ett inbjudningskort
+   ========================================================================== */
+.bh-hero {
+  background: var(--velvet-sheen), var(--leather), var(--red);
+  background-blend-mode: normal, normal, soft-light, normal;
+}
+.bh-hero .pp-hero__word { font-size: clamp(3.2rem, 22cqi, 11rem); }
+.bh-hero .pp-hero__sub { color: var(--blush); }
+.bh-hero .pp-hero__lines span + span::before { color: var(--blush); }
+
+/* Spetsduken bakom kortet */
+.bh-doily {
+  position: absolute; z-index: 2;
+  left: 50%; top: 50%;
+  width: clamp(300px, 31vw, 500px);
+  aspect-ratio: 1;
+  background: url("../assets/img/brand/spets.svg") center / contain no-repeat;
+  opacity: .95;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .35));
+  transform: translate(-60%, -54%) rotate(-8deg);
+  animation: soft-in 1.2s var(--ease-out) .3s backwards;
+}
+
+/* Inbjudningskortet: krämvitt med tunn vinröd dubbelram */
+.bh-invite {
+  padding: clamp(14px, 1.4vw, 20px) clamp(14px, 1.4vw, 20px) clamp(34px, 3.4vw, 48px);
+  transform: rotate(3deg);
+}
+.bh-invite::before {
+  content: "";
+  position: absolute; inset: 6px;
+  border: 1px solid rgba(86, 21, 30, .35);
+  box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 4px rgba(86, 21, 30, .25);
+  pointer-events: none;
+}
+.bh-invite .datestamp { right: calc(7% + 14px); bottom: calc(clamp(34px, 3.4vw, 48px) + 4%); }
+
+/* Sidenband över hörnet, med v-skurna ändar */
+.bh-ribbon {
+  position: absolute; z-index: 4;
+  top: 9%; left: -17%;
+  width: 62%; height: clamp(18px, 1.8vw, 26px);
+  background: linear-gradient(180deg, var(--wine-light) 0%, var(--red) 40%, var(--wine-dark) 62%, var(--red) 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, .35);
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+  transform: rotate(-38deg);
+  pointer-events: none;
+}
+
+/* Vaxsigill */
+.bh-seal {
+  position: absolute; z-index: 5;
+  left: 50%; bottom: calc(-1 * clamp(26px, 2.6vw, 36px));
+  width: clamp(62px, 6vw, 86px); aspect-ratio: 1;
+  display: grid; place-items: center;
+  border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 34% 30%, var(--wine-light), var(--red) 48%, var(--wine-dark));
+  box-shadow: 0 8px 14px rgba(0, 0, 0, .4), inset 0 -3px 6px rgba(0, 0, 0, .35), inset 0 2px 3px rgba(252, 242, 230, .25);
+  transform: translateX(-50%) rotate(-8deg);
+}
+.bh-seal::before {
+  content: "";
+  position: absolute; inset: 16%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(252, 242, 230, .28);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .35);
+}
+.bh-seal span {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1rem, .8rem + .5vw, 1.35rem);
+  letter-spacing: -.03em;
+  color: rgba(252, 242, 230, .72);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, .45), 0 1px 0 rgba(252, 242, 230, .2);
+}
+
+/* ==========================================================================
+   2. Manifest – tyll
+   ========================================================================== */
+.bh-manifest { background: var(--tulle), var(--cream); }
+.bh-manifest .pp-manifest__clip { width: clamp(110px, 11vw, 180px); --r: -8deg; }
+
+/* ==========================================================================
+   3. Albumet – polaroider på sammet
+   ========================================================================== */
+.bh-board {
+  background: var(--velvet-sheen), var(--leather), var(--red);
+  background-blend-mode: normal, normal, soft-light, normal;
+}
+.bh-board .pp-board__head .pp-eyebrow { color: var(--blush); }
+
+.pin--ring, .pin--hjartask, .pin--rosett { width: clamp(62px, 5.8vw, 88px); right: -24px; --pr: -10deg; }
+.pin--hjartask { --pr: 12deg; }
+.pin--lappstift { width: clamp(34px, 3vw, 46px); top: -30px; right: -10px; --pr: 22deg; }
+.pin--brudsko { width: clamp(90px, 8.5vw, 130px); top: -30px; right: -34px; --pr: -14deg; }
+.pin--glas { width: clamp(58px, 5.4vw, 84px); top: -34px; right: -22px; --pr: 10deg; }
+.bh-board__stk { width: clamp(84px, 8.4vw, 130px); --r: -6deg; }
+
+/* ==========================================================================
+   4. Foto & film – framkallade kort från engångskameran
+   ========================================================================== */
+.bh-move { background: var(--tulle), var(--blush); }
+.bh-move .pp-move__tags li { background: var(--red); color: var(--cream); box-shadow: none; }
+.bh-move .pp-move__tags li:nth-child(2) { background: var(--cream); color: var(--red); box-shadow: inset 0 0 0 1.5px var(--red); }
+.bh-move .pp-move__tags li:nth-child(3) { background: var(--black); color: var(--cream); }
+.bh-move .pp-move__tags li:nth-child(4) { background: transparent; color: var(--red); box-shadow: inset 0 0 0 1.5px var(--red); }
+.bh-move .pp-move__tags li:nth-child(5) { background: var(--red); color: var(--cream); }
+
+.bh-strip {
+  padding: 12px 12px 0;
+  background: var(--cream);
+  box-shadow: 0 30px 50px rgba(86, 21, 30, .3), 0 2px 5px rgba(0, 0, 0, .15);
+  transform: rotate(-3deg);
+}
+.bh-strip .booth__frame { background: var(--blush); }
+/* Engångskamerans varma, lite urblekta färger */
+.bh-strip .booth__frame img { filter: sepia(.18) saturate(1.05) contrast(1.04); }
+.bh-strip .booth__cap { color: var(--red); }
+.bh-strip .booth__sticker { width: clamp(100px, 9.4vw, 146px); right: -78px; bottom: 8%; --r: 12deg; }
+
+.bh-move .reel__screen { border-color: var(--red); background: var(--red); box-shadow: 0 30px 60px rgba(86, 21, 30, .3), 0 3px 6px rgba(0, 0, 0, .15); }
+.bh-move .reel__disco { width: clamp(80px, 7.5vw, 118px); right: clamp(-56px, -3.4vw, -22px); bottom: 1.4rem; --r: 8deg; }
+
+/* ==========================================================================
+   5. Priser – inbjudningskort på zebra
+   ========================================================================== */
+.bh-price .pp-price__head { max-width: calc(100% - clamp(150px, 14vw, 190px)); }
+.bh-price .pp-price__head .pp-eyebrow { color: var(--blush); }
+
+.bh-invites {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.invite {
+  --scallop: 9px;
+  position: relative;
+  isolation: isolate;
+  display: flex; flex-direction: column; align-items: center;
+  padding: clamp(2rem, 3.4vw, 2.75rem) clamp(1.5rem, 2.6vw, 2.25rem) clamp(2.25rem, 3.4vw, 2.75rem);
+  color: var(--red);
+  text-align: center;
+  filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .45)) drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
+}
+/* Papperet med bågad kant upptill och nedtill */
+.invite::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background: var(--cream);
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, #0000 var(--scallop), #000 calc(var(--scallop) + .5px)) top / calc(2 * var(--scallop)) 51% repeat-x,
+    radial-gradient(circle at 50% 100%, #0000 var(--scallop), #000 calc(var(--scallop) + .5px)) bottom / calc(2 * var(--scallop)) 51% repeat-x;
+          mask:
+    radial-gradient(circle at 50% 0, #0000 var(--scallop), #000 calc(var(--scallop) + .5px)) top / calc(2 * var(--scallop)) 51% repeat-x,
+    radial-gradient(circle at 50% 100%, #0000 var(--scallop), #000 calc(var(--scallop) + .5px)) bottom / calc(2 * var(--scallop)) 51% repeat-x;
+}
+/* Tunn dubbelram, som på ett tryckt kort */
+.invite::after {
+  content: "";
+  position: absolute; inset: calc(var(--scallop) + 9px) 12px; z-index: -1;
+  border: 1px solid rgba(86, 21, 30, .3);
+  box-shadow: inset 0 0 0 4px var(--cream), inset 0 0 0 5px rgba(86, 21, 30, .2);
+  pointer-events: none;
+}
+.invite--hot { color: var(--cream); }
+.invite--hot::before { background: var(--velvet-sheen), var(--red); }
+.invite--hot::after { border-color: rgba(252, 242, 230, .35); box-shadow: inset 0 0 0 4px var(--red), inset 0 0 0 5px rgba(252, 242, 230, .25); }
+
+/* Liten oval bild, som en kamé */
+.invite__cameo {
+  display: block;
+  width: clamp(88px, 8vw, 112px); aspect-ratio: 4 / 5;
+  margin-bottom: 1.1rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 1.5px var(--red), 0 8px 16px rgba(0, 0, 0, .18);
+}
+.invite--hot .invite__cameo { border-color: var(--red); box-shadow: 0 0 0 1.5px var(--cream), 0 8px 16px rgba(0, 0, 0, .3); }
+.invite__cameo img { width: 100%; height: 100%; object-fit: cover; }
+
+.invite__kicker {
+  margin: 0 0 .5rem;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  opacity: .75;
+}
+.invite__title {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.2rem, 1.5rem + 1.9vw, 3.2rem);
+  line-height: .88;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+.invite__title span { display: block; font-size: .5em; letter-spacing: -.02em; margin-top: .15em; }
+.invite__list { display: grid; gap: .35rem; font-size: .9375rem; }
+.invite__list li + li::before { content: "✦"; display: block; margin-bottom: .35rem; font-size: .6rem; opacity: .55; }
+.invite__price {
+  margin: auto 0 0;
+  padding-top: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.invite__price strong { font-weight: 800; font-size: clamp(2.1rem, 1.6rem + 1.4vw, 2.8rem); letter-spacing: -.04em; }
+
+.invite__stk { z-index: 3; left: 30%; top: -3.4rem; width: clamp(90px, 8vw, 126px); --r: -10deg; }
+
+/* Lågsäsongsrabatten – runt märke i krämvitt och vinrött */
+.bh-rubber { bottom: calc(100% + 1rem); right: 2%; background: var(--cream); color: var(--red); }
+.bh-rubber .rubber__mid { max-width: none; font-size: clamp(.95rem, .8rem + .3vw, 1.1rem); line-height: 1; }
+
+.bh-extra {
+  width: fit-content;
+  max-width: 100%;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: .9rem 1.3rem;
+  border-radius: 1.25rem;
+  background: var(--red);
+  color: var(--cream);
+  font-size: .875rem;
+  line-height: 1.6;
+}
+.bh-extra strong { margin-right: .6em; color: var(--blush); letter-spacing: var(--tracking-caps); text-transform: uppercase; font-size: var(--fs-micro); }
+.bh-extra span { margin: 0 .5em; color: var(--blush); }
+
+.bh-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ==========================================================================
+   6. Omdöme – de bärande raderna stort, hela brevet under
+   ========================================================================== */
+.bh-words { background: var(--tulle), var(--cream); }
+.bh-words .review { align-items: start; }
+.bh-words .review__print { margin-top: 2.5rem; }
+.bh-words .review__mark { color: var(--blush); }
+.bh-words .shout__lines { margin-bottom: 1.75rem; }
+.bh-words .shout__lines p { font-size: clamp(1.9rem, .8rem + 2.9vw, 3.8rem); }
+.bh-words .review__heart { width: clamp(72px, 6.6vw, 104px); right: -38px; bottom: 14%; --r: 10deg; }
+.bh-words .review__avatar { object-position: 55% 35%; }
+
+.bh-letter {
+  position: relative; z-index: 1;
+  max-width: 36em;
+  margin: 0 0 2rem;
+  padding-left: clamp(1rem, 2vw, 1.5rem);
+  border-left: 2px solid var(--red);
+  color: var(--black);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.bh-letter p { margin: 0 0 .9em; }
+.bh-letter p:last-child { margin-bottom: 0; font-weight: 700; color: var(--red); }
+
+/* ==========================================================================
+   7. Avslutningen i sammet
+   ========================================================================== */
+.page-brollop .outro {
+  background: var(--velvet-sheen), var(--leather), var(--red);
+  background-blend-mode: normal, normal, soft-light, normal;
+}
+.page-brollop .outro__eyebrow { color: var(--blush); }
+
+/* ==========================================================================
+   Mobil / platta
+   ========================================================================== */
+@media (max-width: 980px) {
+  .bh-invites { grid-template-columns: minmax(0, 24rem); justify-content: center; gap: 2.25rem; }
+  .bh-rubber { position: relative; right: auto; bottom: auto; justify-self: center; }
+  .bh-price .pp-price__head { max-width: none; }
+  .invite__stk { left: auto; right: 2%; top: -2.75rem; }
+  .bh-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bh-words .review__print { margin-top: 0; }
+}
+
+@media (max-width: 760px) {
+  .bh-hero .pp-hero__word { font-size: 20vw; }
+  .bh-doily { width: min(80vw, 360px); }
+  .bh-invite { width: min(56vw, 250px); }
+  .bh-steps { grid-template-columns: minmax(0, 1fr); }
+  .pin--ring, .pin--hjartask, .pin--rosett, .pin--brudsko, .pin--glas { right: -10px; }
+  .pin--brudsko { width: 80px; }
+  .bh-strip .booth__sticker { width: 86px; right: -40px; }
+  .bh-move .reel__disco { width: 64px; right: -10px; }
+  .bh-words .review__heart { right: -14px; width: 76px; }
+}

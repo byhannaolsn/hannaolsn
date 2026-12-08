@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foto &amp; film bröllop – by.hannaolsn</title>
+  <meta name="description" content="Bröllopsfotograf och filmare i Skåne. Hela dagen, halva dagen eller porträtt och vigsel, i färg och svartvitt. Paket från 12 000 kr, 3 000 kr rabatt oktober–mars.">
+  <meta name="theme-color" content="#56151e">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=20261208f">
+  <link rel="stylesheet" href="css/portratt.css?v=20261208f">
+  <link rel="stylesheet" href="css/brollop.css?v=20261208f">
+</head>
+<body class="page-brollop">
+  <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ SIDHUVUD / MENY ============ -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Huvudmeny">
+      <ul class="nav__list nav__list--left">
+        <li><a href="index.html">Start</a></li>
+        <li class="nav__has-sub">
+          <a href="tjanster.html" aria-haspopup="true" aria-current="page">Tjänster <span class="nav__caret" aria-hidden="true">▾</span></a>
+          <ul class="nav__sub">
+            <li><a href="portratt.html">Porträtt &amp; portfolio</a></li>
+            <li><a href="foretag.html">Kommersiellt &amp; företag</a></li>
+            <li><a href="brollop.html" aria-current="page">Foto &amp; film bröllop</a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <a class="nav__logo" href="index.html">
+        <img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan"
+             data-ph-kind="logo" data-ph-label="logo.webp" width="110" height="48">
+      </a>
+
+      <ul class="nav__list nav__list--right">
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="galleri.html">Galleri</a></li>
+      </ul>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobilmeny">Meny</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobilmeny" hidden>
+      <button class="mobile-menu__close" type="button">Stäng</button>
+      <ul>
+        <li><a href="index.html">Start</a></li>
+        <li><a href="tjanster.html">Tjänster</a>
+          <ul class="mobile-menu__sub">
+            <li><a href="portratt.html">Porträtt</a></li>
+            <li><a href="foretag.html">Företag</a></li>
+            <li><a href="brollop.html" aria-current="page">Bröllop</a></li>
+          </ul>
+        </li>
+        <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+        <li><a href="galleri.html">Galleri</a></li>
+      </ul>
+    </div>
+  </header>
+
+
+  <main id="innehall">
+    <!-- ============ 1. HERO – INBJUDAN ============
+         Samma collage som porträttsidan, men som ett bröllopskort: fotot sitter i ett
+         inbjudningskort med spetskant, med ett sidenband och ett vaxsigill.
+         Klistermärkena (.stk) går att dra runt. Byt bild: ändra src nedan (stående). -->
+    <section class="pp-hero bh-hero" aria-labelledby="pp-rubrik">
+      <div class="container pp-hero__grid">
+        <div class="pp-hero__copy">
+          <h1 class="pp-hero__word" id="pp-rubrik">
+            <span class="pp-hero__letters" data-letters>Bröllop</span>
+            <span class="visually-hidden"> – foto och film</span>
+          </h1>
+          <p class="pp-hero__sub" aria-hidden="true">foto &amp; film</p>
+          <p class="pp-hero__lede">Er dag, fångad precis som den kändes. Från förberedelserna till dansgolvet, diskret när det behövs och mitt i när det händer.</p>
+          <p class="pp-hero__lines"><span>Foto &amp; film</span><span>Från 12&nbsp;000 kr</span><span>Höör · hela Skåne</span></p>
+          <p class="pp-hero__psst">(Klistermärkena går att flytta.)</p>
+        </div>
+
+        <div class="pp-hero__stage">
+          <span class="bh-doily" aria-hidden="true"></span>
+
+          <figure class="pp-hero__print bh-invite">
+            <span class="bh-ribbon" aria-hidden="true"></span>
+            <img class="pp-hero__img" src="assets/img/brollop/danielpaola-77.webp"
+                 alt="Brudpar tittar på varandra och ler under brudens slöja"
+                 width="1200" height="1800" fetchpriority="high" decoding="async" draggable="false" style="object-position: 55% 30%"
+                 data-ph-kind="photo" data-ph-label="brollop/danielpaola-77.webp">
+            <span class="datestamp" aria-hidden="true">’26 12 08</span>
+            <span class="bh-seal" aria-hidden="true"><span>JA!</span></span>
+          </figure>
+
+          <!-- Klistermärken: --x/--y = plats, --w = storlek, --r = lutning, --d = fördröjning -->
+          <div class="pp-hero__stickers" aria-hidden="true">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/brollop/bukett.webp" alt="" draggable="false" style="--x: -2%; --y: 2%; --w: clamp(96px, 9vw, 148px); --r: -14deg; --d: .9s">
+            <img class="stk stk--img" data-drag src="assets/img/brand/stjarna-4-spets.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" draggable="false" style="--x: 80%; --y: 1%; --w: clamp(56px, 5.6vw, 92px); --r: 12deg; --d: 1s">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/brollop/champagneglas.webp" alt="" draggable="false" style="--x: 78%; --y: 36%; --w: clamp(76px, 7vw, 116px); --r: 8deg; --d: 1.2s">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/brollop/brollopstarta.webp" alt="" draggable="false" style="--x: 74%; --y: 72%; --w: clamp(80px, 7.4vw, 120px); --r: -4deg; --d: 1.3s">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/brollop/forlovningsring.webp" alt="" draggable="false" style="--x: 5%; --y: 44%; --w: clamp(62px, 5.6vw, 92px); --r: -12deg; --d: 1.4s">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/brollop/rosett-zebra.webp" alt="" draggable="false" style="--x: 6%; --y: 70%; --w: clamp(72px, 6.6vw, 108px); --r: 10deg; --d: 1.5s">
+            <img class="stk stk--img" data-drag src="assets/img/scrapbook/brollop/brudsko.webp" alt="" draggable="false" style="--x: 30%; --y: 86%; --w: clamp(96px, 8.6vw, 140px); --r: -6deg; --d: 1.6s">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. MANIFEST ============
+         Orden tänds ett i taget när man scrollar. Småbilderna i texten är
+         <span class="pill"> (formerna: --stamp, --heart eller vanlig). Byt bild genom att ändra src. -->
+    <section class="pp-manifest bh-manifest panel" id="manifest" aria-label="Om Hannas bröllop">
+      <div class="container">
+        <p class="pp-eyebrow">Bröllopsfotograf i Skåne</p>
+        <p class="pp-manifest__text" data-words>
+          Ni ska kunna vara i er dag, inte posera genom den. Jag fångar blickarna
+          <span class="pill pill--stamp"><img src="assets/img/brollop/jonasjohanna-84.webp" alt="" loading="lazy" style="object-position: 55% 45%"></span>
+          skratten
+          <span class="pill"><img src="assets/img/brollop/lm-50.webp" alt="" loading="lazy" style="object-position: 50% 45%"></span>
+          tårarna
+          <span class="pill"><img src="assets/img/brollop/danielpaola-16.webp" alt="" loading="lazy" style="object-position: 55% 30%"></span>
+          och dansgolvet
+          <span class="pill pill--stamp"><img src="assets/img/brollop/dsc05860.webp" alt="" loading="lazy" style="object-position: 30% 45%"></span>
+          så att ni kan leva i dagen igen.
+        </p>
+      </div>
+      <img class="stk stk--static pp-manifest__clip" src="assets/img/scrapbook/brollop/kuvert-sigill.webp" alt="" aria-hidden="true">
+    </section>
+
+    <!-- ============ 3. ALBUMET – bilder som går att flytta ============
+         Lägg till en bild: kopiera en <li class="print"> och byt src, alt och mått.
+         Liggande bilder får klassen print--wide. --r = lutning, --y = hur högt/lågt den ligger. -->
+    <section class="pp-board bh-board panel" id="arkiv" aria-labelledby="arkiv-rubrik">
+      <div class="container pp-board__head">
+        <p class="pp-eyebrow">Ett urval från</p>
+        <h2 class="pp-board__title" id="arkiv-rubrik">Bröllops<span class="zebra-text">albumet</span></h2>
+        <p class="pp-board__hint"><span class="pp-board__hint-fine">Dra runt bilderna som du vill. </span>Klicka på en bild för att se den stort.</p>
+      </div>
+
+      <ul class="board">
+        <li class="print" style="--r: -4deg; --y: 1.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/amandafredrik-240.webp" alt="Brud och brudgum med en solros på kavajslaget skrattar mot varandra på en sommaräng" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/amandafredrik-240.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print print--wide" style="--r: 3deg; --y: -1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/andykarolina-507.webp" alt="Brudparet kommer ut ur en vit kyrka medan gästerna kastar konfetti" width="1800" height="1200" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/andykarolina-507.webp"></button><img class="pin pin--img pin--ring" src="assets/img/scrapbook/brollop/forlovningsring.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: -2deg; --y: 2.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/mj-92.webp" alt="Brud med bukett rör vid brudgummens kind genom en blå ladugårdsdörr" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/mj-92.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: 4deg; --y: 0rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/danielpaola-469.webp" alt="Svartvitt: brudgummen håller om bruden under den långa slöjan" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/danielpaola-469.webp"></button><img class="pin pin--img pin--hjartask" src="assets/img/scrapbook/brollop/hjartask.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: -3deg; --y: -0.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/dsc02823.webp" alt="Brudgummen kysser bruden på kinden och hon skrattar med stängda ögon" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/dsc02823.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print print--wide" style="--r: -3deg; --y: 1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/fanniewilliam-170.webp" alt="Brudparet går ut genom mittgången i en vit kyrka medan gästerna står upp" width="1800" height="1200" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/fanniewilliam-170.webp"></button><img class="pin pin--img pin--lappstift" src="assets/img/scrapbook/brollop/lappstift.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 5deg; --y: 2rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/nelliedavid-57.webp" alt="Svartvitt: brudparet ler mot varandra, nära, med pannorna nästan mot varandra" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/nelliedavid-57.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: 2deg; --y: 1.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/dsc7781.webp" alt="Svartvitt: brudparet går hand i hand nerför en stentrappa i en gammal byggnad" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/dsc7781.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print print--wide" style="--r: -3deg; --y: 0.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/snabbe-emelie-cola-3.webp" alt="Brudgummen böjer sig ner mot en golden retriever som springer fram över gräsmattan, bruden ler bredvid" width="1800" height="1200" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/snabbe-emelie-cola-3.webp"></button><img class="pin pin--img pin--brudsko" src="assets/img/scrapbook/brollop/brudsko.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 4deg; --y: -1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/mj-bw-2.webp" alt="Svartvitt: bruden i spetsklänning går under ett genomskinligt paraply i regnet" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/mj-bw-2.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: -5deg; --y: 2rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/rt-110.webp" alt="Bruden kramar en äldre man i ljus kavaj med blommor i handen" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/rt-110.webp"></button><img class="pin pin--img pin--rosett" src="assets/img/scrapbook/brollop/rosett-zebra.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print print--wide" style="--r: 3deg; --y: 0rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/amandafredrik-23.webp" alt="Detaljer på en matta: brudskor, solglasögon, ett grönt sidenband och bröllopsinbjudan" width="1800" height="1200" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/amandafredrik-23.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: 4deg; --y: 1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/amandafredrik-38.webp" alt="Brudgummen och hans vänner i vita skjortor poserar kring en grön soffa under en kristallkrona" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/amandafredrik-38.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: -3deg; --y: -0.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/mj-286.webp" alt="Gästerna lutar sig in över kameran och skrattar, fotograferat nerifrån mot trädtopparna" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/mj-286.webp"></button><img class="pin pin--img pin--glas" src="assets/img/scrapbook/brollop/champagneglas.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 2deg; --y: 1.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/dsc02143.webp" alt="Svartvitt: brudparet kramas hårt, bruden med slöjan mot en mörk bakgrund" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/dsc02143.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print print--wide" style="--r: -4deg; --y: 0rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/danielpaola-526.webp" alt="Gästerna står i ring framför en röd lada och sträcker långa vita band mot brudparet" width="1800" height="1200" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/danielpaola-526.webp"></button><img class="pin pin--img pin--hjartask" src="assets/img/scrapbook/brollop/hjartask.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 3deg; --y: 2rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/mf-254.webp" alt="Närbild på brudens spetsklänning och en hand som håller ett champagneglas" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/mf-254.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: -2deg; --y: -1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/dsc7691.webp" alt="Brudparet går över ett torg i staden, bruden med en liten bukett" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/dsc7691.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print print--wide" style="--r: 3deg; --y: 1rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/mf-bw-106.webp" alt="Svartvitt: brudparet kysser varandra vid ett räcke längs en å, inramade av träd" width="1800" height="1200" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/mf-bw-106.webp"></button><img class="pin pin--img pin--ring" src="assets/img/scrapbook/brollop/forlovningsring.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 5deg; --y: 0.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/snabbe-emelie-cola-9.webp" alt="Brudparet dansar tätt intill varandra i ett grönt, skuggigt växthus" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/snabbe-emelie-cola-9.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+        <li class="print" style="--r: -4deg; --y: 1.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/fanniewilliam-35.webp" alt="Svartvitt: ett litet barn springer fram mot brudparet som sitter på huk och skrattar" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/fanniewilliam-35.webp"></button><img class="pin pin--img pin--lappstift" src="assets/img/scrapbook/brollop/lappstift.webp" alt="" aria-hidden="true" draggable="false"></li>
+        <li class="print" style="--r: 3deg; --y: -0.5rem" data-drag><button class="print__btn" type="button"><img src="assets/img/brollop/rt-291.webp" alt="Brudtärnor i rosa klänningar skrattar tillsammans framför en vägg av kullersten" width="1200" height="1800" loading="lazy" decoding="async" draggable="false" data-ph-kind="photo" data-ph-label="brollop/rt-291.webp"></button><span class="pin pin--tape" aria-hidden="true"></span></li>
+      </ul>
+
+      <img class="stk stk--static pp-board__ball bh-board__stk" src="assets/img/scrapbook/brollop/brollopstarta.webp" alt="" aria-hidden="true">
+      <img class="star pp-board__star" src="assets/img/brand/stjarna-6-rund.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--tilt: -10deg">
+    </section>
+
+    <!-- ============ 4. FOTO & FILM – engångskameran ============
+         Fotoautomaten från porträttsidan, här som framkallade kort från engångskameran
+         som gästerna tar på festen. Blixten går ruta för ruta. Byt bilder i .booth__strip. -->
+    <section class="pp-move bh-move panel" aria-labelledby="rorelse-rubrik">
+      <div class="container pp-move__grid">
+        <figure class="booth bh-strip" data-booth>
+          <span class="tape tape--top" aria-hidden="true"></span>
+          <div class="booth__strip">
+            <span class="booth__frame"><img src="assets/img/brollop/mj-bw-367.webp" alt="Svartvitt: en man håller tal i mikrofon under en slinga av ljus" width="1200" height="1800" loading="lazy" decoding="async" style="object-position: 50% 40%" data-ph-kind="photo" data-ph-label="brollop/mj-bw-367.webp"></span>
+            <span class="booth__frame"><img src="assets/img/brollop/lm-265.webp" alt="Bruden skrattar med sina vänner på gräsmattan" width="1800" height="1200" loading="lazy" decoding="async" style="object-position: 50% 40%" data-ph-kind="photo" data-ph-label="brollop/lm-265.webp"></span>
+            <span class="booth__frame"><img src="assets/img/brollop/dsc04247.webp" alt="Brudföljet hoppar och jublar framför en tegelbyggnad" width="1800" height="1200" loading="lazy" decoding="async" style="object-position: 50% 45%" data-ph-kind="photo" data-ph-label="brollop/dsc04247.webp"></span>
+          </div>
+          <figcaption class="booth__cap" aria-hidden="true">Tal · mingel · fest</figcaption>
+          <img class="stk stk--static booth__sticker" src="assets/img/scrapbook/brollop/engangskamera.webp" alt="" aria-hidden="true">
+        </figure>
+
+        <div class="pp-move__text" data-reveal>
+          <p class="pp-eyebrow">Foto &amp; film</p>
+          <h2 class="pp-move__title" id="rorelse-rubrik">Hela dagen, <span class="zebra-text">inkapslad</span></h2>
+          <p>Jag är med från förberedelserna till dansgolvet, eller de delar av dagen ni vill. Diskret när det behövs, mitt i när det händer. Ni ska bara vara, resten tar jag hand om.</p>
+          <p>Lägg till film så får ni både bilderna och känslan av dagen i rörlig bild, att se om och om igen.</p>
+          <ul class="pp-move__tags">
+            <li>Förberedelser</li><li>Vigsel</li><li>Porträtt</li><li>Tal &amp; mingel</li><li>Dansgolvet</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Film: loopar ljudlöst när den syns. Knappen startar filmen från början med kontroller.
+           Byt film: ändra poster, source och data-full. -->
+      <div class="container">
+        <figure class="reel" data-reel data-reveal>
+          <div class="reel__screen">
+            <video class="reel__video" muted loop playsinline preload="metadata" width="1280" height="720"
+                   poster="assets/video/brollop-i-maj-poster.webp"
+                   data-full="assets/video/brollop-i-maj.mp4"
+                   aria-label="Bröllopsfilm: en brud i vit klänning i en slottsträdgård i maj">
+              <source src="assets/video/brollop-i-maj.mp4" type="video/mp4">
+            </video>
+            <span class="reel__rec" aria-hidden="true"><i></i>Rec</span>
+            <button class="reel__play" type="button"><span class="reel__icon" aria-hidden="true"></span>Se filmen från början <small>0:33</small></button>
+          </div>
+          <figcaption class="reel__cap"><b>Ett bröllop i maj</b> · Bröllopsfilm</figcaption>
+          <img class="stk stk--static reel__disco" src="assets/img/scrapbook/brollop/champagneglas.webp" alt="" aria-hidden="true">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 5. PRISER – inbjudningskort på zebra ============
+         Paketen är samma som i bokningsformuläret (boka-brollop.html). -->
+    <section class="pp-price bh-price panel" id="priser" aria-labelledby="priser-rubrik">
+      <div class="container">
+        <header class="pp-price__head">
+          <p class="pp-eyebrow">Paketen</p>
+          <h2 class="pp-price__title" id="priser-rubrik">Hur länge orkar ni<br> <span class="zebra-text">dras med mig?</span></h2>
+        </header>
+
+        <div class="bh-invites">
+          <article class="invite" data-reveal>
+            <span class="invite__cameo"><img src="assets/img/brollop/mf-79.webp" alt="" loading="lazy" decoding="async" style="object-position: 60% 25%"></span>
+            <p class="invite__kicker">Paket 01</p>
+            <h3 class="invite__title">Porträtt <span>&amp; vigsel</span></h3>
+            <ul class="invite__list">
+              <li>Upp till 3 timmar</li>
+              <li>Minst 100 bilder</li>
+              <li>3 st A5-prints</li>
+            </ul>
+            <p class="invite__price"><strong>12&nbsp;000</strong> kr</p>
+          </article>
+
+          <article class="invite" data-reveal style="--rd: .12s">
+            <span class="invite__cameo"><img src="assets/img/brollop/fanniewilliam-172.webp" alt="" loading="lazy" decoding="async" style="object-position: 38% 40%"></span>
+            <p class="invite__kicker">Paket 02</p>
+            <h3 class="invite__title">Halvdag</h3>
+            <ul class="invite__list">
+              <li>Upp till 6 timmar</li>
+              <li>Minst 250 bilder</li>
+              <li>8 st A5-prints</li>
+            </ul>
+            <p class="invite__price"><strong>22&nbsp;000</strong> kr</p>
+          </article>
+
+          <article class="invite invite--hot" data-reveal style="--rd: .24s">
+            <span class="invite__cameo"><img src="assets/img/brollop/mj-189.webp" alt="" loading="lazy" decoding="async" style="object-position: 50% 45%"></span>
+            <p class="invite__kicker">Paket 03</p>
+            <h3 class="invite__title">Heldag</h3>
+            <ul class="invite__list">
+              <li>Upp till 11 timmar</li>
+              <li>Minst 400 bilder</li>
+              <li>15 st A5-prints</li>
+            </ul>
+            <p class="invite__price"><strong>31&nbsp;000</strong> kr</p>
+          </article>
+
+          <img class="stk stk--static invite__stk" src="assets/img/scrapbook/brollop/kuvert-sigill.webp" alt="" aria-hidden="true">
+          <a class="rubber bh-rubber" href="boka-brollop.html">
+            <svg class="rubber__ring" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><path id="rubber-path" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+              <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="4"/>
+              <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="2"/>
+              <text font-size="16" font-weight="800" fill="currentColor" font-family="League Spartan, Helvetica, Arial, sans-serif"><textPath href="#rubber-path" textLength="458" lengthAdjust="spacing">LÅGSÄSONG ✦ OKTOBER–MARS ✦ </textPath></text>
+            </svg>
+            <span class="rubber__mid">−3&nbsp;000<br>kr</span>
+            <span class="visually-hidden">Lågsäsong oktober–mars: 3 000 kr rabatt på valfritt bröllopspaket</span>
+          </a>
+        </div>
+
+        <p class="bh-extra"><strong>Alla paket</strong> Färg &amp; svartvitt <span aria-hidden="true">✦</span> Eget onlinegalleri med delbar länk <span aria-hidden="true">✦</span> Smygkik inom 3 dagar <span aria-hidden="true">✦</span> Resor inom 20 mil <span aria-hidden="true">✦</span> Går att skräddarsy med fler eller färre timmar</p>
+
+        <ol class="pp-steps bh-steps">
+          <li data-reveal><span class="pp-steps__no">01</span><strong>Digitalt möte</strong>Vi ses efter er förfrågan och pratar igenom dagen.</li>
+          <li data-reveal style="--rd: .1s"><span class="pp-steps__no">02</span><strong>Uppföljning</strong>Ett nytt möte när ert tidsschema är klart.</li>
+          <li data-reveal style="--rd: .2s"><span class="pp-steps__no">03</span><strong>Avstämning</strong>Ett samtal ca 1–2 veckor före bröllopet.</li>
+          <li data-reveal style="--rd: .3s"><span class="pp-steps__no">04</span><strong>Smygkik &amp; galleri</strong>Smygkik senast 3 dagar efter, hela galleriet inom 7 veckor.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 6. OMDÖME ============
+         Fotot till vänster, kundens ord till höger: de bärande raderna stort, hela texten under. -->
+    <section class="pp-words bh-words panel" aria-labelledby="omdome-rubrik">
+      <div class="container review">
+        <figure class="review__print" data-reveal>
+          <span class="tape tape--top" aria-hidden="true"></span>
+          <img src="assets/img/brollop/fanniewilliam-9.webp" alt="Fannie i vit klänning skrattar mot William i en park" width="1200" height="1800" loading="lazy" decoding="async" style="object-position: 50% 35%" data-ph-kind="photo" data-ph-label="brollop/fanniewilliam-9.webp">
+          <figcaption class="review__tag" aria-hidden="true">Fannie &amp; William · Bosjöklosters kyrka</figcaption>
+          <img class="stk stk--static review__heart" src="assets/img/scrapbook/brollop/hjartask.webp" alt="" aria-hidden="true">
+        </figure>
+
+        <figure class="review__quote shout" data-shout>
+          <p class="pp-eyebrow" id="omdome-rubrik">Omdöme</p>
+          <span class="review__mark" aria-hidden="true">”</span>
+          <blockquote>
+            <div class="shout__lines" aria-hidden="true">
+              <p><span>Hade jag fått</span> <span>göra om mitt val</span> <span>hade jag valt Hanna</span> <span><b class="shout__zebra">alla gånger</b> om! <i class="shout__heart">♥</i></span></p>
+            </div>
+            <div class="bh-letter">
+              <p>Hanna tog våra porträttbilder samt vigsel. Engagemanget och energin hon har är fantastisk och hur vi ens fick några bilder från vigseln undrar jag hur det gick till när hon inte ens syntes i kyrkan 😉</p>
+              <p>Hanna tog så många möten som det krävdes och hjälpte till med location för porträtten så vi fick den känslan vi sökte. Vi tog inga prova på bilder vilket kändes nervöst men allt kändes naturligt med Hanna.</p>
+              <p>När vi fick bilderna blev vi mållösa, hon har lyckats fånga små speciella ögonblick. Och på min förfrågan om det fanns en annan vinkel på en bild la hon in en extra. Det kallar jag service!</p>
+              <p>Söker ni någon som lyssnar på er, kommer med egna idéer, är jordnära och bidrar med magisk energi? Då är det Hanna ni ska välja!</p>
+              <p>Hade jag fått göra om mitt val hade jag valt Hanna alla gånger om!</p>
+            </div>
+          </blockquote>
+          <figcaption class="review__by">
+            <img class="review__avatar" src="assets/img/brollop/fanniewilliam-240.webp" alt="" width="1200" height="1800" loading="lazy" decoding="async">
+            <span><strong>Fannie &amp; William</strong> Bröllop · Bosjöklosters kyrka</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 7. AVSLUTNING – BOKA ============ -->
+    <section class="outro panel" id="boka" aria-labelledby="boka-rubrik">
+      <div class="container outro__inner">
+        <p class="outro__eyebrow">Boka bröllop</p>
+        <h2 class="outro__title" id="boka-rubrik">Säg ja <span class="outro__zebra">till mig också</span></h2>
+
+        <ul class="outro__points">
+          <li>Foto &amp; film</li>
+          <li>Från 12 000 kr</li>
+          <li>3 000 kr rabatt okt–mars</li>
+        </ul>
+
+        <div class="outro__actions">
+          <a class="btn-chrome" href="boka-brollop.html"><span>boka bröllop</span></a>
+          <a class="outro__mail" href="mailto:info@hannaolsn.se">eller mejla direkt: info@hannaolsn.se <span aria-hidden="true">→</span></a>
+        </div>
+
+        <img class="star outro__star outro__star--1" src="assets/img/brand/stjarna-4-spets.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--tilt: -12deg">
+        <img class="star outro__star outro__star--2" src="assets/img/brand/stjarna.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--delay: -1s; --tilt: 10deg">
+        <img class="star outro__star outro__star--3" src="assets/img/brand/stjarna-6-rund.webp" data-fallback="assets/placeholders/stjarna.svg" alt="" aria-hidden="true" style="--tilt: 14deg">
+      </div>
+    </section>
+  </main>
+
+  <!-- Bildvisare -->
+  <dialog class="lb" aria-label="Bildvisare">
+    <button class="lb__close" type="button" data-lb-close>Stäng <span aria-hidden="true">✕</span></button>
+    <figure class="lb__fig">
+      <img class="lb__img" src="" alt="">
+      <figcaption class="lb__cap"><span class="lb__no" data-lb-no>1 / 1</span></figcaption>
+    </figure>
+    <button class="lb__nav lb__nav--prev" type="button" data-lb-step="-1" aria-label="Föregående bild">←</button>
+    <button class="lb__nav lb__nav--next" type="button" data-lb-step="1" aria-label="Nästa bild">→</button>
+  </dialog>
+
+  <!-- ============ SIDFOT ============ -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="footer__logo" href="index.html">
+          <img src="assets/img/brand/logo.webp" alt="by.hannaolsn – till startsidan" width="110" height="48" loading="lazy">
+        </a>
+        <p>Foto- och videograf<br>i Höör, Skåne</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Sidfotsmeny">
+        <h2 class="footer__heading">Meny</h2>
+        <ul>
+          <li><a href="index.html">Start</a></li>
+          <li><a href="tjanster.html">Tjänster</a></li>
+          <li><a href="bakom-kameran.html">Bakom kameran</a></li>
+          <li><a href="galleri.html">Galleri</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <h2 class="footer__heading">Kontakt</h2>
+        <ul>
+          <li><a href="kontakt.html">Skicka ett meddelande →</a></li>
+          <li><a href="mailto:info@hannaolsn.se">info@hannaolsn.se</a></li>
+          <li><a href="https://www.instagram.com/by.hannaolsn/" rel="noopener" target="_blank">Instagram <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+          <li><a href="https://www.tiktok.com/@byhannaolsn" rel="noopener" target="_blank">TikTok <span class="visually-hidden">(öppnas i ny flik)</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span data-year>2026</span> by.hannaolsn</p>
+      <a class="footer__top" href="#innehall">Till toppen <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="js/portratt.js?v=20261208f"></script>
+  <script src="js/main.js?v=20261208f"></script>
+</body>
+</html>

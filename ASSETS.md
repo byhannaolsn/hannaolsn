@@ -172,3 +172,25 @@ som WebP i `assets/img/foretag/`.
 | Film | ✅ 040 Dance Camp: `040-teaser.mp4` loopar, `040-aftermovie.mp4` med ljud |
 
 Priserna (kvittona) är samma paket som i `boka-foretag.html`.
+
+# Bröllopssidan — `brollop.html`
+
+Samma collage som porträtt- och företagssidan, men med bröllopskänsla: sammet i vinrött, krämvitt med
+tyllprickar, en spetsduk (`assets/img/brand/spets.svg`), sidenband, vaxsigill och paketen som inbjudningskort
+(`css/brollop.css` ovanpå `css/portratt.css`). Klistermärkena kommer från bröllopsbladet
+(`assets/img/scrapbook/brollop/`). Tiaran och pärlhalsbandet används inte.
+
+Bilderna kommer från Drive-mappen med bröllopsbilder (8 dec 2026). Alla 35 bilder i mappen syns minst en gång,
+som WebP i `assets/img/brollop/`. `mj-286` är exporterad på nytt från originalet (stående); kopian i galleriet ligger upp och ner.
+
+| Plats | Bilder |
+|---|---|
+| Hero (inbjudningskortet) | ✅ `danielpaola-77` |
+| Manifestet (4 små bilder i texten) | ✅ `jonasjohanna-84`, `lm-50`, `danielpaola-16`, `dsc05860` |
+| Albumet (22 polaroider) | ✅ alla övriga, se kommentarerna i `brollop.html` |
+| Engångskamerans kort | ✅ `mj-bw-367`, `lm-265`, `dsc04247` |
+| Paketen (kaméer) | ✅ `mf-79` (Porträtt & vigsel), `fanniewilliam-172` (Halvdag), `mj-189` (Heldag) |
+| Omdöme | ✅ Fannie & William, Bosjöklosters kyrka: `fanniewilliam-9` (stor bild) och `fanniewilliam-240` (rund bild vid namnet) |
+| Film | ✅ `assets/video/brollop-i-maj.mp4` (0:33, utan ljud) |
+
+Priserna (inbjudningskorten) är samma paket som i `boka-brollop.html`.
