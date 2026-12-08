@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Kommersiellt & företag – "Skrivbordet"
+   Bygger på porträttsidans collage (css/portratt.css), men med företagskänsla:
+   svart och krämvitt som bas, grönt som accent och den röda bara i detaljer.
+   Rutat papper, skrivplatta, etiketter, negativremsa och kvitton.
+   Klistermärkena kommer från företagsbladet (assets/img/scrapbook/foretag/).
+
+   PROFILEN ÄR LÅST:
+   Färger: #fcf2e6 (--cream) · #000000 (--black) · #afd825 (--green) · #56151e (--red)
+   Typsnitt: League Spartan (titlar) · Helvetica (brödtext). Inga andra.
+   ========================================================================== */
+
+.page-foretag {
+  /* Rutat papper (som ett anteckningsblock) */
+  --grid-dark: linear-gradient(rgba(0, 0, 0, .07) 1px, transparent 1px) 0 0 / 28px 28px,
+               linear-gradient(90deg, rgba(0, 0, 0, .07) 1px, transparent 1px) 0 0 / 28px 28px;
+  --grid-light: linear-gradient(rgba(252, 242, 230, .06) 1px, transparent 1px) 0 0 / 32px 32px,
+                linear-gradient(90deg, rgba(252, 242, 230, .06) 1px, transparent 1px) 0 0 / 32px 32px;
+}
+
+/* ==========================================================================
+   1. Hero – svart, med fotot i en skrivplatta
+   ========================================================================== */
+.fh-hero { background: var(--grid-light), var(--black); background-blend-mode: normal; }
+.fh-hero .pp-hero__word { font-size: clamp(3.2rem, 21.5cqi, 11rem); }
+
+/* Skrivplattan */
+.fh-clipboard {
+  padding: clamp(26px, 2.6vw, 38px) clamp(12px, 1.2vw, 16px) clamp(14px, 1.4vw, 20px);
+  border-radius: clamp(10px, 1vw, 14px);
+  background: linear-gradient(160deg, #2a2a2a, var(--black) 55%);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .7), 0 3px 6px rgba(0, 0, 0, .5), inset 0 0 0 1.5px rgba(252, 242, 230, .14);
+  transform: rotate(3deg);
+}
+.fh-clipboard .pp-hero__img { border-radius: 2px; }
+/* Klämman i krom */
+.fh-clipboard__clip {
+  position: absolute; z-index: 4;
+  top: clamp(-14px, -1vw, -10px); left: 50%;
+  width: 42%; height: clamp(30px, 3vw, 42px);
+  transform: translateX(-50%);
+  border-radius: 8px 8px 12px 12px;
+  background: linear-gradient(180deg, #f4f4f4 0%, #9a9a9a 38%, #e6e6e6 62%, #7d7d7d 100%);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.fh-clipboard__clip::after {
+  content: "";
+  position: absolute; left: 50%; top: 30%;
+  width: 34%; height: 26%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--black);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .8);
+}
+.fh-clipboard .datestamp { right: calc(7% + 14px); bottom: calc(clamp(14px, 1.4vw, 20px) + 4%); }
+
+/* ==========================================================================
+   2. Manifest – rutat block, svart text
+   ========================================================================== */
+.fh-manifest { background: var(--grid-dark), var(--cream); color: var(--black); }
+.fh-manifest .pill--stamp { background: var(--black); }
+.fh-manifest .pp-manifest__clip { width: clamp(110px, 11vw, 180px); --r: -10deg; }
+
+/* ==========================================================================
+   3. Uppdragen – polaroider
+   ========================================================================== */
+.fh-board { background: var(--grid-light), var(--black); }
+
+.pin--gem, .pin--kuvert, .pin--kalender { width: clamp(64px, 6vw, 92px); right: -24px; --pr: -10deg; }
+.pin--glasogon { width: clamp(80px, 7.5vw, 110px); top: -28px; right: -30px; --pr: 8deg; }
+.pin--penna { width: clamp(90px, 8.5vw, 130px); top: -18px; right: -34px; --pr: -32deg; }
+.pin--kalender { --pr: 10deg; }
+.fh-board__stk { width: clamp(80px, 8vw, 128px); --r: -6deg; }
+
+/* ==========================================================================
+   4. Rörligt – negativremsa
+   ========================================================================== */
+.fh-move { background: var(--cream); color: var(--black); }
+.fh-move .pp-move__text .pp-eyebrow { color: var(--black); }
+.fh-move .pp-move__title .zebra-text { --zebra-stroke: var(--black); }
+.fh-move .pp-move__tags li { background: var(--black); color: var(--cream); }
+.fh-move .pp-move__tags li:nth-child(2) { background: var(--green); color: var(--black); }
+.fh-move .pp-move__tags li:nth-child(3) { background: transparent; color: var(--black); box-shadow: inset 0 0 0 1.5px var(--black); }
+.fh-move .pp-move__tags li:nth-child(4) { background: var(--red); color: var(--cream); box-shadow: none; }
+.fh-move .pp-move__tags li:nth-child(5) { background: var(--black); color: var(--cream); }
+
+/* Hålen längs kanterna, som på en filmrulle */
+.fh-strip {
+  padding: 14px 30px 0;
+  transform: rotate(-3deg);
+}
+.fh-strip::before,
+.fh-strip::after {
+  content: "";
+  position: absolute; top: 10px; bottom: 10px;
+  width: 10px;
+  background: repeating-linear-gradient(to bottom, var(--cream) 0 9px, transparent 9px 20px);
+  border-radius: 2px;
+  opacity: .9;
+}
+.fh-strip::before { left: 10px; }
+.fh-strip::after  { right: 10px; }
+.fh-strip .booth__frame img { filter: grayscale(1) contrast(1.1); }
+.fh-strip .booth__cap { color: var(--green); }
+
+.fh-move .reel__cap { color: var(--black); }
+.fh-move .reel__play { color: var(--black); }
+.fh-move .reel__icon { background: var(--black); }
+.fh-move .reel__disco { width: clamp(100px, 10vw, 160px); right: clamp(-60px, -3.6vw, -24px); bottom: 1.2rem; --r: -6deg; }
+
+/* ==========================================================================
+   5. Priser – kvitton på zebra
+   ========================================================================== */
+.fh-price { color: var(--black); }
+.fh-receipts { align-items: stretch; }
+.fh-price .pp-price__head { background: var(--black); }
+
+.fh-receipts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* Kvittot: tandad över- och nederkant */
+.receipt {
+  --teeth: 9px;
+  position: relative;
+  padding: calc(var(--teeth) + clamp(1.25rem, 2.2vw, 1.75rem)) clamp(1.25rem, 2.2vw, 1.75rem) calc(var(--teeth) + clamp(1.25rem, 2.2vw, 1.75rem));
+  background: var(--cream);
+  color: var(--black);
+  filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .45)) drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--teeth)) var(--teeth) repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--teeth)) var(--teeth) repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--teeth)) no-repeat;
+          mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(2 * var(--teeth)) var(--teeth) repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--teeth)) var(--teeth) repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--teeth)) no-repeat;
+}
+.receipt--hot { background: var(--black); color: var(--cream); }
+
+.receipt__top {
+  display: flex; justify-content: space-between;
+  margin: 0 0 1rem;
+  padding-bottom: .8rem;
+  border-bottom: 1.5px dashed currentColor;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.receipt__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.7rem);
+  line-height: .9;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+.receipt--hot .receipt__title { color: var(--green); }
+.receipt__list { display: grid; gap: .45rem; font-size: .9375rem; }
+/* Prickad linje mellan rad och värde, som på ett kvitto */
+.receipt__list li {
+  display: flex; align-items: baseline; justify-content: space-between;
+  background: radial-gradient(circle, currentColor .9px, transparent 1.3px) 0 calc(100% - .3em) / 6px 6px repeat-x;
+}
+.receipt__list li span { background: var(--cream); padding-right: .3em; }
+.receipt__list li span:last-child { padding: 0 0 0 .3em; font-weight: 700; text-align: right; }
+.receipt--hot .receipt__list li span { background: var(--black); }
+
+.receipt__sum {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  margin: 1.25rem 0 .7rem;
+  padding-top: .9rem;
+  border-top: 3px double currentColor;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.receipt__sum strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem);
+  letter-spacing: -.035em;
+  text-transform: none;
+  text-align: right;
+  line-height: 1;
+}
+.receipt--hot .receipt__sum strong { font-size: clamp(1.1rem, .9rem + .7vw, 1.45rem); color: var(--green); }
+.receipt__note { margin: 0 0 1rem; font-size: .875rem; line-height: 1.45; opacity: .8; }
+/* Streckkod */
+.receipt__code {
+  display: block;
+  height: 34px;
+  margin-top: 1rem;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 8px, currentColor 8px 11px, transparent 11px 13px);
+  opacity: .85;
+}
+.receipt__stk { z-index: 3; left: 62%; top: -3rem; width: clamp(70px, 6.4vw, 100px); --r: 12deg; }
+
+/* Skräddarsytt – runda märket i grönt */
+.fh-rubber { bottom: calc(100% + 1rem); right: 2%; }
+/* Ordet i mitten ska rymmas inom den inre ringen */
+.fh-rubber .rubber__mid { max-width: none; font-size: clamp(.72rem, .6rem + .25vw, .85rem); line-height: 1.05; }
+
+.fh-extra {
+  width: fit-content;
+  max-width: 100%;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  padding: .9rem 1.3rem;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--cream);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.fh-extra strong { margin-right: .6em; color: var(--green); letter-spacing: var(--tracking-caps); text-transform: uppercase; font-size: var(--fs-micro); }
+.fh-extra span { margin: 0 .5em; color: var(--green); }
+
+.fh-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fh-steps li { color: var(--black); }
+.fh-steps .pp-steps__no { -webkit-text-stroke-color: var(--black); }
+
+/* ==========================================================================
+   6. Avslutningen i svart i stället för rött
+   ========================================================================== */
+.page-foretag .outro { background: var(--grid-light), var(--black); }
+.page-foretag .outro__eyebrow { color: var(--green); }
+
+/* ==========================================================================
+   Mobil / platta
+   ========================================================================== */
+@media (max-width: 980px) {
+  .fh-receipts { grid-template-columns: minmax(0, 26rem); justify-content: center; gap: 2.25rem; }
+  .fh-rubber { position: relative; right: auto; bottom: auto; justify-self: center; }
+  .receipt__stk { left: auto; right: 4%; top: -2.5rem; }
+  .fh-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fh-extra { border-radius: 1.25rem; }
+}
+
+@media (max-width: 760px) {
+  .fh-hero .pp-hero__word { font-size: 19vw; }
+  .fh-clipboard { width: min(56vw, 250px); }
+  .fh-steps { grid-template-columns: minmax(0, 1fr); }
+  .pin--glasogon, .pin--penna, .pin--gem, .pin--kuvert, .pin--kalender { right: -10px; }
+  .fh-move .reel__disco { width: 80px; right: -10px; }
+  .fh-strip { padding-inline: 26px; }
+}
+
+/* ==========================================================================
+   Omdöme – samma som porträttsidan, men svart i stället för rött
+   ========================================================================== */
+.fh-words { background: var(--grid-dark), var(--cream); color: var(--black); }
+.fh-words .review__tag,
+.fh-words .review__quote .pp-eyebrow { color: var(--black); }
+.fh-words .shout__lines p { font-size: clamp(2rem, .9rem + 3vw, 4rem); }
+.fh-words .shout__lines span:nth-child(2n) { color: var(--red); }
+.fh-words .shout__lines .shout__zebra { -webkit-text-stroke-color: var(--black); }
+.fh-words .shout__heart { color: var(--red); }
+.fh-words .review__avatar { object-position: 62% 30%; box-shadow: 0 0 0 2px var(--black), 0 8px 16px rgba(0, 0, 0, .18); }
+.fh-words .review__heart { width: clamp(80px, 7.5vw, 116px); right: -40px; bottom: 12%; --r: 10deg; }
+@media (max-width: 760px) {
+  .fh-words .review__heart { right: -14px; width: 76px; }
+}

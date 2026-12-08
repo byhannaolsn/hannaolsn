@@ -152,3 +152,23 @@ Texten kommer från nuvarande sajt (hannaolsn.se/new-page-1). Bilderna kommer fr
 | Berättelsen | ✅ `hanna-kamera` (stor), `hanna-liten` (polaroid "Lilla Hanna") |
 | Känslan (BTS-rad) | ✅ `bts-skratt`, `bts-studio`, `bts-fest`, `bts-studio-2` |
 | Faktakorten | ✅ `hanna-kamera-2`, `hanna-hjalm`, `hanna-rod` |
+
+# Företagssidan — `foretag.html`
+
+Samma collage som porträttsidan, men med företagskänsla: svart och krämvitt som bas, grönt som accent,
+rutat papper, skrivplatta, negativremsa och kvitton (`css/foretag.css` ovanpå `css/portratt.css`).
+Klistermärkena kommer från företagsbladet (`assets/img/scrapbook/foretag/`), inga förbjudna stickers används.
+
+Bilderna kommer från Drive-mappen med företagsbilder (8 dec 2026). Alla 11 bilder i mappen syns minst en gång,
+som WebP i `assets/img/foretag/`.
+
+| Plats | Bilder |
+|---|---|
+| Hero (skrivplattan) | ✅ `neuwxjoanna-42` |
+| Manifestet (4 små bilder i texten) | ✅ `fannys-mars-19`, `q-pipe-43`, `tobiasstudio-23`, `biostock-23` |
+| Senaste uppdragen (10 polaroider) | ✅ `neuwxjoanna-72`, `q-pipe-43`, `tobiasstudio-23`, `fannys-mars-19`, `biostock-23`, `neuwxjoanna-42`, `dsc05126`, `tuva-iciw`, `tobiasstudio-32`, `biostock-78` |
+| Negativremsan | ✅ `tuva-iciw`, `fannys-mars-19`, `biostock-78` |
+| Omdöme | ✅ Aster, Malmö: `neuwxjoanna-32` (stor bild och liten rund bild vid namnet) |
+| Film | ✅ 040 Dance Camp: `040-teaser.mp4` loopar, `040-aftermovie.mp4` med ljud |
+
+Priserna (kvittona) är samma paket som i `boka-foretag.html`.
